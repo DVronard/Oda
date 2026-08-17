@@ -39,86 +39,89 @@ SCHEMES = {
     "teal":  dict(bg="var(--acent)", ink="#fff", sub="rgba(255,255,255,.82)",
                   acc="var(--decorative)", chip="rgba(255,255,255,.14)",
                   chipInk="#fff", chipBd="rgba(255,255,255,.26)", ico="var(--soft-acent)",
-                  logo="#fff", fine="rgba(255,255,255,.55)"),
+                  logo="#fff", fine="rgba(255,255,255,.74)"),
     "deep":  dict(bg="var(--acent-deep)", ink="#fff", sub="rgba(255,255,255,.78)",
                   acc="var(--warm-acent)", chip="rgba(255,255,255,.12)",
                   chipInk="#fff", chipBd="rgba(255,255,255,.22)", ico="var(--soft-acent)",
-                  logo="#fff", fine="rgba(255,255,255,.5)"),
+                  logo="#fff", fine="rgba(255,255,255,.72)"),
     "mint":  dict(bg="var(--small-details)", ink="var(--acent-deep)", sub="rgba(27,63,62,.76)",
                   acc="var(--acent)", chip="#fff", chipInk="var(--acent)",
                   chipBd="rgba(49,112,110,.2)", ico="var(--acent)",
-                  logo="var(--acent)", fine="rgba(27,63,62,.5)"),
+                  logo="var(--acent)", fine="rgba(27,63,62,.72)"),
     "cream": dict(bg="var(--decorative)", ink="var(--acent-deep)", sub="rgba(27,63,62,.74)",
                   acc="var(--acent)", chip="#fff", chipInk="var(--acent)",
                   chipBd="rgba(49,112,110,.18)", ico="var(--acent)",
-                  logo="var(--acent)", fine="rgba(27,63,62,.5)"),
+                  logo="var(--acent)", fine="rgba(27,63,62,.72)"),
+    # acc здесь бирюзовый, а не золотой: Warm Acent на почти белом фоне даёт
+    # контраст 1.9:1 — для аудитории 50+ это нечитаемо. Разнообразие держится
+    # на фонах, а не на цвете мелкого текста.
     "light": dict(bg="var(--mint-wash)", ink="var(--acent)", sub="rgba(60,60,60,.8)",
-                  acc="var(--warm-acent)", chip="#fff", chipInk="var(--acent)",
+                  acc="var(--acent)", chip="#fff", chipInk="var(--acent)",
                   chipBd="rgba(49,112,110,.18)", ico="var(--acent)",
-                  logo="var(--acent)", fine="rgba(60,60,60,.5)"),
+                  logo="var(--acent)", fine="rgba(60,60,60,.72)"),
 }
 
 # ── 20 креативов: короткий заголовок, боль одной строкой, плашка ─────
 ADS = [
     dict(n=1,  cat="Ортопедия", t="Лечение<br>коленного сустава", accent="без операции",
-         pain="Ноет по ночам, больно спускаться по лестнице и вставать со стула",
+         pain="Ноет ночью, больно ходить по лестнице",
          chip="Приём и УЗИ — 0 ₽", icon="knee", scheme="teal"),
     dict(n=2,  cat="Ортопедия", t="Лечение<br>тазобедренного сустава", accent="без операции",
-         pain="Боль отдаёт в пах и бедро, трудно надеть носок и сесть в машину",
+         pain="Боль в паху, трудно надеть носок",
          chip="Приём и УЗИ — 0 ₽", icon="hip", scheme="mint"),
     dict(n=3,  cat="Регенеративная медицина", t="SVF-терапия", accent="стволовые клетки",
-         pain="Хондропротекторы и гиалуронка уже не помогают, говорят «ждите протеза»",
+         pain="Хондропротекторы уже не помогают",
          chip="Одна процедура · эффект 2–5 лет", icon="cell", scheme="deep"),
     dict(n=4,  cat="Регенеративная медицина", t="PRP-терапия", accent="плазмотерапия",
-         pain="Сустав ноет к вечеру, а годами сидеть на противовоспалительных не вариант",
+         pain="Ноет к вечеру, спорт пришлось бросить",
          chip="Более 2 750 пациентов прошли курс", icon="drop", scheme="light"),
     dict(n=5,  cat="Регенеративная медицина", t="Коллагеновая<br>ОТК-терапия", accent="суставы и связки",
-         pain="Сустав «разболтан», подворачивается, связки после травмы не пришли в норму",
+         pain="Сустав разболтан и подворачивается",
          chip="Приём и УЗИ — 0 ₽", icon="collagen", scheme="cream"),
     dict(n=6,  cat="Второе мнение", t="Альтернатива<br>замене сустава", accent="укол вместо протеза",
-         pain="Назвали дату операции — прежде чем соглашаться, получите второе мнение",
+         pain="Вам назвали дату операции",
          chip="Второе мнение и УЗИ — 0 ₽", icon="implant", scheme="teal"),
     dict(n=7,  cat="Позвоночник", t="Лечение грыжи<br>позвоночника", accent="без операции",
-         pain="Прострелило поясницу так, что не разогнуться, боль отдаёт в ногу",
+         pain="Прострелило так, что не разогнуться",
          chip="Приём и УЗИ — 0 ₽", icon="spine", scheme="mint"),
     dict(n=8,  cat="Позвоночник", t="Лечение<br>протрузии дисков", accent="боль в пояснице",
-         pain="Спина ноет к вечеру и после рабочего дня за компьютером",
+         pain="Спина ноет к вечеру и после работы",
          chip="Приём и УЗИ — 0 ₽", icon="disc", scheme="light"),
     dict(n=9,  cat="Неврология", t="Защемление нерва", accent="корешковый синдром",
-         pain="Простреливает от поясницы в ногу или от шеи в руку, немеют пальцы",
+         pain="Простреливает в ногу, немеют пальцы",
          chip="Снимаем острую боль", icon="nerve", scheme="deep"),
     dict(n=10, cat="Неврология", t="Боль в шее<br>и головная боль", accent="приём невролога",
-         pain="Голова болит несколько раз в неделю, обезболивающие всегда в сумке",
+         pain="Голова болит несколько раз в неделю",
          chip="Приём невролога — 0 ₽", icon="head", scheme="cream"),
     dict(n=11, cat="Ортопедия", t="Лечение<br>плечевого сустава", accent="периартрит, тендинит",
-         pain="Не поднять руку выше плеча, не завести за спину, не достать с полки",
+         pain="Не поднять руку выше плеча",
          chip="Приём и УЗИ — 0 ₽", icon="shoulder", scheme="teal"),
     dict(n=12, cat="Ортопедия", t="Лечение мениска", accent="без операции",
-         pain="Колено «заклинивает», щёлкает и подворачивается на ровном месте",
+         pain="Колено заклинивает и подворачивается",
          chip="Приём и УЗИ — 0 ₽", icon="meniscus", scheme="light"),
     dict(n=13, cat="Ортопедия", t="Киста Бейкера", accent="без операции и пункции",
-         pain="Под коленом уплотнение — распирает, мешает согнуть ногу, тянет икру",
+         pain="Под коленом распирает, мешает согнуть",
          chip="УЗИ в день обращения", icon="knee_cyst", scheme="mint"),
     dict(n=14, cat="Ортопедия", t="Локоть теннисиста", accent="эпикондилит",
-         pain="Больно пожать руку, повернуть ключ, поднять чайник",
+         pain="Больно пожать руку и повернуть ключ",
          chip="Приём и УЗИ — 0 ₽", icon="elbow", scheme="cream"),
     dict(n=15, cat="Ортопедия", t="Пяточная шпора", accent="плантарный фасциит",
          pain="Первый шаг утром — как на гвоздь",
          chip="Приём и УЗИ — 0 ₽", icon="heel", scheme="deep"),
     dict(n=16, cat="Ортопедия", t="Лечение бурсита", accent="без операции",
-         pain="Сустав распух, стал горячим, кожа натянулась",
+         pain="Сустав распух и стал горячим",
          chip="УЗИ в день обращения", icon="bursa", scheme="teal"),
     dict(n=17, cat="Купирование боли", t="Блокада сустава<br>и позвоночника", accent="снять острую боль",
-         pain="Боль такая, что не разогнуться и не уснуть",
+         pain="Боль такая, что не разогнуться",
          chip="Под контролем УЗИ", icon="syringe", scheme="light"),
     dict(n=18, cat="Диагностика", t="УЗИ суставов", accent="расшифровка в день приёма",
-         pain="Сустав болит, а что с ним — непонятно",
+         pain="Болит, а что с ним — непонятно",
          chip="Заключение сразу на приёме", icon="ultrasound", scheme="mint"),
     dict(n=19, cat="Приём", t="Травматолог-ортопед", accent="приём и УЗИ — 0 ₽",
-         pain="Сустав болит месяцами, а внятного ответа никто не даёт",
+         pain="Болит месяцами, а ответа нет",
          chip="Стаж врачей 8–20 лет", icon="stethoscope", scheme="cream"),
     dict(n=20, cat="Приём", t="Приём невролога", accent="лечение боли в спине",
-         pain="Спина, шея или голова болят регулярно, а вы уже привыкли",
+         pain="Болит регулярно, а вы привыкли",
          chip="Приём невролога — 0 ₽", icon="neuro", scheme="deep"),
 ]
 
@@ -181,14 +184,14 @@ body{{
 
 .logo{{display:flex; flex-direction:column; gap:8px; line-height:1}}
 .logo__w{{font-family:var(--fd); font-weight:400; font-size:82px; letter-spacing:.04em}}
-.logo__d{{font-size:20px; line-height:1.3; opacity:.72; letter-spacing:.01em}}
+.logo__d{{font-size:22px; line-height:1.3; opacity:.72; letter-spacing:.01em}}
 
 /* середину центрируем по вертикали, иначе низ кадра остаётся пустым */
 .mid{{margin:auto 0; max-width:1080px}}
 
 .cat{{
   display:inline-flex; align-items:center; gap:18px;
-  font-size:27px; letter-spacing:.16em; text-transform:uppercase;
+  font-size:32px; letter-spacing:.14em; text-transform:uppercase;
   color:{s['acc']}; font-weight:600;
 }}
 .cat::before{{content:""; width:64px; height:2px; background:{s['acc']}}}
@@ -201,19 +204,19 @@ h1{{
   margin-top:14px; letter-spacing:-.01em}}
 
 .pain{{
-  font-size:44px; line-height:1.36; color:{s['sub']}; max-width:23ch; margin-top:44px;
+  font-size:60px; line-height:1.22; color:{s['ink']}; max-width:21ch; margin-top:48px;
 }}
 
 .chip{{
   margin-top:52px; display:inline-flex; align-items:center; gap:22px;
   background:{s['chip']}; border:2px solid {s['chipBd']}; color:{s['chipInk']};
-  border-radius:999px; padding:28px 48px; font-size:38px; font-weight:600;
+  border-radius:999px; padding:30px 52px; font-size:46px; font-weight:600;
 }}
 .chip svg{{flex:none}}
 
 .foot{{display:flex; align-items:flex-end; justify-content:space-between; gap:40px}}
-.fine{{font-size:24px; line-height:1.4; color:{s['fine']}; max-width:34ch}}
-.city{{font-family:var(--fd); font-size:36px; font-weight:500; color:{s['acc']};
+.fine{{font-size:30px; line-height:1.35; color:{s['fine']}; max-width:34ch}}
+.city{{font-family:var(--fd); font-size:42px; font-weight:500; color:{s['acc']};
   white-space:nowrap; letter-spacing:.01em}}
 
 .ico{{

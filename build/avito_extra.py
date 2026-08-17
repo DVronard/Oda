@@ -17,6 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from avito import ADS, DISCLAIMER, FONTS, H, OUT, SCRATCH, W, fonts_css, logo_svg  # noqa: E402
 from avito_content import CONTENT  # noqa: E402
 from avito_icons import ICONS  # noqa: E402
+from avito_short import short  # noqa: E402
 from avito import SCHEMES  # noqa: E402
 
 CHECK = ('<svg viewBox="0 0 24 24" class="tick"><path d="m5 13 4.5 4.5L19 7"/></svg>')
@@ -41,26 +42,26 @@ body{{background:{s['bg']}; color:{s['ink']}; font-family:var(--ft);
 .pad{{position:absolute; inset:0; padding:88px 104px; display:flex; flex-direction:column}}
 .head{{display:flex; align-items:flex-start; justify-content:space-between; gap:40px}}
 .logo{{display:flex; flex-direction:column; gap:8px; line-height:1}}
-.logo__w{{font-family:var(--fd); font-weight:400; font-size:70px; letter-spacing:.04em}}
-.logo__d{{font-size:18px; line-height:1.3; opacity:.72}}
+.logo__w{{font-family:var(--fd); font-weight:400; font-size:78px; letter-spacing:.04em}}
+.logo__d{{font-size:22px; line-height:1.3; opacity:.72}}
 .badge{{
   display:inline-flex; align-items:center; gap:16px; flex:none;
   border:2px solid {s['chipBd']}; background:{s['chip']}; color:{s['chipInk']};
-  border-radius:999px; padding:18px 32px; font-size:26px; font-weight:600;
+  border-radius:999px; padding:22px 38px; font-size:34px; font-weight:600;
 }}
-.badge .mini{{width:44px; height:44px; flex:none}}
+.badge .mini{{width:52px; height:52px; flex:none}}
 .badge .mini *{{fill:none; stroke:{s['chipInk']}; stroke-width:3.4;
   stroke-linecap:round; stroke-linejoin:round}}
-h2{{font-family:var(--fd); font-weight:500; font-size:82px; line-height:1.04;
+h2{{font-family:var(--fd); font-weight:500; font-size:96px; line-height:1.02;
   letter-spacing:-.02em}}
 h2 em{{font-style:normal; color:{s['acc']}}}
-.tick{{width:34px; height:34px; flex:none; fill:none; stroke:{s['acc']};
+.tick{{width:46px; height:46px; flex:none; fill:none; stroke:{s['acc']};
   stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}}
 .mid{{margin:auto 0}}
 .foot{{display:flex; align-items:flex-end;
   justify-content:space-between; gap:40px; padding-top:44px}}
-.fine{{font-size:23px; line-height:1.4; color:{s['fine']}; max-width:36ch}}
-.city{{font-family:var(--fd); font-size:32px; font-weight:500; color:{s['acc']}}}
+.fine{{font-size:30px; line-height:1.35; color:{s['fine']}; max-width:36ch}}
+.city{{font-family:var(--fd); font-size:40px; font-weight:500; color:{s['acc']}}}
 """
 
 
@@ -98,14 +99,13 @@ def slide_benefits(ad: dict) -> str:
     s = SCHEMES[ad["scheme"]]
     c = CONTENT[ad["n"]]
     cards = "".join(
-        f"""<div class="b">{CHECK}<div><p class="b__t">{t}</p>
-        <p class="b__d">{d}</p></div></div>""" for t, d in c["benefits"])
+        f"""<div class="b">{CHECK}<p class="b__t">{short(t)}</p></div>"""
+        for t, _ in c["benefits"])
     css = f"""
-.grid{{display:grid; grid-template-columns:1fr 1fr; gap:30px 44px; margin-top:56px}}
-.b{{display:flex; gap:22px; align-items:flex-start}}
-.b__t{{font-family:var(--fd); font-size:42px; font-weight:500; line-height:1.12;
-  margin-bottom:10px; color:{s['ink']}}}
-.b__d{{font-size:29px; line-height:1.36; color:{s['sub']}}}
+.grid{{display:grid; grid-template-columns:1fr 1fr; gap:44px 56px; margin-top:64px}}
+.b{{display:flex; gap:28px; align-items:flex-start}}
+.b__t{{font-family:var(--fd); font-size:70px; font-weight:500; line-height:1.08;
+  color:{s['ink']}; letter-spacing:-.01em}}
 """
     return page(ad, s, css, f"""<h2>Что это <em>даёт</em></h2>
 <div class="grid">{cards}</div>""")
@@ -117,16 +117,16 @@ def slide_causes(ad: dict) -> str:
     c = CONTENT[ad["n"]]
     col = lambda title, items: (
         f"""<div class="col"><p class="col__t">{title}</p><ul>"""
-        + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>")
+        + "".join(f"<li>{short(i)}</li>" for i in items[:3]) + "</ul></div>")
     css = f"""
-.cols{{display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:52px}}
-.col__t{{font-family:var(--fd); font-size:40px; font-weight:500; color:{s['acc']};
-  margin-bottom:28px; padding-bottom:18px; border-bottom:2px solid {s['chipBd']}}}
-.col ul{{list-style:none; display:grid; gap:20px}}
-.col li{{position:relative; padding-left:36px; font-size:33px; line-height:1.34;
-  color:{s['sub']}}}
-.col li::before{{content:""; position:absolute; left:0; top:.52em; width:12px; height:12px;
-  border-radius:50%; background:{s['acc']}; opacity:.55}}
+.cols{{display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:60px}}
+.col__t{{font-family:var(--fd); font-size:52px; font-weight:500; color:{s['acc']};
+  margin-bottom:34px; padding-bottom:22px; border-bottom:3px solid {s['chipBd']}}}
+.col ul{{list-style:none; display:grid; gap:30px}}
+.col li{{position:relative; padding-left:46px; font-size:52px; line-height:1.2;
+  color:{s['ink']}; font-family:var(--fd); font-weight:400}}
+.col li::before{{content:""; position:absolute; left:0; top:.44em; width:16px; height:16px;
+  border-radius:50%; background:{s['acc']}; opacity:.6}}
 """
     return page(ad, s, css, f"""<h2>Почему возникает <em>и как проявляется</em></h2>
 <div class="cols">{col('Причины', c['causes'])}{col('Симптомы', c['symptoms'])}</div>""")
@@ -138,23 +138,23 @@ def slide_diag(ad: dict) -> str:
     c = CONTENT[ad["n"]]
     steps = "".join(
         f"""<div class="st"><span class="st__n">{i}</span>
-        <p class="st__t">{t}</p><p class="st__d">{d}</p></div>"""
+        <p class="st__t">{t}</p><p class="st__d">{short(d)}</p></div>"""
         for i, (t, d) in enumerate(c["diag"], 1))
-    outs = "".join(f"<li>{CHECK}<span>{o}</span></li>" for o in c["outcome"])
+    outs = "".join(f"<li>{CHECK}<span>{short(o)}</span></li>" for o in c["outcome"][:2])
     css = f"""
-.steps{{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:52px}}
-.st{{border-top:3px solid {s['chipBd']}; padding-top:26px}}
-.st__n{{font-family:var(--fd); font-size:34px; font-weight:500; color:{s['acc']};
-  display:block; margin-bottom:16px; font-variant-numeric:tabular-nums}}
-.st__t{{font-family:var(--fd); font-size:40px; font-weight:500; line-height:1.1;
-  margin-bottom:12px}}
-.st__d{{font-size:29px; line-height:1.36; color:{s['sub']}}}
-.out{{margin-top:56px}}
-.out__t{{font-family:var(--fd); font-size:36px; font-weight:500; color:{s['acc']};
-  margin-bottom:24px}}
-.out ul{{list-style:none; display:grid; gap:18px}}
-.out li{{display:flex; gap:20px; align-items:flex-start; font-size:32px;
-  line-height:1.34; color:{s['sub']}}}
+.steps{{display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:56px}}
+.st{{border-top:4px solid {s['chipBd']}; padding-top:30px}}
+.st__n{{font-family:var(--fd); font-size:44px; font-weight:500; color:{s['acc']};
+  display:block; margin-bottom:18px; font-variant-numeric:tabular-nums}}
+.st__t{{font-family:var(--fd); font-size:56px; font-weight:500; line-height:1.06;
+  margin-bottom:16px}}
+.st__d{{font-size:38px; line-height:1.24; color:{s['sub']}}}
+.out{{margin-top:64px}}
+.out__t{{font-family:var(--fd); font-size:46px; font-weight:500; color:{s['acc']};
+  margin-bottom:28px}}
+.out ul{{list-style:none; display:grid; gap:24px}}
+.out li{{display:flex; gap:26px; align-items:flex-start; font-size:50px;
+  line-height:1.18; color:{s['ink']}; font-family:var(--fd); font-weight:400}}
 """
     return page(ad, s, css, f"""<h2>Как проходит <em>первичный приём</em></h2>
 <div class="steps">{steps}</div>
