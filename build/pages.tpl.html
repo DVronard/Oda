@@ -1,0 +1,1019 @@
+<style>
+/* ── Внутренние страницы ──────────────────────────────────── */
+.page{display:none}
+.page.is-active{display:block}
+
+.phero{
+  border-radius:var(--r-xl); background:var(--acent); color:var(--white);
+  padding:clamp(28px,4vw,58px); position:relative; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,48px); align-items:center;
+}
+.phero::before{
+  content:""; position:absolute; width:640px; height:640px; border-radius:50%;
+  background:radial-gradient(circle,rgba(163,213,205,.34),transparent 68%);
+  right:-200px; top:-280px; pointer-events:none;
+}
+.phero > *{position:relative}
+.phero h1{color:var(--white); font-size:clamp(30px,4.6vw,56px); font-weight:400;
+  letter-spacing:-.02em; margin-bottom:18px}
+.phero h1 .accent{color:var(--decorative)}
+.phero__lead{color:rgba(255,255,255,.86); font-size:clamp(15px,1.5vw,18px);
+  max-width:52ch; margin-bottom:26px}
+.phero__facts{display:grid; gap:12px}
+.pfact{
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--r-md); padding:16px 20px; backdrop-filter:blur(8px);
+}
+.pfact b{display:block; font-family:var(--font-display); font-size:clamp(21px,2.4vw,28px);
+  font-weight:500; color:var(--decorative); line-height:1.1; margin-bottom:4px}
+.pfact span{font-size:14px; color:rgba(255,255,255,.82); line-height:1.4}
+
+.crumbs{display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  font-size:13.5px; margin-bottom:16px; color:rgba(255,255,255,.72)}
+.crumbs a{color:var(--small-details); text-decoration:none; transition:color .3s}
+.crumbs a:hover{color:var(--white)}
+
+.num{
+  display:flex; gap:18px; align-items:flex-start; padding:20px 22px;
+  background:var(--white); border:1px solid var(--small-details);
+  border-radius:var(--r-md); transition:transform .5s var(--ease), border-color .4s;
+}
+.num:hover{transform:translateX(6px); border-color:var(--soft-acent)}
+.num__n{
+  width:40px; height:40px; border-radius:var(--r-sm); background:var(--decorative);
+  display:grid; place-items:center; flex:none; font-family:var(--font-display);
+  font-size:16px; font-weight:500; color:var(--acent); font-variant-numeric:tabular-nums;
+}
+.num__t{font-family:var(--font-display); font-size:17px; font-weight:500;
+  color:var(--acent); margin-bottom:4px}
+.num__d{font-size:14.5px; line-height:1.5; opacity:.84}
+
+.warn{background:var(--decorative); border-radius:var(--r-lg); padding:clamp(24px,3vw,34px)}
+.warn__t{font-family:var(--font-display); font-size:clamp(19px,2.2vw,25px);
+  font-weight:500; color:var(--acent); margin-bottom:16px}
+.warn ul{list-style:none; margin:0; padding:0; display:grid; gap:11px}
+.warn li{display:flex; gap:12px; font-size:15.5px; line-height:1.5}
+.warn li::before{content:""; width:7px; height:7px; border-radius:50%;
+  background:var(--acent); opacity:.55; flex:none; margin-top:.5em}
+.warn--soft{background:var(--mint-wash); border:1px solid var(--small-details)}
+.warn--soft li::before{background:var(--warm-acent); opacity:1}
+
+.pill-list{display:flex; flex-wrap:wrap; gap:10px}
+.pill{
+  display:inline-flex; align-items:center; gap:9px; padding:11px 18px;
+  border-radius:var(--r-pill); background:var(--mint-wash);
+  border:1px solid var(--small-details); font-size:14.5px;
+}
+.pill svg{flex:none}
+
+.quote-band{
+  background:var(--acent); border-radius:var(--r-xl); padding:clamp(28px,4vw,48px);
+  color:var(--white); text-align:center; position:relative; overflow:hidden;
+}
+.quote-band::before{
+  content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+  background:radial-gradient(circle,rgba(210,166,121,.26),transparent 70%);
+  left:-180px; bottom:-260px;
+}
+.quote-band > *{position:relative}
+.quote-band__big{font-family:var(--font-display); font-size:clamp(26px,4vw,46px);
+  font-weight:400; color:var(--decorative); line-height:1.1; margin-bottom:14px}
+.quote-band__t{font-family:var(--font-display); font-size:clamp(19px,2.2vw,26px);
+  font-weight:500; margin-bottom:12px}
+.quote-band__d{color:rgba(255,255,255,.85); max-width:60ch; margin-inline:auto; font-size:16px}
+
+.method{
+  border-radius:var(--r-lg); padding:26px; background:var(--mint-wash);
+  border:1px solid var(--small-details); display:flex; flex-direction:column; gap:10px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+.method:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.method__t{font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--acent)}
+.method__d{font-size:15px; line-height:1.55; opacity:.85}
+.method__go{margin-top:auto; padding-top:10px; font-size:14px; font-weight:600;
+  color:var(--acent); display:inline-flex; align-items:center; gap:8px}
+.method:hover .method__go svg{transform:translateX(5px)}
+.method__go svg{transition:transform .45s var(--ease)}
+
+.dis-card{
+  border-radius:var(--r-lg); padding:26px; background:var(--white);
+  border:1px solid var(--small-details); display:flex; flex-direction:column; gap:10px;
+  transition:transform .5s var(--ease), border-color .4s;
+}
+.dis-card:hover{transform:translateY(-5px); border-color:var(--soft-acent)}
+.dis-card__t{font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--acent)}
+.dis-card ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.dis-card li{display:flex; gap:10px; font-size:14.5px; line-height:1.5}
+.dis-card li::before{content:""; width:5px; height:5px; border-radius:50%;
+  background:var(--warm-acent); flex:none; margin-top:.6em}
+.dis-card__how{margin-top:auto; padding-top:12px; border-top:1px solid var(--neutral);
+  font-size:14px; color:var(--acent); font-weight:600}
+
+@media (max-width:900px){
+  .phero{grid-template-columns:1fr}
+}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ═══ Общие куски, повторяющиеся на страницах ═══ */
+
+  var ICO = {
+    arrow: '<svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg>',
+    arrowW: '<svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24"><path class="ln" d="m5 13 4.5 4.5L19 7"/></svg>',
+    info: '<svg width="20" height="20" viewBox="0 0 24 24"><circle class="ln" cx="12" cy="12" r="8.5"/><path class="ln" d="M12 11v5.5M12 7.6h.01"/></svg>'
+  };
+
+  var METHODS = [
+    { id: 'svf', t: 'SVF-терапия', d: 'Эффективный метод восстановления хряща стволовыми клетками из собственной жировой ткани.' },
+    { id: 'prp', t: 'PRP-терапия', d: 'Восстановление питания сустава плазмой, обогащённой тромбоцитами. Улучшает подвижность.' },
+    { id: 'otk', t: 'ОТК-терапия', d: 'Коллагеновая терапия: восстановление подвижности сустава, улучшение регенерации.' },
+    { id: null, t: 'Физиотерапия и ЛФК', d: 'Программы лечебной физкультуры и физиотерапии для возвращения подвижности.' }
+  ];
+
+  var STATS = [
+    { n: 3025, u: 'новых пациента', d: 'получили консультации врача-ортопеда и врача-невролога' },
+    { n: 1623, u: 'курса', d: 'по восстановлению опорно-двигательного аппарата пройдено успешно' },
+    { n: 757, u: 'пациентов', d: 'восстановили суставы при помощи инъекций с плазмой, обогащённой тромбоцитами' },
+    { n: 2750, u: 'пациентов', d: 'прошли курс PRP-терапии в нашем центре', pre: 'более' }
+  ];
+
+  var REVIEWS = [
+    { av: 'ЗИ', nm: 'Зоя Ивановна', tag: '75 лет · SVF-терапия',
+      q: 'Более 5 лет мучил болевой синдром в тазобедренном суставе. После процедуры SVF-терапии уже через 3 месяца боль ушла — движение стало свободным, качество жизни вернулось.' },
+    { av: 'НГ', nm: 'Наталья Григорьевна', tag: '73 года · Колени и спина',
+      q: 'Болели колени много лет, спина болела — через неделю уже стало легче. До этого пробовали только таблетками лечиться.' },
+    { av: 'ГГ', nm: 'Галина Гайфулловна', tag: '84 года · Коленный сустав',
+      q: 'Левое колено не хотело дружить вообще. Другие врачи отправляли друг к другу и не помогали, не хотели браться из-за возраста. В клинике ОДА отличные врачи, которые помогли мне облегчить ситуацию.' },
+    { av: 'ИВ', nm: 'Ирина Волкова', tag: 'Плечевой сустав',
+      q: 'Посетила медицинский центр с острой болью в плечевом суставе. На приёме врач-ортопед Вячеслав Артурович провёл полноценный осмотр, подобрал лечение, рассказал всё очень грамотно и понятно. Прошла курс лечения и теперь могу спокойно двигать рукой без боли.' },
+    { av: 'ВО', nm: 'Владислав Оплачко', tag: '27 лет · SVF-терапия',
+      q: 'Активно занимался спортом с детства. Колено начало отекать, появилась боль по утрам. Врач подробно проконсультировал, сделал УЗИ бесплатно — оказалось, артроз 1-й стадии. Прошёл курс СВФ и сейчас чувствую себя прекрасно, хожу в зал, колени работают как надо.' },
+    { av: 'ПС', nm: 'Полька С.', tag: 'Первичный приём',
+      q: 'Очень понравилось отношение персонала. Не грузили на доп. услуги. Все обследование провели грамотно. И помогли с проблемой в кратчайшие сроки.' }
+  ];
+
+  var DOC_ORDER = ['mishchenko', 'pautova', 'pak', 'pavlova'];
+  var DOC_CARD = {
+    mishchenko: { spec: 'Травматолог-ортопед', exp: '18 лет',
+      bio: 'Эксперт по регенерации: артрозы, последствия спортивных травм, деформации стоп. Сертифицирован по SVF- и PRP-терапии.' },
+    pautova: { spec: 'Невролог, высшая категория', exp: '20 лет',
+      bio: 'Ведёт сложные случаи: хронический болевой синдром у взрослых. Ищет и лечит причину, а не просто снимает симптомы.' },
+    pak: { spec: 'Хирург, травматолог-ортопед', exp: '8 лет',
+      bio: 'Сочетает фундаментальные знания хирурга с современным подходом ортопеда. Работает в связке с неврологами клиники.' },
+    pavlova: { spec: 'Терапевт', exp: '16 лет',
+      bio: 'Первичная диагностика, наблюдение пациентов с хроническими заболеваниями и подготовка к регенеративным процедурам.' }
+  };
+
+  var star = '<svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>';
+
+  function secHead(o) {
+    return '<div class="sec__head reveal"><div>' +
+      (o.eyebrow ? '<p class="eyebrow">' + o.eyebrow + '</p>' : '') +
+      '<h2 class="h2">' + o.title + '</h2>' +
+      (o.lead ? '<p class="lead" style="margin-top:16px">' + o.lead + '</p>' : '') +
+      '</div>' + (o.aside || '') + '</div>';
+  }
+
+  /* ═══ Рендер блоков ═══ */
+
+  var R = {
+    hero: function (b) {
+      var crumbs = (b.crumbs || []).map(function (c) {
+        return c.href ? '<a href="' + c.href + '">' + c.t + '</a><span>·</span>' : '<span>' + c.t + '</span>';
+      }).join('');
+      var facts = (b.facts || []).map(function (f) {
+        return '<div class="pfact"><b>' + f.n + '</b><span>' + f.d + '</span></div>';
+      }).join('');
+      return '<section class="hero blk"><span class="blk__tag"><i>01</i>Первый экран страницы</span>' +
+        '<div class="wrap"><div class="phero">' +
+        '<div>' + (crumbs ? '<div class="crumbs">' + crumbs + '</div>' : '') +
+        '<h1>' + b.title + '</h1>' +
+        '<p class="phero__lead">' + b.lead + '</p>' +
+        '<a class="btn btn--gold" href="#zapis" data-book data-magnet>' + (b.cta || 'Записаться на приём') +
+        '<span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:var(--acent-deep)" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>' +
+        '</div>' + (facts ? '<div class="phero__facts">' + facts + '</div>' : '') +
+        '</div></div></section>';
+    },
+
+    cards: function (b) {
+      var items = b.items.map(function (i) {
+        return '<article class="card card--' + (b.tone || 'wash') + ' reveal">' +
+          (i.t ? '<h3 class="card__t">' + i.t + '</h3>' : '') +
+          '<p class="card__d">' + i.d + '</p></article>';
+      }).join('');
+      return '<section class="sec blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="grid g' + (b.cols || 4) + '">' + items + '</div></div></section>';
+    },
+
+    numbered: function (b) {
+      var items = b.items.map(function (i, k) {
+        return '<div class="num reveal"><span class="num__n">' + (k + 1) + '</span><div>' +
+          '<p class="num__t">' + i.t + '</p>' +
+          (i.d ? '<p class="num__d">' + i.d + '</p>' : '') + '</div></div>';
+      }).join('');
+      return '<section class="sec blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="grid g' + (b.cols || 2) + '">' + items + '</div></div></section>';
+    },
+
+    twolists: function (b) {
+      var col = function (o, mod) {
+        return '<div class="warn' + mod + ' reveal"><p class="warn__t">' + o.t + '</p><ul>' +
+          o.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+      };
+      return '<section class="sec blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="grid g2">' + col(b.left, '--soft') + col(b.right, '') + '</div></div></section>';
+    },
+
+    steps: function (b) {
+      var items = b.items.map(function (s, k) {
+        return '<article class="step reveal"><div class="step__n">0' + (k + 1) + '</div><div>' +
+          '<h3 class="step__t">' + s.t + '</h3><ul class="step__list">' +
+          s.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+          (s.res ? '<p class="step__res"><b>Результат:</b> ' + s.res + '</p>' : '') +
+          '</div></article>';
+      }).join('');
+      return '<section class="sec blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="steps">' + items + '</div></div></section>';
+    },
+
+    pills: function (b) {
+      var items = b.items.map(function (x) {
+        return '<span class="pill reveal">' + ICO.check + x + '</span>';
+      }).join('');
+      return '<section class="sec sec--tight blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="pill-list">' + items + '</div></div></section>';
+    },
+
+    diseases: function (b) {
+      var items = b.items.map(function (i) {
+        return '<article class="dis-card reveal"><p class="dis-card__t">' + i.t + '</p><ul>' +
+          i.signs.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' +
+          '<p class="dis-card__how">' + i.how + '</p></article>';
+      }).join('');
+      return '<section class="sec blk"' + (b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span><div class="wrap">' +
+        secHead(b) + '<div class="grid g3">' + items + '</div></div></section>';
+    },
+
+    band: function (b) {
+      return '<section class="sec blk"><span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span>' +
+        '<div class="wrap"><div class="quote-band reveal">' +
+        (b.big ? '<p class="quote-band__big">' + b.big + '</p>' : '') +
+        '<p class="quote-band__t">' + b.t + '</p>' +
+        '<p class="quote-band__d">' + b.d + '</p>' +
+        '<a class="btn btn--gold" style="margin-top:24px" href="#zapis" data-book data-magnet>Записаться на бесплатный приём' +
+        '<span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:var(--acent-deep)" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>' +
+        '</div></div></section>';
+    },
+
+    methods: function (b) {
+      var items = METHODS.map(function (m) {
+        return '<article class="method reveal"><p class="method__t">' + m.t + '</p>' +
+          '<p class="method__d">' + m.d + '</p>' +
+          (m.id ? '<a class="method__go" href="#/uslugi/' + m.id + '">Узнать больше ' + ICO.arrow + '</a>' : '') +
+          '</article>';
+      }).join('');
+      return '<section class="sec blk"' + (b && b.bg ? ' style="background:' + b.bg + '"' : '') + '>' +
+        '<span class="blk__tag"><i>' + b.no + '</i>Методы лечения</span><div class="wrap">' +
+        secHead({ eyebrow: 'Методы', title: 'Современные методы лечения',
+          lead: 'Врачи клиники ежегодно проходят стажировки в ведущих центрах регенеративной медицины России и Европы и осваивают новые методики SVF- и PRP-терапии.' }) +
+        '<div class="grid g4">' + items + '</div></div></section>';
+    },
+
+    stats: function (b) {
+      var items = STATS.map(function (s) {
+        return '<div class="stat">' + (s.pre ? '<p class="stat__pre">' + s.pre + '</p>' : '') +
+          '<p class="stat__n" data-count="' + s.n + '">0</p>' +
+          '<p class="stat__u">' + s.u + '</p><p class="stat__d">' + s.d + '</p></div>';
+      }).join('');
+      return '<section class="sec blk"><span class="blk__tag"><i>' + b.no + '</i>Результаты работы</span>' +
+        '<div class="wrap"><div class="stats reveal">' +
+        '<p class="eyebrow" style="color:var(--small-details)">Цифры</p>' +
+        '<h2 class="h2" style="color:var(--white);margin-bottom:34px">' +
+        (b.title || 'Результаты работы нашего центра') + '</h2>' +
+        '<div class="grid g4">' + items + '</div>' +
+        '<p class="stats__note">В ОДА для вас работают кандидаты медицинских наук, эксперты в области ортопедии и врачи высшей категории</p>' +
+        '</div></div></section>';
+    },
+
+    doctors: function (b) {
+      var docs = window.ODA && window.ODA.doctors ? window.ODA.doctors : {};
+      var items = DOC_ORDER.map(function (key) {
+        var d = docs[key] || {}, c = DOC_CARD[key];
+        var ph = d.photo
+          ? '<img src="' + d.photo + '" alt="' + (d.name || '') + '">'
+          : '<span class="doc__mono">' + (d.mono || '') + '</span>';
+        return '<article class="doc reveal"><div class="doc__ph">' + ph +
+          '<span class="doc__exp"><b>' + c.exp + '</b>стаж</span></div>' +
+          '<div class="doc__body"><h3 class="doc__name">' + (d.name || '') + '</h3>' +
+          '<p class="doc__spec">' + c.spec + '</p>' +
+          '<p class="doc__bio">' + c.bio + '</p>' +
+          '<button class="btn btn--primary doc__btn" type="button" data-doc="' + key + '">Подробнее</button>' +
+          '</div></article>';
+      }).join('');
+      return '<section class="sec blk" style="background:var(--mint-wash)">' +
+        '<span class="blk__tag"><i>' + b.no + '</i>Врачи клиники</span><div class="wrap">' +
+        secHead({ eyebrow: 'Команда', title: b.title || 'Врачи клиники',
+          aside: '<a class="btn btn--primary" href="#zapis" data-book data-magnet>Записаться на приём' +
+            '<span class="btn__ico">' + ICO.arrowW + '</span></a>' }) +
+        '<div class="grid g4">' + items + '</div></div></section>';
+    },
+
+    reviews: function (b) {
+      var list = (b.pick || [0, 1, 2]).map(function (i) { return REVIEWS[i]; });
+      var items = list.map(function (r) {
+        return '<article class="rev reveal"><div class="rev__stars">' + star + star + star + star + star + '</div>' +
+          '<p class="rev__q">' + r.q + '</p>' +
+          '<div class="rev__who"><span class="rev__av">' + r.av + '</span>' +
+          '<span><span class="rev__nm">' + r.nm + '</span><br><span class="rev__tag">' + r.tag + '</span></span></div>' +
+          '</article>';
+      }).join('');
+      return '<section class="sec blk" style="background:var(--mint-wash)">' +
+        '<span class="blk__tag"><i>' + b.no + '</i>Отзывы пациентов</span><div class="wrap">' +
+        secHead({ eyebrow: 'Отзывы', title: b.title || 'Отзывы пациентов',
+          aside: '<a class="btn btn--ghost" href="#/otzyvy">Смотреть все отзывы' +
+            '<span class="btn__ico" style="background:var(--small-details)">' + ICO.arrow + '</span></a>' }) +
+        '<div class="grid g3">' + items + '</div></div></section>';
+    },
+
+    form: function (b) {
+      return '<section class="sec blk"><span class="blk__tag"><i>' + b.no + '</i>Форма записи</span>' +
+        '<div class="wrap"><div class="form form-block reveal">' +
+        '<div><p class="eyebrow">Запись</p>' +
+        '<h2 class="h2">' + (b.title || 'Получите <span class="accent">бесплатную</span> консультацию специалиста') + '</h2>' +
+        '<p class="form__lead">Запишитесь на бесплатную консультацию к одному из наших врачей — ортопеду или неврологу. Просто заполните поля формы, и мы свяжемся с вами в течение 15 минут в рабочие часы клиники.</p></div>' +
+        '<form class="form__box" onsubmit="return false">' +
+        '<input class="field" name="name" placeholder="ФИО" autocomplete="name" aria-label="Ваше имя">' +
+        '<input class="field" name="phone" type="tel" placeholder="+7 900 000 00 00" autocomplete="tel" aria-label="Номер телефона">' +
+        '<button class="btn btn--gold form__btn" type="submit" data-magnet>Записаться на приём</button>' +
+        '<p class="form__legal">Нажимая на кнопку, вы соглашаетесь с условиями <a href="#">политики конфиденциальности</a> и обработки персональных данных</p>' +
+        '</form></div></div></section>';
+    },
+
+    note: function (b) {
+      return '<section class="sec sec--tight blk"><span class="blk__tag"><i>' + b.no + '</i>' + b.blk + '</span>' +
+        '<div class="wrap"><p class="disclaimer reveal">' + ICO.info + b.text + '</p></div></section>';
+    }
+  };
+
+  /* ═══ Повторяющиеся куски контента ═══ */
+
+  var PAIN_INTRO = [
+    'Боль в спине и суставах не проходит месяцами — даже после уколов и таблеток',
+    'Врачи говорят: «Хрящ разрушен, остаётся только операция»',
+    'Вы боитесь наркоза, долгого восстановления и ограничений после эндопротезирования',
+    'Вы хотите сохранить активный образ жизни — гулять, работать на даче, путешествовать'
+  ];
+
+  var TREAT_STEPS = function (organ) {
+    return [
+      { t: 'Первичный осмотр — бесплатно',
+        list: ['Врач осматривает ' + organ.acc + ', спрашивает о жалобах',
+          'Проводит УЗИ-диагностику в день обращения',
+          'Отвечает на все вопросы, объясняет прогноз'],
+        res: 'вы понимаете, что с вами происходит и можно ли помочь без операции' },
+      { t: 'Один безболезненный укол',
+        list: ['Под местным обезболиванием — чувствуете только тепло',
+          'Врач вводит SVF, PRP или коллаген под контролем УЗИ',
+          'Вы лежите, отдыхаете, через час уходите домой'],
+        res: 'без наркоза, без разрезов, без боли' },
+      { t: 'Восстановление',
+        list: ['Боль уменьшается на 70–90%, воспаление уходит, начинается регенерация хряща',
+          organ.nom + ' сгибается и разгибается легче',
+          'Вы возвращаетесь к ходьбе, работе, даче, внукам',
+          'Через 3 месяца делаем контрольное УЗИ — видим восстановление хряща'],
+        res: 'эффект терапии сохраняется 2–5 лет' }
+    ];
+  };
+
+  var HONEST = 'Результат зависит от стадии заболевания и состояния хряща. На первом приёме врач сделает УЗИ и честно скажет, можно ли помочь без операции именно вам — если случай не наш, мы за него не беремся.';
+
+  /* ═══ Страницы ═══ */
+
+  function servicePage(o) {
+    return [
+      { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Услуги', href: '#/uslugi' }, { t: o.short }],
+        title: o.h1, lead: o.lead, facts: o.facts },
+      { r: 'twolists', no: '02', blk: 'Причины и последствия', eyebrow: 'Диагноз',
+        title: o.causesTitle, left: { t: 'Основные причины боли', items: o.causes },
+        right: { t: 'К чему приводит отсутствие лечения', items: o.risks } },
+      { r: 'steps', no: '03', blk: 'Как проходит лечение', bg: 'var(--cream-wash)',
+        eyebrow: 'Три шага', title: o.stepsTitle, lead: o.stepsLead, items: TREAT_STEPS(o.organ) },
+      { r: 'methods', no: '04' },
+      { r: 'band', no: '05', blk: 'Результат', big: 'Помогли 98% пациентов убрать боль',
+        t: 'Мы не снимаем боль на время',
+        d: 'Хрящ стал плотнее и глаже, дефекты заместились новой тканью. Пациенты ходят без палочки, спокойно спускаются по лестнице и живут полной жизнью. Приходите на бесплатную консультацию — сделаем УЗИ и скажем, можно ли помочь так же.' },
+      { r: 'stats', no: '06' },
+      { r: 'doctors', no: '07' },
+      { r: 'reviews', no: '08', pick: o.pick || [0, 1, 2] },
+      { r: 'note', no: '09', blk: 'Честное предупреждение', text: HONEST },
+      { r: 'form', no: '10' }
+    ];
+  }
+
+  function methodPage(o) {
+    return [
+      { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Услуги', href: '#/uslugi' }, { t: o.short }],
+        title: o.h1, lead: o.lead, facts: o.facts },
+      { r: 'cards', no: '02', blk: 'Узнаёте себя?', cols: 4, tone: 'cream',
+        eyebrow: 'Кому подходит', title: 'Узнаёте себя?',
+        lead: 'Остановите разрушение сустава и запустите его естественное восстановление. Пока часть хряща сохранена — сустав можно спасти.',
+        items: PAIN_INTRO.map(function (x) { return { t: '', d: x }; }) },
+      { r: 'numbered', no: '03', blk: 'Как это работает', bg: 'var(--mint-wash)',
+        eyebrow: 'Механизм', title: o.howTitle, lead: o.howLead, items: o.how, cols: o.howCols || 3 },
+      { r: 'cards', no: '04', blk: 'Преимущества', cols: 4, tone: 'wash',
+        eyebrow: 'Преимущества', title: 'Почему пациенты выбирают этот метод', items: o.pros },
+      { r: 'pills', no: '05', blk: 'Кому подходит', bg: 'var(--cream-wash)',
+        eyebrow: 'Показания', title: 'Кому это подходит', items: o.forWhom },
+      { r: 'doctors', no: '06' },
+      { r: 'reviews', no: '07', pick: o.pick || [0, 4, 3] },
+      { r: 'note', no: '08', blk: 'Честное предупреждение', text: HONEST },
+      { r: 'form', no: '09' }
+    ];
+  }
+
+  function directionPage(o) {
+    return [
+      { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Направления', href: '#/napravleniya' }, { t: o.short }],
+        title: o.h1, lead: o.lead, facts: o.facts },
+      { r: 'numbered', no: '02', blk: 'Как мы работаем', cols: 2,
+        eyebrow: 'Подход', title: 'Как устроена работа отделения',
+        items: [
+          { t: 'Опытные врачи', d: 'Кандидаты медицинских наук и врачи высшей категории' },
+          { t: 'Полный цикл реабилитации', d: 'От диагностики до возвращения к обычной нагрузке' },
+          { t: 'Индивидуальные программы лечения', d: 'Учитываем возраст, образ жизни и сопутствующие болезни' },
+          { t: 'Поддержка на всём пути', d: 'Врач ведёт вас на протяжении всего периода лечения и восстановления' }
+        ] },
+      { r: 'cards', no: '03', blk: 'Симптомы и показания', bg: 'var(--mint-wash)', cols: 4, tone: 'mint',
+        eyebrow: 'Симптомы', title: o.symptomsTitle, items: o.symptoms },
+      { r: 'diseases', no: '04', blk: 'Что лечим',
+        eyebrow: 'Что лечим', title: o.treatTitle, lead: o.treatLead, items: o.treat },
+      { r: 'pills', no: '05', blk: 'Методики', bg: 'var(--cream-wash)',
+        eyebrow: 'Методики', title: 'Лечение может включать разные методики',
+        items: o.techniques },
+      { r: 'doctors', no: '06' },
+      { r: 'reviews', no: '07', pick: o.pick || [0, 1, 2] },
+      { r: 'form', no: '08' }
+    ];
+  }
+
+  var PAGES = {
+
+    /* ── Услуги: хаб ── */
+    'uslugi': {
+      title: 'Услуги — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Услуги' }],
+          title: 'Мы эксперты в направлениях <span class="accent">ортопедии</span>',
+          lead: 'Пациенты обращаются в клинику ОДА при боли в коленях, спине, шее, плечевых и тазобедренных суставах. Лечение подбирается индивидуально после консультации врача и диагностики.',
+          facts: [{ n: '0 ₽', d: 'Первичный приём ортопеда и УЗИ' },
+            { n: '98%', d: 'пациентов избавились от боли' }] },
+        { r: 'diseases', no: '02', blk: 'Какие заболевания лечим',
+          eyebrow: 'Что лечим', title: 'Какие заболевания мы лечим в клинике ОДА',
+          lead: 'Избавляем от боли в суставах и позвоночнике без операции. Помогаем вернуть подвижность и радость жизни.',
+          items: [
+            { t: 'Артроз коленного сустава', how: 'SVF-терапия, PRP, уколы коллагена',
+              signs: ['Боль при ходьбе, приседаниях, подъёме по лестнице', 'Хруст и щелчки в колене', 'Ограничение подвижности, хромота'] },
+            { t: 'Артроз тазобедренного сустава', how: 'Без эндопротезирования: SVF-терапия, PRP',
+              signs: ['Боль в паху, ягодице, отдающая в ногу', 'Трудно вставать со стула, поворачиваться в постели', 'Хромота, укорочение ноги'] },
+            { t: 'Остеохондроз и боли в спине', how: 'Блокады, PRP-терапия, ЛФК',
+              signs: ['Боль в шее, грудном отделе, пояснице', 'Ограничение поворотов головы и корпуса', '«Прострелы», онемение рук или ног'] },
+            { t: 'Грыжи и протрузии позвоночника', how: 'Без ножа: PRP-терапия, медикаментозные блокады',
+              signs: ['Постоянная или приступообразная боль в спине', 'Боль, отдающая в ногу или руку', 'Онемение, слабость в конечности'] },
+            { t: 'Тендиниты и воспаления связок', how: 'PRP-терапия, уколы коллагена, ЛФК',
+              signs: ['«Локоть теннисиста», «плечо бегуна»', 'Боль при движении, усиливающаяся при нагрузке', 'Отёк и покраснение в области сухожилия'] },
+            { t: 'Боли у спортсменов', how: 'Без пауз в карьере: PRP-терапия, коллаген',
+              signs: ['Перегрузка суставов и связок', 'Хронические боли после тренировок', 'Желание быстро вернуться в спорт'] }
+          ] },
+        { r: 'cards', no: '03', blk: 'Страницы услуг', bg: 'var(--mint-wash)', cols: 3, tone: 'cream',
+          eyebrow: 'Разделы', title: 'Куда идти дальше',
+          items: [
+            { t: '<a style="text-decoration:none" href="#/uslugi/koleno">Лечение коленных суставов →</a>', d: 'Артроз, гонартроз, травмы менисков и связок, воспаление сухожилий' },
+            { t: '<a style="text-decoration:none" href="#/uslugi/taz">Лечение тазобедренных суставов →</a>', d: 'Коксартроз, асептический некроз, последствия травм, тендиниты и бурситы' },
+            { t: '<a style="text-decoration:none" href="#/uslugi/pozvonochnik">Лечение позвоночника →</a>', d: 'Остеохондроз, грыжи и протрузии, спондилоартроз, стеноз канала' },
+            { t: '<a style="text-decoration:none" href="#/uslugi/svf">SVF-терапия →</a>', d: 'Восстановление хряща стволовыми клетками из собственной жировой ткани' },
+            { t: '<a style="text-decoration:none" href="#/uslugi/prp">PRP-терапия →</a>', d: 'Плазма, обогащённая тромбоцитами: питание сустава и запуск заживления' },
+            { t: '<a style="text-decoration:none" href="#/uslugi/otk">ОТК-терапия →</a>', d: 'Жидкий коллаген: останавливает разрушение и восстанавливает хрящ изнутри' }
+          ] },
+        { r: 'stats', no: '04' },
+        { r: 'form', no: '05' }
+      ]
+    },
+
+    /* ── Услуги: колено ── */
+    'uslugi/koleno': {
+      title: 'Лечение коленного сустава — Клиника ОДА',
+      blocks: servicePage({
+        short: 'Коленный сустав',
+        h1: 'Лечение коленного сустава <span class="accent">без операции</span>',
+        lead: 'Возвращаем коленным суставам подвижность, полностью снимаем боль на 2–3 года и запускаем регенерацию хряща. Стоимость зависит от заболевания и стадии — на приёме врач определит план лечения и точную цену.',
+        facts: [{ n: '0 ₽', d: 'УЗИ, приём врача и план лечения' },
+          { n: '98%', d: 'пациентов убрали боль' },
+          { n: '2–3 года', d: 'держится эффект после курса' }],
+        organ: { acc: 'колено', nom: 'Колено' },
+        causesTitle: 'Точно определяем причину боли в колене',
+        causes: ['Артроз, гонартроз — истончение и разрушение хряща',
+          'Травмы менисков и связок', 'Воспаление сухожилий',
+          'Лишний вес — повышенная нагрузка на сустав', 'Возрастные изменения'],
+        risks: ['Хрящ продолжает разрушаться, кости начинают тереться друг о друга',
+          'Боль становится постоянной, появляется хромота',
+          'Мышцы бедра атрофируются из-за щажения ноги',
+          'Сустав деформируется — единственный выход остаётся операция по замене сустава'],
+        stepsTitle: 'Лечим колено изнутри',
+        stepsLead: 'Мы не приступаем к лечению, если это не наш профиль — на первом приёме врач честно скажет, поможет ли метод именно вам.',
+        pick: [1, 2, 4]
+      })
+    },
+
+    /* ── Услуги: тазобедренный ── */
+    'uslugi/taz': {
+      title: 'Лечение тазобедренного сустава — Клиника ОДА',
+      blocks: servicePage({
+        short: 'Тазобедренный сустав',
+        h1: 'Лечение тазобедренного сустава <span class="accent">без операции</span>',
+        lead: 'Уберём боль за 1–2 визита. Бесплатный приём ортопеда и УЗИ. Стоимость зависит от заболевания и стадии — на приёме врач определит план лечения и точную цену.',
+        facts: [{ n: '1–2 визита', d: 'чтобы убрать боль' },
+          { n: '2–5 лет', d: 'эффект лечения' },
+          { n: '0 ₽', d: 'бесплатный приём ортопеда' }],
+        organ: { acc: 'сустав', nom: 'Сустав' },
+        causesTitle: 'Почему возникает боль в тазобедренном суставе',
+        causes: ['Коксартроз — артроз тазобедренного сустава', 'Травмы и их последствия',
+          'Асептический некроз головки бедренной кости',
+          'Воспалительные заболевания — тендиниты, бурситы',
+          'Возрастные изменения', 'Лишний вес'],
+        risks: ['Хрящ продолжает разрушаться', 'Боль становится постоянной',
+          'Появляется хромота', 'Нога укорачивается, сустав деформируется',
+          'Единственный выход — операция по замене сустава'],
+        stepsTitle: 'Как мы лечим тазобедренный сустав',
+        stepsLead: 'Мы не снимаем боль на время — мы восстанавливаем ваш собственный хрящ.',
+        pick: [0, 2, 5]
+      })
+    },
+
+    /* ── Услуги: позвоночник ── */
+    'uslugi/pozvonochnik': {
+      title: 'Лечение позвоночника — Клиника ОДА',
+      blocks: servicePage({
+        short: 'Позвоночник',
+        h1: 'Лечение позвоночника <span class="accent">без операции</span>',
+        lead: 'Уберём боль в позвоночнике за 1–2 визита. Приём ведут кандидаты медицинских наук. УЗИ, приём и план лечения — бесплатно.',
+        facts: [{ n: '0 ₽', d: 'УЗИ, приём и план лечения' },
+          { n: '70–90%', d: 'снижение боли после курса' },
+          { n: '3 025', d: 'пациентов вернули радость движения' }],
+        organ: { acc: 'спину', nom: 'Спина' },
+        causesTitle: 'Почему болит спина и чем это опасно',
+        causes: ['Остеохондроз — изнашивание межпозвонковых дисков',
+          'Грыжа диска — выпячивание пульпозного ядра, сдавление нерва',
+          'Протрузия — начальная стадия грыжи',
+          'Спондилоартроз — артроз межпозвонковых суставов',
+          'Мышечно-тонический синдром — спазм мышц',
+          'Стеноз позвоночного канала — сужение канала, сдавление спинного мозга',
+          'Травмы и перегрузки — подъём тяжестей, резкие движения'],
+        risks: ['Боль становится хронической, усиливается при движении и в покое',
+          'Трудно наклониться, повернуть голову, долго сидеть',
+          'Развиваются слабость и онемение в руках или ногах',
+          'Мышцы спины атрофируются, формируется неправильная осанка',
+          'В тяжёлых случаях — потеря контроля над тазовыми органами, паралич'],
+        stepsTitle: 'Как мы лечим позвоночник',
+        stepsLead: 'Самое важное — правильно определить причину боли. Врач выслушает жалобы, проведёт неврологический тест, проверит рефлексы и чувствительность.',
+        pick: [1, 0, 5]
+      })
+    },
+
+    /* ── Методы: SVF ── */
+    'uslugi/svf': {
+      title: 'SVF-терапия — Клиника ОДА',
+      blocks: methodPage({
+        short: 'SVF-терапия',
+        h1: 'SVF-терапия суставов и позвоночника',
+        lead: 'Реальная альтернатива операции. Регенеративная медицина — мировой стандарт лечения суставов, который позволяет «вырастить» собственный хрящ, а не заменять его металлом и не глушить боль симптоматическим лечением.',
+        facts: [{ n: '30+ лет', d: 'метод применяется на Западе' },
+          { n: '≈ 1 час', d: 'занимает процедура, без госпитализации' },
+          { n: '0 ₽', d: 'бесплатный приём ортопеда и УЗИ' }],
+        howTitle: 'Как проходит процедура Bio-osteo',
+        howLead: 'Врач берёт небольшое количество подкожной жировой ткани и плазмы крови пациента, помещает пробирки в центрифугу для фильтрации и под местной анестезией вводит биоимплант в больной сустав.',
+        how: [
+          { t: 'Забор материала', d: 'Небольшое количество собственной жировой ткани и плазмы крови пациента' },
+          { t: 'Фильтрация', d: 'Пробирки помещаются в специальную центрифугу, где выделяется клеточная фракция' },
+          { t: 'Введение биоимпланта', d: 'Под местной анестезией врач вводит препарат в сустав в нужных пропорциях' }
+        ],
+        pros: [
+          { t: 'Собственный биоматериал', d: 'Процедура основана на клетках самого пациента — это обеспечивает безопасность и минимальный риск отторжения.' },
+          { t: 'Быстрый результат', d: 'Лечение сустава за один укол обеспечивает облегчение симптомов и восстановление функций.' },
+          { t: 'Без госпитализации', d: 'Процедура не требует длительной госпитализации — пациент возвращается к обычной жизни в тот же день.' },
+          { t: 'Легитимность метода', d: 'Используются клетки самого пациента, изъятые из его жировой ткани и обработанные в его присутствии — единственный официально зарегистрированный в России способ получения SVF.' }
+        ],
+        forWhom: ['Пациенты с артрозами 1–3 степени',
+          'Пациенты с остеохондрозом и другими заболеваниями позвоночника',
+          'Те, кому предложили эндопротезирование, но хочется обойтись без операции',
+          'Отказавшиеся от повторных курсов в поликлинике из-за кратковременного эффекта',
+          'Спортсмены и активные пациенты, которым важно быстро вернуться к нагрузкам'],
+        pick: [0, 4, 2]
+      })
+    },
+
+    /* ── Методы: PRP ── */
+    'uslugi/prp': {
+      title: 'PRP-терапия — Клиника ОДА',
+      blocks: methodPage({
+        short: 'PRP-терапия',
+        h1: 'PRP-терапия суставов и позвоночника',
+        lead: 'Избавим от боли в колене, спине или плече. Без операции, без наркоза, без больничного. PRP — это плазма с высокой концентрацией тромбоцитов, природный «ускоритель регенерации».',
+        facts: [{ n: 'до 85%', d: 'пациентов с артрозом 1–2 стадии отмечают улучшение' },
+          { n: 'до 70%', d: 'избегают операции в течение 2–3 лет' },
+          { n: '5–10×', d: 'выше концентрация тромбоцитов, чем в обычной крови' }],
+        howTitle: 'Как работает PRP-терапия',
+        howLead: 'Попав в больное место, тромбоциты высвобождают факторы роста — белки, которые запускают заживление.',
+        how: [
+          { t: 'Подготовка плазмы', d: 'Врач забирает из пробирки плазму, в которой концентрация тромбоцитов в 5–10 раз выше, чем в обычной крови' },
+          { t: 'Инъекция под контролем УЗИ', d: 'Препарат для точности вводится в полость сустава либо в связки и сухожилия' },
+          { t: 'Запуск регенерации', d: 'Факторы роста стимулируют деление хондроцитов, привлекают стволовые клетки, ускоряют образование сосудов, убирают воспаление и боль' }
+        ],
+        pros: [
+          { t: 'Экологичность', d: 'Вы не вводите в организм чужеродные вещества — это максимально физиологичное лечение, которое работает по инструкции вашего организма.' },
+          { t: 'Безопасность', d: 'Собственный биоматериал исключает аллергию и отторжение.' },
+          { t: 'Доказанная эффективность', d: 'До 85% пациентов с артрозом 1–2 стадии отмечают значительное улучшение после курса.' },
+          { t: 'Без больничного', d: 'Вы возвращаетесь к привычной жизни — ходьбе, работе, хобби — в день процедуры.' }
+        ],
+        forWhom: ['Хруст и боль в колене при ходьбе или подъёме по лестнице',
+          'Боль в спине или шее, которая отдаёт в ногу или руку',
+          'Утренняя скованность и отёк сустава',
+          'Мази, таблетки и БАДы дают слабый или временный эффект',
+          'Спортивные перегрузки суставов и связок'],
+        pick: [4, 3, 1]
+      })
+    },
+
+    /* ── Методы: ОТК ── */
+    'uslugi/otk': {
+      title: 'ОТК-терапия — Клиника ОДА',
+      blocks: methodPage({
+        short: 'ОТК-терапия',
+        h1: 'ОТК-терапия: лечение суставов коллагеном',
+        lead: 'Снимает боль и воспаление сустава, останавливает разрушение хряща и запускает его восстановление изнутри. Без операции и наркоза.',
+        facts: [{ n: 'Через дни', d: 'боль уходит уже через несколько дней' },
+          { n: '0 ₽', d: 'бесплатная консультация и УЗИ' },
+          { n: '1–2 стадия', d: 'оптимальные стадии артроза для метода' }],
+        howTitle: 'Как действует жидкий коллаген',
+        howLead: 'Организм получает готовый «строительный материал» для восстановления тканей.',
+        how: [
+          { t: 'Смешивается со «смазкой» сустава', d: 'Врач под контролем УЗИ вводит препарат в полость сустава. Жидкий коллаген смешивается с синовиальной жидкостью — колено перестаёт хрустеть и щёлкать' },
+          { t: 'Заполняет повреждения хряща', d: 'Частицы коллагена проникают в повреждённый хрящ и заполняют микротрещины' },
+          { t: 'Будит клетки хряща', d: 'Коллаген активирует спящие хондроциты — они начинают делиться и замещать разрушенные участки. Сустав восстанавливается изнутри' }
+        ],
+        pros: [
+          { t: 'Снимает боль и воспаление', d: 'Эффект заметен уже через несколько дней после процедуры.' },
+          { t: 'Останавливает разрушение', d: 'Коллаген заполняет повреждения хряща и не даёт процессу идти дальше.' },
+          { t: 'Восстанавливает изнутри', d: 'Активирует собственные клетки хряща вместо маскировки симптомов.' },
+          { t: 'Возвращает подвижность', d: 'Улучшает качество синовиальной жидкости — кости скользят без трения.' }
+        ],
+        forWhom: ['Пациенты с артрозами 1–2 степени',
+          'Пациенты с остеохондрозом и другими заболеваниями позвоночника',
+          'Отказавшиеся от повторных курсов в поликлинике из-за кратковременного эффекта',
+          'Спортсмены и активные пациенты, которым важно быстро вернуться к нагрузкам'],
+        pick: [2, 0, 5]
+      })
+    },
+
+    /* ── Направления: хаб ── */
+    'napravleniya': {
+      title: 'Направления — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Направления' }],
+          title: 'Основные <span class="accent">направления</span>',
+          lead: '«ODA» — медицинский центр, оказывающий специализированную помощь в лечении суставов. Консультации, диагностика опорно-двигательного аппарата, индивидуальное безоперационное лечение и процедуры для восстановления после травм и операций.',
+          facts: [{ n: '4', d: 'направления в одной клинике' },
+            { n: '9 лет', d: 'убираем боль в суставах' }] },
+        { r: 'cards', no: '02', blk: 'Направления', cols: 4, tone: 'cream',
+          eyebrow: 'Отделения', title: 'Выберите направление',
+          items: [
+            { t: '<a style="text-decoration:none" href="#/napravleniya/nevrologiya">Неврология →</a>', d: 'Диагностика и лечение заболеваний нервной системы. Профилактика нарушений' },
+            { t: '<a style="text-decoration:none" href="#/napravleniya/ortopediya">Ортопедия →</a>', d: 'Диагностика и лечение опорно-двигательного аппарата. Реабилитация' },
+            { t: '<a style="text-decoration:none" href="#/napravleniya/terapiya">Терапия →</a>', d: 'Профилактика, диагностика и лечение внутренних органов не хирургическим методом' },
+            { t: '<a style="text-decoration:none" href="#/napravleniya/uzi">УЗИ →</a>', d: 'Исследование внутренних органов и тканей с помощью ультразвуковых волн' }
+          ] },
+        { r: 'methods', no: '03', bg: 'var(--mint-wash)' },
+        { r: 'doctors', no: '04' },
+        { r: 'form', no: '05' }
+      ]
+    },
+
+    /* ── Направления: неврология ── */
+    'napravleniya/nevrologiya': {
+      title: 'Отделение неврологии — Клиника ОДА',
+      blocks: directionPage({
+        short: 'Неврология',
+        h1: 'Отделение <span class="accent">неврологии</span>',
+        lead: 'Диагностируем и лечим заболевания нервной системы, которые вызывают боль в спине и шее, онемение рук и ног. Профилактика нарушений и лечение без операции.',
+        facts: [{ n: '20 лет', d: 'опыт невролога высшей категории' },
+          { n: '0 ₽', d: 'первичная консультация невролога' }],
+        symptomsTitle: 'Симптомы и показания к лечению неврологических заболеваний',
+        symptoms: [
+          { t: 'Боли', d: 'В области поражённого участка или вокруг него — спина, суставы, локти, колени, кисти' },
+          { t: 'Нарушения функций', d: 'Ограничение объёма движения, плохая подвижность и хруст в суставах' },
+          { t: 'Чувствительность', d: 'Онемение в руках и ногах, ломота и ноющие боли в связи со сменой погоды' },
+          { t: 'Недомогание', d: 'Слабость, головные боли, головокружение, раздражительность' }
+        ],
+        treatTitle: 'Что лечит невролог клиники ОДА',
+        treatLead: 'После детального обследования организма врач-невролог разработает и назначит индивидуальный курс лечения.',
+        treat: [
+          { t: 'Остеохондроз с корешковым синдромом', how: 'Блокады, PRP-терапия, ЛФК',
+            signs: ['«Прострелы» в спине и шее', 'Боль, отдающая в руку или ногу', 'Онемение и слабость в конечности'] },
+          { t: 'Межрёберная невралгия', how: 'Медикаментозная терапия, физиотерапия',
+            signs: ['Острая боль по ходу межреберья', 'Усиление боли при вдохе и движении', 'Болезненность при надавливании'] },
+          { t: 'Головные боли и головокружения', how: 'Диагностика причины, индивидуальная терапия',
+            signs: ['Регулярные головные боли', 'Головокружение при смене положения', 'Шум в ушах, тошнота'] },
+          { t: 'Нарушения чувствительности', how: 'Неврологический тест, УЗИ, терапия',
+            signs: ['Онемение рук и ног', 'Покалывание и «мурашки»', 'Снижение чувствительности кожи'] },
+          { t: 'Хронический болевой синдром', how: 'Целостный подход: ищем и лечим причину',
+            signs: ['Боль длится месяцами', 'Обезболивающие помогают всё хуже', 'Боль мешает спать и работать'] },
+          { t: 'Грыжи и протрузии дисков', how: 'PRP-терапия, медикаментозные блокады',
+            signs: ['Постоянная боль в спине', 'Боль при наклонах и поворотах', 'Слабость в ноге или руке'] }
+        ],
+        techniques: ['Медикаментозную терапию', 'Коррекцию образа жизни и питания',
+          'Применение методов физиотерапии', 'В крайнем случае — хирургическую',
+          'Лечебные блокады', 'Программы ЛФК'],
+        pick: [1, 5, 3]
+      })
+    },
+
+    /* ── Направления: ортопедия ── */
+    'napravleniya/ortopediya': {
+      title: 'Отделение ортопедии — Клиника ОДА',
+      blocks: directionPage({
+        short: 'Ортопедия',
+        h1: 'Отделение <span class="accent">ортопедии</span>',
+        lead: 'Лечим опорно-двигательный аппарат без операции. Используем регенеративные методы SVF, PRP, коллаген и программы ЛФК. Реабилитация после травм и операций.',
+        facts: [{ n: '98%', d: 'пациентов убрали боль' },
+          { n: '2–5 лет', d: 'эффект терапии' },
+          { n: '0 ₽', d: 'приём ортопеда и УЗИ' }],
+        symptomsTitle: 'Когда пора к ортопеду',
+        symptoms: [
+          { t: 'Боль в суставе', d: 'При ходьбе, приседаниях, подъёме по лестнице или в покое' },
+          { t: 'Хруст и щелчки', d: 'Сустав хрустит при движении, появляется утренняя скованность' },
+          { t: 'Ограничение движения', d: 'Трудно вставать со стула, наклоняться, поворачиваться' },
+          { t: 'Хромота и отёк', d: 'Изменилась походка, сустав отекает после нагрузки' }
+        ],
+        treatTitle: 'Что лечит ортопед клиники ОДА',
+        treatLead: 'Избавляем от боли в суставах и позвоночнике без операции. Помогаем вернуть подвижность и радость жизни.',
+        treat: [
+          { t: 'Артроз коленных суставов', how: 'SVF-терапия, PRP, уколы коллагена',
+            signs: ['Боль при ходьбе и на лестнице', 'Хруст и щелчки в колене', 'Ограничение подвижности, хромота'] },
+          { t: 'Артроз тазобедренных суставов', how: 'Без эндопротезирования: SVF, PRP',
+            signs: ['Боль в паху и ягодице', 'Трудно вставать со стула', 'Хромота, укорочение ноги'] },
+          { t: 'Грыжи и протрузии позвоночника', how: 'PRP-терапия, блокады',
+            signs: ['Боль в спине, отдающая в ногу', 'Онемение и слабость в конечности', 'Ограничение наклонов'] },
+          { t: 'Тендиниты, «локоть теннисиста»', how: 'PRP-терапия, коллаген, ЛФК',
+            signs: ['Боль при движении и нагрузке', 'Отёк в области сухожилия', 'Слабость в кисти или плече'] },
+          { t: 'Посттравматическая реабилитация', how: 'Индивидуальные программы ЛФК и физиотерапии',
+            signs: ['Боль после травмы или операции', 'Сустав не восстановил подвижность', 'Мышцы ослабли из-за щажения'] },
+          { t: 'Спортивные перегрузки', how: 'Без пауз в карьере: PRP, коллаген',
+            signs: ['Хронические боли после тренировок', 'Перегрузка суставов и связок', 'Нужно быстро вернуться в спорт'] }
+        ],
+        techniques: ['SVF-терапию стволовыми клетками', 'PRP-терапию плазмой',
+          'ОТК-терапию коллагеном', 'Лечебные блокады',
+          'Программы ЛФК и физиотерапии', 'УЗИ-контроль на каждом этапе'],
+        pick: [0, 4, 2]
+      })
+    },
+
+    /* ── Направления: терапия ── */
+    'napravleniya/terapiya': {
+      title: 'Отделение терапии — Клиника ОДА',
+      blocks: directionPage({
+        short: 'Терапия',
+        h1: 'Отделение <span class="accent">терапии</span>',
+        lead: 'Профилактика, диагностика и лечение заболеваний внутренних органов не хирургическим методом. Терапевт готовит пациентов с хроническими заболеваниями к регенеративным процедурам, чтобы лечение было максимально безопасным.',
+        facts: [{ n: '16 лет', d: 'практики у терапевта клиники' },
+          { n: 'Безопасно', d: 'подготовка к процедурам с учётом хронических болезней' }],
+        symptomsTitle: 'С чем обращаются к терапевту',
+        symptoms: [
+          { t: 'Общее недомогание', d: 'Слабость, утомляемость, снижение работоспособности' },
+          { t: 'Хронические болезни', d: 'Нужен контроль сопутствующих заболеваний и подбор терапии' },
+          { t: 'Подготовка к процедуре', d: 'Перед SVF-, PRP- или ОТК-терапией нужна оценка состояния' },
+          { t: 'Профилактика', d: 'Комплексное обследование и наблюдение в динамике' }
+        ],
+        treatTitle: 'Чем занимается терапевт клиники ОДА',
+        treatLead: 'Первичная диагностика, наблюдение за пациентами с сопутствующими хроническими заболеваниями и подготовка к регенеративным процедурам.',
+        treat: [
+          { t: 'Комплексные обследования', how: 'Анализы и лаборатория в клинике',
+            signs: ['Нужна общая картина состояния здоровья', 'Требуется заключение перед процедурой', 'Давно не проходили обследование'] },
+          { t: 'Лечение хронических заболеваний', how: 'Индивидуальная схема наблюдения',
+            signs: ['Заболевание требует постоянного контроля', 'Нужна коррекция назначенной терапии', 'Появились новые жалобы'] },
+          { t: 'Подбор индивидуальной терапии', how: 'Учитываем возраст, образ жизни, сопутствующие болезни',
+            signs: ['Прежнее лечение не помогает', 'Много назначений от разных врачей', 'Нужно свести схему воедино'] }
+        ],
+        techniques: ['Комплексные обследования', 'Анализы и лабораторную диагностику',
+          'Медикаментозную терапию', 'Контроль сопутствующих болезней',
+          'Коррекцию образа жизни и питания'],
+        pick: [5, 3, 1]
+      })
+    },
+
+    /* ── Направления: УЗИ ── */
+    'napravleniya/uzi': {
+      title: 'УЗИ-диагностика — Клиника ОДА',
+      blocks: directionPage({
+        short: 'УЗИ',
+        h1: '<span class="accent">УЗИ</span>-диагностика',
+        lead: 'Метод исследования внутренних органов и тканей с помощью ультразвуковых волн. Исследуем суставы, внутренние органы и мягкие ткани на современном аппарате. Расшифровка врача — в день приёма.',
+        facts: [{ n: 'В день приёма', d: 'расшифровка врача и план лечения' },
+          { n: '0 ₽', d: 'УЗИ сустава на первичной консультации' }],
+        symptomsTitle: 'Когда нужно УЗИ',
+        symptoms: [
+          { t: 'Боль в суставе', d: 'Нужно увидеть состояние хряща, связок и синовиальной жидкости' },
+          { t: 'Контроль лечения', d: 'Через 3 месяца после курса — оценить восстановление хряща' },
+          { t: 'Перед процедурой', d: 'Определить точку введения препарата и объём поражения' },
+          { t: 'Плановая диагностика', d: 'Обследование внутренних органов, мягких тканей и сосудов' }
+        ],
+        treatTitle: 'Что исследуем',
+        treatLead: 'Ультразвук безопасен, не требует подготовки в большинстве случаев и даёт результат сразу на приёме.',
+        treat: [
+          { t: 'УЗИ суставов', how: 'Колени, плечи, тазобедренные суставы',
+            signs: ['Состояние хряща и его толщина', 'Наличие выпота и воспаления', 'Повреждения связок и менисков'] },
+          { t: 'УЗИ органов брюшной полости', how: 'Плановое и по показаниям',
+            signs: ['Печень, желчный пузырь, поджелудочная', 'Селезёнка и почки', 'Контроль в динамике'] },
+          { t: 'УЗИ мягких тканей и сосудов', how: 'Диагностика воспалений и нарушений кровотока',
+            signs: ['Отёки и уплотнения', 'Воспаление сухожилий', 'Оценка кровотока'] }
+        ],
+        techniques: ['УЗИ коленных, плечевых и тазобедренных суставов',
+          'УЗИ органов брюшной полости', 'УЗИ мягких тканей и сосудов',
+          'Контроль введения препарата под УЗИ', 'Расшифровку врача в день приёма'],
+        pick: [0, 1, 4]
+      })
+    },
+
+    /* ── Врачи ── */
+    'vrachi': {
+      title: 'Врачи клиники — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Врачи' }],
+          title: 'Врачи <span class="accent">клиники</span>',
+          lead: 'В ОДА для вас работают кандидаты медицинских наук, эксперты в области ортопедии и врачи высшей категории. Ежегодно наши врачи проходят стажировки в ведущих центрах регенеративной медицины России и Европы.',
+          facts: [{ n: '62 года', d: 'суммарный врачебный стаж команды' },
+            { n: '4', d: 'специалиста: ортопеды, невролог, терапевт' }] },
+        { r: 'doctors', no: '02', title: 'Наши специалисты' },
+        { r: 'cards', no: '03', blk: 'Квалификация', cols: 2, tone: 'cream',
+          eyebrow: 'Квалификация', title: 'Почему им можно доверить сустав',
+          items: [
+            { t: 'Регулярное повышение квалификации', d: 'Ежегодные стажировки в ведущих центрах регенеративной медицины России и Европы, участие в профильных конгрессах.' },
+            { t: 'Современные технологии', d: 'Вы получаете не просто «проверенный годами» подход, а самые современные и безопасные технологии лечения суставов.' },
+            { t: 'Мультидисциплинарный подход', d: 'Ортопеды и неврологи разбирают сложные случаи совместно — это повышает точность диагноза и лечения.' },
+            { t: 'Честность в показаниях', d: 'Если случай не нашего профиля, мы прямо об этом скажем и не станем браться за лечение.' }
+          ] },
+        { r: 'reviews', no: '04', title: 'Что говорят пациенты', pick: [3, 4, 5] },
+        { r: 'form', no: '05' }
+      ]
+    },
+
+    /* ── Отзывы ── */
+    'otzyvy': {
+      title: 'Отзывы пациентов — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Отзывы' }],
+          title: 'Отзывы <span class="accent">пациентов</span>',
+          lead: 'Реальные истории пациентов клиники ОДА — о боли, которая ушла, и движении, которое вернулось.',
+          facts: [{ n: '3 025', d: 'новых пациентов' },
+            { n: '98%', d: 'убрали боль' }] },
+        { r: 'reviews', no: '02', title: 'Истории пациентов', pick: [0, 1, 2] },
+        { r: 'reviews', no: '03', title: 'Отзывы о врачах', pick: [3, 4, 5] },
+        { r: 'band', no: '04', blk: 'Призыв', big: 'Убедились, что это работает?',
+          t: 'Теперь ваша очередь',
+          d: 'Приходите на бесплатную консультацию — мы сделаем УЗИ вашего сустава и скажем, можно ли помочь так же.' },
+        { r: 'form', no: '05' }
+      ]
+    },
+
+    /* ── О нас ── */
+    'o-nas': {
+      title: 'О клинике — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'О нас' }],
+          title: 'О клинике <span class="accent">«ODA»</span>',
+          lead: '«ODA» — медицинский центр, оказывающий специализированную помощь в лечении суставов. Мы работаем с пациентами, которые хотят реально решить проблему, а не временно убрать боль.',
+          facts: [{ n: '9 лет', d: 'убираем боль в суставах' },
+            { n: '3 025', d: 'новых пациентов' },
+            { n: '1 623', d: 'курса восстановления' }] },
+        { r: 'cards', no: '02', blk: 'Чем занимаемся', cols: 4, tone: 'wash',
+          eyebrow: 'О клинике', title: 'Чем мы занимаемся',
+          items: [
+            { t: 'Консультации', d: 'Консультации и сбор анамнеза по симптомам и заболеваниям' },
+            { t: 'Диагностика', d: 'Диагностика заболеваний опорно-двигательного аппарата и эндокринной системы' },
+            { t: 'План лечения', d: 'Назначение индивидуального безоперационного лечения спины и суставов' },
+            { t: 'Процедуры', d: 'Лечебно-медикаментозные манипуляции для лечения, восстановления и реабилитации после травм и операций' }
+          ] },
+        { r: 'cards', no: '03', blk: 'Принципы', bg: 'var(--mint-wash)', cols: 3, tone: 'cream',
+          eyebrow: 'Принципы', title: 'Как мы работаем',
+          items: [
+            { t: 'Индивидуальный подход', d: 'Учитываем возраст, образ жизни и сопутствующие болезни каждого пациента.' },
+            { t: 'Безоперационные методики', d: 'Инъекции PRP и гиалуроната, медикаментозная терапия, регенеративные методы.' },
+            { t: 'Полный цикл', d: 'Консультация, диагностика, лечение и программы ЛФК для возвращения подвижности.' }
+          ] },
+        { r: 'stats', no: '04' },
+        { r: 'methods', no: '05' },
+        { r: 'band', no: '06', blk: 'Лицензии', big: 'Лицензия Л041-01126-23/03746512',
+          t: 'Лицензии и сертификаты',
+          d: '«ODA» — команда профессионалов, объединённых целью восстановления здоровья и жизни без боли. Наши лицензии и сертификаты подтверждают высокий уровень квалификации и ответственности. Лицензия выдана 14.11.2025 г.' },
+        { r: 'doctors', no: '07' },
+        { r: 'form', no: '08' }
+      ]
+    },
+
+    /* ── Контакты ── */
+    'kontakty': {
+      title: 'Контакты — Клиника ОДА',
+      blocks: [
+        { r: 'hero', crumbs: [{ t: 'Главная', href: '#/' }, { t: 'Контакты' }],
+          title: 'Связаться <span class="accent">с нами</span>',
+          lead: 'Клиника находится в Краснодаре на улице Суздальской, 11. Запишитесь по телефону или через форму — свяжемся в течение 15 минут в рабочие часы.',
+          facts: [{ n: '+7 (861) 299-95-15', d: 'Телефон клиники' },
+            { n: 'ПН–СБ 9:00–18:00', d: 'Воскресенье — выходной' }] },
+        { r: 'contacts', no: '02' },
+        { r: 'form', no: '03' }
+      ]
+    }
+  };
+
+  /* блок контактов — только на странице «Контакты» */
+  R.contacts = function (b) {
+    return '<section class="sec blk" style="background:var(--mint-wash)">' +
+      '<span class="blk__tag"><i>' + b.no + '</i>Контакты</span><div class="wrap"><div class="cts">' +
+      '<div class="reveal"><p class="eyebrow">Контакты</p><h2 class="h2">Как нас найти</h2>' +
+      '<div class="cts__list">' +
+      '<div><p class="cts__k">Адрес</p><p class="cts__v">г. Краснодар, ул. Суздальская 11</p></div>' +
+      '<div><p class="cts__k">Телефон</p><a class="cts__v" href="tel:+78612999515">+7 (861) 299-95-15</a></div>' +
+      '<div><p class="cts__k">Режим работы</p><p class="cts__v">ПН–СБ: с 9:00 до 18:00<br>ВС: выходной</p></div>' +
+      '<div><p class="cts__k">Реквизиты</p><p class="cts__v" style="font-size:16px">ООО «ODA» · ИНН 2311375768<br>Лицензия Л041-01126-23/03746512</p></div>' +
+      '</div></div>' +
+      '<div class="cts__map reveal"><div class="cts__pin"><span class="cts__pin-dot">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle class="ln" style="stroke:#fff" cx="12" cy="10" r="2.4"/></svg>' +
+      '</span><span class="cts__pin-lbl">ул. Суздальская, 11</span></div>' +
+      '<p style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--bg-olive)">На Тильде — интерактивная карта Яндекса</p>' +
+      '</div></div></div></section>';
+  };
+
+  /* ═══ Роутер ═══ */
+
+  var app = document.getElementById('app');
+  if (!app) return;
+
+  function build(key) {
+    var page = PAGES[key];
+    if (!page) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'page';
+    wrap.setAttribute('data-page', key);
+    wrap.innerHTML = page.blocks.map(function (b) {
+      var fn = R[b.r];
+      return fn ? fn(b) : '';
+    }).join('');
+    app.appendChild(wrap);
+    if (window.ODA) window.ODA.bind(wrap);
+    return wrap;
+  }
+
+  function route() {
+    var raw = (location.hash || '').replace(/^#\/?/, '').replace(/\/$/, '');
+    var key = raw === '' || raw === 'zapis' ? 'home' : raw;
+
+    /* якоря вида #zapis на главной оставляем как есть */
+    if (!PAGES[key] && key !== 'home') key = 'home';
+
+    var target = app.querySelector('[data-page="' + key + '"]') ||
+      (key !== 'home' ? build(key) : null);
+    if (!target) return;
+
+    Array.prototype.forEach.call(app.querySelectorAll('.page'), function (p) {
+      p.classList.toggle('is-active', p === target);
+    });
+
+    var t = PAGES[key] && PAGES[key].title;
+    document.title = t || 'Редизайн ОДА';
+
+    if (raw !== 'zapis') window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* «Записаться» ведёт к форме текущей страницы */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('[data-book], a[href="#zapis"]');
+    if (!a) return;
+    ev.preventDefault();
+    var active = app.querySelector('.page.is-active');
+    var form = active && active.querySelector('.form-block, .form');
+    if (form) form.scrollIntoView({ behavior: window.ODA && window.ODA.reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
+</script>

@@ -67,6 +67,7 @@ def build_logo() -> str:
 
 def main() -> None:
     tpl = (ROOT / "build" / "index.tpl.html").read_text(encoding="utf-8")
+    tpl += "\n" + (ROOT / "build" / "pages.tpl.html").read_text(encoding="utf-8")
     subs = {
         "__FONT_FACES__": build_fonts(),
         "__LOGO_SVG__": build_logo(),
