@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Собирает страницу с 20 креативами Авито на утверждение."""
 import base64
+import io
 import pathlib
 import sys
+
+from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -53,6 +56,16 @@ def b64(p: pathlib.Path) -> str:
     return base64.b64encode(p.read_bytes()).decode("ascii")
 
 
+def preview(p: pathlib.Path, width: int = 960) -> str:
+    """Уменьшенная копия для страницы: 80 полноразмерных картинок весят 11 МБ
+    и страница упёрлась бы в лимит. В папке avito/ лежат оригиналы."""
+    im = Image.open(p).convert("RGB")
+    im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=82, optimize=True)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
 def fonts_css() -> str:
     out = []
     for fam, stem, w in FACES:
@@ -67,23 +80,30 @@ def fonts_css() -> str:
 
 
 def main() -> None:
+    SLIDE_NAMES = [("", "Обложка"), ("-2-benefits", "Выгоды"),
+                   ("-3-causes", "Причины и симптомы"), ("-4-diag", "Диагностика")]
     cards = []
     for ad in ADS:
         n = ad["n"]
-        jpg = IMG / f"avito-{n:02d}.jpg"
-        if not jpg.exists():
-            sys.exit(f"нет файла {jpg}. Сначала: python3 build/avito.py")
-        size_kb = jpg.stat().st_size / 1024
+        shots = []
+        for suffix, label in SLIDE_NAMES:
+            jpg = IMG / f"avito-{n:02d}{suffix}.jpg"
+            if not jpg.exists():
+                sys.exit(f"нет файла {jpg}. Сначала: python3 build/avito.py и build/avito_extra.py")
+            shots.append(
+                f'<figure class="shot"><img src="data:image/jpeg;base64,{preview(jpg)}" '
+                f'width="960" height="720" loading="lazy" '
+                f'alt="Объявление {n}, слайд «{label}»">'
+                f'<figcaption>{label}</figcaption></figure>')
         cards.append(f"""
-  <figure class="card">
-    <img src="data:image/jpeg;base64,{b64(jpg)}" width="1920" height="1440"
-         alt="Креатив {n}: {ad['t'].replace('<br>', ' ')}" loading="lazy">
-    <figcaption>
+  <section class="ad">
+    <header class="ad__h">
       <p class="num">Объявление {n}</p>
-      <p class="ttl">{TITLES[n]}</p>
-      <p class="meta">avito-{n:02d}.jpg · 1920×1440 · {size_kb:.0f} КБ</p>
-    </figcaption>
-  </figure>""")
+      <h2 class="ttl">{TITLES[n]}</h2>
+      <p class="meta">avito-{n:02d}.jpg · -2-benefits · -3-causes · -4-diag &nbsp;·&nbsp; 1920×1440</p>
+    </header>
+    <div class="shots">{"".join(shots)}</div>
+  </section>""")
 
     html = f"""<title>Креативы ОДА для Авито</title>
 <style>
@@ -119,18 +139,21 @@ img{{max-width:100%; height:auto; display:block}}
   padding:9px 18px}}
 .specs b{{font-family:var(--fd); font-weight:500; color:var(--acent)}}
 
-.grid{{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(20px,3vw,34px); padding:clamp(34px,5vw,56px) 0}}
-.card{{margin:0; border:1px solid var(--neutral); border-radius:18px; overflow:hidden;
-  background:#fff; transition:box-shadow .4s, transform .4s}}
-.card:hover{{transform:translateY(-4px); box-shadow:0 16px 42px rgba(49,112,110,.13)}}
-figcaption{{padding:18px 22px 22px}}
+.grid{{padding:clamp(30px,4vw,48px) 0; display:grid; gap:clamp(34px,5vw,60px)}}
+.ad{{border-top:1px solid var(--neutral); padding-top:clamp(24px,3vw,34px)}}
+.ad__h{{margin-bottom:22px}}
 .num{{margin:0 0 6px; font-size:12px; font-weight:600; letter-spacing:.12em;
   text-transform:uppercase; color:var(--warm-acent)}}
-.ttl{{margin:0 0 8px; font-family:var(--fd); font-size:19px; font-weight:500;
-  color:var(--acent); line-height:1.25}}
+.ttl{{margin:0 0 8px; font-family:var(--fd); font-size:clamp(20px,2.4vw,27px);
+  font-weight:500; color:var(--acent); line-height:1.2; text-wrap:balance}}
 .meta{{margin:0; font-size:13.5px; color:var(--ink-soft);
-  font-variant-numeric:tabular-nums}}
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere}}
+.shots{{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,2vw,22px)}}
+.shot{{margin:0; border:1px solid var(--neutral); border-radius:14px; overflow:hidden;
+  background:#fff; transition:box-shadow .4s, transform .4s}}
+.shot:hover{{transform:translateY(-3px); box-shadow:0 14px 36px rgba(49,112,110,.13)}}
+.shot figcaption{{padding:11px 16px 14px; font-size:13.5px; color:var(--ink-soft)}}
 
 .note{{background:var(--decorative); border-radius:18px; padding:clamp(22px,3vw,32px);
   margin:0 0 clamp(34px,5vw,52px)}}
@@ -144,15 +167,15 @@ figcaption{{padding:18px 22px 22px}}
   width:6px; height:6px; border-radius:50%; background:var(--acent)}}
 .note li:last-child{{margin-bottom:0}}
 
-@media (max-width:760px){{.grid{{grid-template-columns:1fr}}}}
+@media (max-width:760px){{.shots{{grid-template-columns:1fr}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition-duration:.001ms !important}}}}
 </style>
 
 <header class="top">
   <div class="wrap">
     <p class="eyebrow">Медицинский центр ODA · Краснодар</p>
-    <h1>20 креативов <em>для Авито</em></h1>
-    <p>По одному на каждое объявление из медиаплана. Палитра, шрифты и иконки —
+    <h1>80 креативов <em>для Авито</em></h1>
+    <p>По четыре слайда на каждое из 20 объявлений медиаплана: обложка, выгоды, причины и симптомы, диагностика. Палитра, шрифты и иконки —
       из брендбука. Формат и содержание — под требования Авито.</p>
   </div>
 </header>
@@ -162,8 +185,8 @@ figcaption{{padding:18px 22px 22px}}
     <ul>
       <li><b>1920×1440</b> — рекомендованный размер</li>
       <li><b>4:3</b> — горизонтальный формат</li>
-      <li><b>JPEG</b>, до 155 КБ на файл</li>
-      <li><b>20</b> разных макетов, без дублей</li>
+      <li><b>JPEG</b>, до 200 КБ на файл</li>
+      <li><b>80</b> изображений: 20 объявлений × 4 слайда</li>
       <li>Без телефонов, ссылок и адресов</li>
       <li>С предупреждением о противопоказаниях</li>
     </ul>
