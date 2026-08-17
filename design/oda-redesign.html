@@ -239,7 +239,11 @@ button,input{font:inherit; color:inherit}
 }
 .hero__badge b{display:block; font-family:var(--font-display); font-size:21px;
   font-weight:500; color:var(--acent)}
-.hero__badge--a{left:-10px; top:20%}
+/* Плашку уводим влево от лица: правый край — в 120 px от левой границы
+   фото, там ещё фон и плечо. Смещение считается от фото, поэтому
+   на всех ширинах двухколоночного макета зазор до заголовка сохраняется. */
+.hero__badge--a{left:0; top:18%; max-width:160px;
+  transform:translateX(calc(-100% + 120px))}
 .hero__badge--b{right:-6px; bottom:24%}
 .hero__chips{
   position:relative; z-index:3; grid-column:1/-1;
