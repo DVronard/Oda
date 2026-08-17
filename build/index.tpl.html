@@ -387,28 +387,35 @@ button,input{font:inherit; color:inherit}
   transition:transform .55s var(--ease), box-shadow .55s var(--ease);
 }
 .doc:hover{transform:translateY(-8px); box-shadow:var(--shadow-md)}
+/* Фото врачей заранее приведены к одному кадру: лицо одного размера
+   и на одной высоте у всех четверых, силуэт доходит до низа рамки.
+   Поэтому здесь object-fit:cover — картинка ровно ложится в пропорцию. */
 .doc__ph{
-  position:relative; background:var(--soft-acent); aspect-ratio:1/1.06;
+  position:relative; background:var(--soft-acent); aspect-ratio:620/657;
   overflow:hidden; display:grid; place-items:end center;
 }
-.doc__ph img{width:100%; height:100%; object-fit:contain; object-position:bottom center;
+.doc__ph img{width:100%; height:100%; object-fit:cover; object-position:bottom center;
   transition:transform .8s var(--ease)}
-.doc:hover .doc__ph img{transform:scale(1.05)}
+.doc:hover .doc__ph img{transform:scale(1.04)}
 .doc__mono{
   font-family:var(--font-display); font-size:74px; font-weight:300; color:var(--white);
   align-self:center; opacity:.85; letter-spacing:.02em;
 }
 .doc__exp{
   position:absolute; top:14px; right:14px; background:var(--decorative);
-  border-radius:var(--r-pill); padding:9px 15px; text-align:center; line-height:1.15;
-  font-size:12.5px; color:var(--acent);
+  border-radius:var(--r-pill); padding:8px 15px 10px; text-align:center; line-height:1.15;
+  color:var(--acent); box-shadow:var(--shadow-sm);
 }
-.doc__exp b{display:block; font-family:var(--font-display); font-size:16px; font-weight:500}
-.doc__body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:7px; flex:1}
-.doc__name{font-family:var(--font-display); font-size:18.5px; font-weight:500; color:var(--acent); line-height:1.2}
-.doc__spec{font-size:14px; color:var(--ink); opacity:.72}
-.doc__bio{font-size:14px; line-height:1.5; color:var(--ink); opacity:.85; flex:1; margin-top:4px}
-.doc__btn{margin-top:14px; width:100%; justify-content:center; padding:13px 20px; font-size:14px}
+.doc__exp i{display:block; font-style:normal; font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; opacity:.7}
+.doc__exp b{display:block; font-family:var(--font-display); font-size:16px;
+  font-weight:500; white-space:nowrap}
+.doc__body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1}
+.doc__name{font-family:var(--font-display); font-size:18.5px; font-weight:500;
+  color:var(--acent); line-height:1.2; text-wrap:balance; hyphens:none}
+.doc__spec{font-size:14px; color:var(--ink); opacity:.72; line-height:1.35}
+.doc__bio{font-size:14px; line-height:1.5; color:var(--ink); opacity:.85; flex:1; margin-top:6px}
+.doc__btn{margin-top:16px; width:100%; justify-content:center; padding:13px 20px; font-size:14px}
 
 /* ── 10 Почему выбирают ───────────────────────────────────── */
 .gain{
@@ -1009,8 +1016,8 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
     <div class="grid g4">
       <article class="doc reveal">
         <div class="doc__ph">
-          <img src="__IMG_MISHCHENKO__" width="620" height="760" alt="Мищенко Максим Михайлович">
-          <span class="doc__exp"><b>18 лет</b>стаж</span>
+          <img src="__IMG_MISHCHENKO__" width="620" height="657" alt="Мищенко Максим Михайлович">
+          <span class="doc__exp"><i>Стаж</i><b>18 лет</b></span>
         </div>
         <div class="doc__body">
           <h3 class="doc__name">Мищенко Максим Михайлович</h3>
@@ -1022,8 +1029,21 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
       </article>
       <article class="doc reveal">
         <div class="doc__ph">
-          <img src="__IMG_PAUTOVA__" width="620" height="760" alt="Паутова Нелли Алексеевна">
-          <span class="doc__exp"><b>20 лет</b>стаж</span>
+          <img src="__IMG_PAK__" width="620" height="657" alt="Пак Вячеслав Артурович">
+          <span class="doc__exp"><i>Стаж</i><b>8 лет</b></span>
+        </div>
+        <div class="doc__body">
+          <h3 class="doc__name">Пак Вячеслав Артурович</h3>
+          <p class="doc__spec">Хирург, травматолог-ортопед</p>
+          <p class="doc__bio">Сочетает фундаментальные знания хирурга с современным подходом
+            ортопеда. Работает в связке с неврологами клиники.</p>
+          <button class="btn btn--primary doc__btn" type="button" data-doc="pak">Подробнее</button>
+        </div>
+      </article>
+      <article class="doc reveal">
+        <div class="doc__ph">
+          <img src="__IMG_PAUTOVA__" width="620" height="657" alt="Паутова Нелли Алексеевна">
+          <span class="doc__exp"><i>Стаж</i><b>20 лет</b></span>
         </div>
         <div class="doc__body">
           <h3 class="doc__name">Паутова Нелли Алексеевна</h3>
@@ -1035,21 +1055,8 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
       </article>
       <article class="doc reveal">
         <div class="doc__ph">
-          <img src="__IMG_PAK__" width="620" height="760" alt="Пак Вячеслав Артурович">
-          <span class="doc__exp"><b>8 лет</b>стаж</span>
-        </div>
-        <div class="doc__body">
-          <h3 class="doc__name">Пак Вячеслав Артурович</h3>
-          <p class="doc__spec">Хирург, травматолог-ортопед</p>
-          <p class="doc__bio">Сочетает фундаментальные знания хирурга с современным подходом
-            ортопеда. Работает в связке с неврологами клиники.</p>
-          <button class="btn btn--primary doc__btn" type="button" data-doc="pak">Подробнее</button>
-        </div>
-      </article>
-      <article class="doc reveal">
-        <div class="doc__ph" style="background:var(--soft-acent)">
-          <span class="doc__mono">ПМ</span>
-          <span class="doc__exp"><b>16 лет</b>стаж</span>
+          <img src="__IMG_PAVLOVA__" width="620" height="657" alt="Павлова Мария Васильевна">
+          <span class="doc__exp"><i>Стаж</i><b>16 лет</b></span>
         </div>
         <div class="doc__body">
           <h3 class="doc__name">Павлова Мария Васильевна</h3>
@@ -1575,8 +1582,7 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
     },
     pavlova: {
       name: 'Павлова Мария Васильевна',
-      photo: null,
-      mono: 'ПМ',
+      photo: '__IMG_PAVLOVA__',
       tags: ['Терапевт', 'Стаж 16 лет'],
       text: [
         'За плечами 16 лет врачебной практики и фундаментальное образование Кубанского государственного медицинского университета.',

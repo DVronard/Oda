@@ -75,6 +75,7 @@ def main() -> None:
         "__IMG_MISHCHENKO__": "data:image/webp;base64," + b64(IMG / "mishchenko_card.webp"),
         "__IMG_PAK__": "data:image/webp;base64," + b64(IMG / "pak_card.webp"),
         "__IMG_PAUTOVA__": "data:image/webp;base64," + b64(IMG / "pautova_card.webp"),
+        "__IMG_PAVLOVA__": "data:image/webp;base64," + b64(IMG / "pavlova_card.webp"),
     }
     for key, value in subs.items():
         if key not in tpl:

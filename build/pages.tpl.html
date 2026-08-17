@@ -157,7 +157,7 @@
       q: 'Очень понравилось отношение персонала. Не грузили на доп. услуги. Все обследование провели грамотно. И помогли с проблемой в кратчайшие сроки.' }
   ];
 
-  var DOC_ORDER = ['mishchenko', 'pautova', 'pak', 'pavlova'];
+  var DOC_ORDER = ['mishchenko', 'pak', 'pautova', 'pavlova'];
   var DOC_CARD = {
     mishchenko: { spec: 'Травматолог-ортопед', exp: '18 лет',
       bio: 'Эксперт по регенерации: артрозы, последствия спортивных травм, деформации стоп. Сертифицирован по SVF- и PRP-терапии.' },
@@ -311,10 +311,10 @@
       var items = DOC_ORDER.map(function (key) {
         var d = docs[key] || {}, c = DOC_CARD[key];
         var ph = d.photo
-          ? '<img src="' + d.photo + '" alt="' + (d.name || '') + '">'
+          ? '<img src="' + d.photo + '" width="620" height="657" alt="' + (d.name || '') + '">'
           : '<span class="doc__mono">' + (d.mono || '') + '</span>';
         return '<article class="doc reveal"><div class="doc__ph">' + ph +
-          '<span class="doc__exp"><b>' + c.exp + '</b>стаж</span></div>' +
+          '<span class="doc__exp"><i>Стаж</i><b>' + c.exp + '</b></span></div>' +
           '<div class="doc__body"><h3 class="doc__name">' + (d.name || '') + '</h3>' +
           '<p class="doc__spec">' + c.spec + '</p>' +
           '<p class="doc__bio">' + c.bio + '</p>' +
