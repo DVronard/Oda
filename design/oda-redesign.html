@@ -477,6 +477,32 @@ button,input{font:inherit; color:inherit}
 .rev__nm{font-family:var(--font-display); font-size:16px; font-weight:500; color:var(--acent)}
 .rev__tag{font-size:13px; color:var(--ink); opacity:.7}
 
+/* видеоотзыв: фасад с кнопкой, плеер грузится только по клику */
+.rev__video{
+  position:relative; aspect-ratio:16/10; border-radius:var(--r-md); overflow:hidden;
+  background:linear-gradient(135deg,var(--acent) 0%,var(--acent-deep) 100%);
+  border:0; padding:0; cursor:pointer; width:100%; display:block;
+}
+.rev__video::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 25%,rgba(163,213,205,.34),transparent 62%);
+}
+.rev__play{
+  position:absolute; inset:0; margin:auto; width:62px; height:62px; border-radius:50%;
+  background:var(--white); display:grid; place-items:center; z-index:2;
+  box-shadow:0 10px 30px rgba(21,55,54,.4);
+  transition:transform .45s var(--ease), background .3s;
+}
+.rev__video:hover .rev__play{transform:scale(1.08); background:var(--decorative)}
+.rev__play svg{margin-left:3px}
+.rev__vlabel{
+  position:absolute; left:14px; bottom:12px; z-index:2; color:var(--white);
+  font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.86;
+}
+.rev__video iframe{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3}
+.rev__vfall{font-size:13px; opacity:.72}
+.rev__vfall a{color:var(--acent)}
+
 /* ── 12 Форма ─────────────────────────────────────────────── */
 .form{
   background:var(--acent); border-radius:var(--r-xl); padding:clamp(28px,4vw,52px);
@@ -1162,6 +1188,11 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
         </div>
+        <button class="rev__video" type="button" data-rutube="4124b5b5300771593a6ed3fd90841c77" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/4124b5b5300771593a6ed3fd90841c77/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
         <p class="rev__q">Более 5 лет мучил болевой синдром в тазобедренном суставе. После процедуры
           SVF-терапии уже через 3 месяца боль ушла — движение стало свободным, качество жизни вернулось.</p>
         <div class="rev__who">
@@ -1177,6 +1208,11 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
         </div>
+        <button class="rev__video" type="button" data-rutube="e0ec11347eaa16d98b2bd1974e1ca758" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/e0ec11347eaa16d98b2bd1974e1ca758/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
         <p class="rev__q">Болели колени много лет, спина болела — через неделю уже стало легче.
           До этого пробовали только таблетками лечиться.</p>
         <div class="rev__who">
@@ -1192,6 +1228,11 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
           <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
         </div>
+        <button class="rev__video" type="button" data-rutube="6663e429a159232a808d3d77f06509ad" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/6663e429a159232a808d3d77f06509ad/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
         <p class="rev__q">Левое колено не хотело дружить вообще. Другие врачи отправляли друг к другу
           и не помогали, не хотели браться из-за возраста. В клинике ОДА отличные врачи,
           которые помогли мне облегчить ситуацию.</p>
@@ -1283,14 +1324,9 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
         </div>
       </div>
       <div class="cts__map reveal">
-        <div class="cts__pin">
-          <span class="cts__pin-dot">
-            <svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle class="ln" style="stroke:#fff" cx="12" cy="10" r="2.4"/></svg>
-          </span>
-          <span class="cts__pin-lbl">ул. Суздальская, 11</span>
-        </div>
-        <p style="position:absolute; bottom:14px; left:0; right:0; text-align:center;
-          font-size:13px; color:var(--bg-olive)">На Тильде — интерактивная карта Яндекса</p>
+        <iframe src="https://yandex.ru/map-widget/v1/?z=16&amp;ol=biz&amp;oid=3037503522"
+          title="Клиника ОДА на карте: Краснодар, ул. Суздальская 11" loading="lazy"
+          style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
       </div>
     </div>
   </div>
@@ -1557,6 +1593,20 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
       if (ev.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
     });
   }
+
+  /* ── Видеоотзывы: плеер Rutube грузится только по клику ── */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest && ev.target.closest('[data-rutube]');
+    if (!btn || btn.dataset.loaded) return;
+    btn.dataset.loaded = '1';
+    var fr = document.createElement('iframe');
+    fr.src = 'https://rutube.ru/play/embed/' + btn.getAttribute('data-rutube') + '/';
+    fr.title = 'Видеоотзыв пациента клиники ОДА';
+    fr.allow = 'clipboard-write; autoplay; fullscreen';
+    fr.setAttribute('allowfullscreen', '');
+    fr.setAttribute('loading', 'lazy');
+    btn.appendChild(fr);
+  });
 
   /* ── Попап врача. Тексты — из попапов действующего сайта ── */
   var DOCTORS = {
@@ -1841,11 +1891,11 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
   ];
 
   var REVIEWS = [
-    { av: 'ЗИ', nm: 'Зоя Ивановна', tag: '75 лет · SVF-терапия',
+    { av: 'ЗИ', nm: 'Зоя Ивановна', tag: '75 лет · SVF-терапия', v: '4124b5b5300771593a6ed3fd90841c77',
       q: 'Более 5 лет мучил болевой синдром в тазобедренном суставе. После процедуры SVF-терапии уже через 3 месяца боль ушла — движение стало свободным, качество жизни вернулось.' },
-    { av: 'НГ', nm: 'Наталья Григорьевна', tag: '73 года · Колени и спина',
+    { av: 'НГ', nm: 'Наталья Григорьевна', tag: '73 года · Колени и спина', v: 'e0ec11347eaa16d98b2bd1974e1ca758',
       q: 'Болели колени много лет, спина болела — через неделю уже стало легче. До этого пробовали только таблетками лечиться.' },
-    { av: 'ГГ', nm: 'Галина Гайфулловна', tag: '84 года · Коленный сустав',
+    { av: 'ГГ', nm: 'Галина Гайфулловна', tag: '84 года · Коленный сустав', v: '6663e429a159232a808d3d77f06509ad',
       q: 'Левое колено не хотело дружить вообще. Другие врачи отправляли друг к другу и не помогали, не хотели браться из-за возраста. В клинике ОДА отличные врачи, которые помогли мне облегчить ситуацию.' },
     { av: 'ИВ', nm: 'Ирина Волкова', tag: 'Плечевой сустав',
       q: 'Посетила медицинский центр с острой болью в плечевом суставе. На приёме врач-ортопед Вячеслав Артурович провёл полноценный осмотр, подобрал лечение, рассказал всё очень грамотно и понятно. Прошла курс лечения и теперь могу спокойно двигать рукой без боли.' },
@@ -2030,8 +2080,15 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
     reviews: function (b) {
       var list = (b.pick || [0, 1, 2]).map(function (i) { return REVIEWS[i]; });
       var items = list.map(function (r) {
+        var vid = r.v
+          ? '<button class="rev__video" type="button" data-rutube="' + r.v + '" aria-label="Смотреть видеоотзыв">' +
+            '<span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true">' +
+            '<path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>' +
+            '<span class="rev__vlabel">Видеоотзыв</span></button>' +
+            '<p class="rev__vfall"><a href="https://rutube.ru/video/' + r.v + '/" target="_blank" rel="noopener">Открыть на Rutube</a></p>'
+          : '';
         return '<article class="rev reveal"><div class="rev__stars">' + star + star + star + star + star + '</div>' +
-          '<p class="rev__q">' + r.q + '</p>' +
+          vid + '<p class="rev__q">' + r.q + '</p>' +
           '<div class="rev__who"><span class="rev__av">' + r.av + '</span>' +
           '<span><span class="rev__nm">' + r.nm + '</span><br><span class="rev__tag">' + r.tag + '</span></span></div>' +
           '</article>';
@@ -2653,10 +2710,9 @@ body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
       '<div><p class="cts__k">Режим работы</p><p class="cts__v">ПН–СБ: с 9:00 до 18:00<br>ВС: выходной</p></div>' +
       '<div><p class="cts__k">Реквизиты</p><p class="cts__v" style="font-size:16px">ООО «ODA» · ИНН 2311375768<br>Лицензия Л041-01126-23/03746512</p></div>' +
       '</div></div>' +
-      '<div class="cts__map reveal"><div class="cts__pin"><span class="cts__pin-dot">' +
-      '<svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle class="ln" style="stroke:#fff" cx="12" cy="10" r="2.4"/></svg>' +
-      '</span><span class="cts__pin-lbl">ул. Суздальская, 11</span></div>' +
-      '<p style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--bg-olive)">На Тильде — интерактивная карта Яндекса</p>' +
+      '<div class="cts__map reveal"><iframe src="https://yandex.ru/map-widget/v1/?z=16&amp;ol=biz&amp;oid=3037503522" ' +
+      'title="Клиника ОДА на карте: Краснодар, ул. Суздальская 11" loading="lazy" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>' +
       '</div></div></div></section>';
   };
 

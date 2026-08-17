@@ -1,0 +1,417 @@
+<title>Аудит oda.clinic</title>
+<style>
+__FONT_FACES__
+
+:root{
+  --white:#FFFFFF; --small-details:#C4E4DD; --soft-acent:#A3D5CD; --acent:#31706E;
+  --decorative:#F0E6D2; --warm-acent:#D2A679; --bg-olive:#8B8B79; --neutral:#E0E0E0;
+  --grey:#999999; --dark-grey:#3C3C3C;
+  --mint-wash:#F4FAF8; --cream-wash:#FBF7EF; --acent-deep:#1B3F3E;
+  --ink:var(--dark-grey); --ink-soft:#6A6A6A;
+  --fd:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --ft:'AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r:16px; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+/* clip, а не hidden: обрезает случайный горизонтальный вынос,
+   но не делает html контейнером прокрутки и не ломает липкое оглавление */
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--ft); font-size:17px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:var(--acent)}
+:focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+.wrap{width:min(100% - 40px, 860px); margin-inline:auto}
+
+.top{background:var(--acent); color:var(--white); padding:clamp(40px,7vw,76px) 0 clamp(34px,5vw,56px)}
+.top h1{
+  font-family:var(--fd); font-weight:400; letter-spacing:-.02em; line-height:1.05;
+  font-size:clamp(32px,5.4vw,58px); margin:0 0 18px; color:var(--white); text-wrap:balance;
+}
+.top h1 em{font-style:normal; color:var(--decorative)}
+.top p{color:rgba(255,255,255,.86); max-width:62ch; margin:0; font-size:clamp(15px,1.6vw,18px)}
+.eyebrow{
+  font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--small-details); display:flex; align-items:center; gap:12px; margin:0 0 18px;
+}
+.eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent)}
+
+.toc{
+  background:var(--mint-wash); border-bottom:1px solid var(--small-details);
+  padding:22px 0; position:sticky; top:0; z-index:5;
+  backdrop-filter:blur(10px);
+}
+.toc ol{
+  margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px 10px;
+  counter-reset:t;
+}
+.toc a{
+  display:inline-flex; align-items:baseline; gap:8px; text-decoration:none;
+  font-size:14px; padding:8px 15px; border-radius:999px; background:var(--white);
+  border:1px solid var(--small-details); color:var(--ink);
+  transition:border-color .3s, color .3s;
+}
+.toc a:hover{border-color:var(--acent); color:var(--acent)}
+.toc a b{font-family:var(--fd); color:var(--warm-acent); font-weight:500}
+
+.sec{padding:clamp(40px,6vw,72px) 0 0}
+.sec:last-of-type{padding-bottom:clamp(40px,6vw,72px)}
+h2{
+  font-family:var(--fd); font-weight:500; color:var(--acent); letter-spacing:-.015em;
+  font-size:clamp(24px,3.4vw,38px); line-height:1.1; margin:0 0 8px; text-wrap:balance;
+}
+.sec__lead{color:var(--ink-soft); margin:0 0 6px; max-width:64ch}
+
+.item{
+  border-top:1px solid var(--neutral); padding:28px 0 4px;
+}
+.item:first-of-type{border-top:0}
+h3{
+  font-family:var(--fd); font-weight:500; color:var(--acent);
+  font-size:clamp(19px,2.2vw,24px); line-height:1.2; margin:10px 0 12px; text-wrap:balance;
+}
+p{margin:0 0 14px; max-width:68ch}
+.tag{
+  display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; padding:5px 12px; border-radius:999px;
+}
+.tag--crit{background:#F3D9C7; color:#7A3D18}
+.tag--imp{background:var(--decorative); color:#7A5A2E}
+.tag--nice{background:var(--small-details); color:var(--acent-deep)}
+
+.do{
+  background:var(--mint-wash); border-left:3px solid var(--warm-acent);
+  border-radius:0 var(--r) var(--r) 0; padding:16px 20px; margin:0 0 16px; max-width:68ch;
+}
+.do b{font-family:var(--fd); font-weight:500; color:var(--acent)}
+.done{
+  background:var(--decorative); border-left:3px solid var(--acent);
+  border-radius:0 var(--r) var(--r) 0; padding:16px 20px; margin:0 0 16px; max-width:68ch;
+}
+.done b{font-family:var(--fd); font-weight:500; color:var(--acent)}
+
+figure{margin:0 0 18px}
+figure img{border-radius:var(--r); border:1px solid var(--neutral)}
+figcaption{font-size:14px; color:var(--ink-soft); margin-top:9px}
+
+.tbl{overflow-x:auto; margin:0 0 18px; border-radius:var(--r); border:1px solid var(--neutral)}
+table{border-collapse:collapse; width:100%; font-size:15px; min-width:460px}
+th,td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--neutral); vertical-align:top}
+th{background:var(--mint-wash); font-family:var(--fd); font-weight:500; color:var(--acent); font-size:14px}
+tr:last-child td{border-bottom:0}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em;
+  background:var(--mint-wash); padding:2px 6px; border-radius:5px; color:var(--acent-deep);
+}
+/* длинные адреса и номера лицензий рвём по любому месту, иначе на телефоне
+   они распирают страницу по горизонтали */
+p,li,td,th,figcaption{overflow-wrap:anywhere}
+ul{margin:0 0 16px; padding:0; list-style:none; max-width:68ch}
+li{display:flex; gap:12px; margin-bottom:9px}
+li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--warm-acent);
+  flex:none; margin-top:.62em}
+
+.end{
+  background:var(--acent); color:var(--white); border-radius:var(--r);
+  padding:clamp(24px,3.5vw,38px); margin:clamp(34px,5vw,56px) 0 0;
+}
+.end h2{color:var(--white)}
+.end li::before{background:var(--decorative)}
+.end p{color:rgba(255,255,255,.86)}
+.foot{padding:34px 0 46px; color:var(--ink-soft); font-size:14px; border-top:1px solid var(--neutral);
+  margin-top:clamp(34px,5vw,56px)}
+
+@media (max-width:560px){
+  /* на телефоне таблице даём перенос, а не горизонтальную прокрутку */
+  table{min-width:0; font-size:14px}
+  th,td{padding:10px 12px}
+  .toc{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;
+    scroll-behavior:auto !important}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Медицинский центр ODA · Краснодар</p>
+    <h1>Что стоит поправить <em>на сайте</em></h1>
+    <p>Список собран при разборе действующего сайта — каждый пункт проверен
+      на живых страницах. Отсортировано по тому, что дороже обходится клинике.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Разделы">
+  <div class="wrap">
+    <ol>
+      <li><a href="#trust"><b>01</b> Ломает доверие</a></li>
+      <li><a href="#leads"><b>02</b> Мешает заявкам</a></li>
+      <li><a href="#legal"><b>03</b> Юридическое</a></li>
+      <li><a href="#tech"><b>04</b> SEO и техника</a></li>
+      <li><a href="#next"><b>05</b> Что добавить дальше</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<section class="sec" id="trust">
+  <div class="wrap">
+    <h2>01 · Ломает доверие прямо сейчас</h2>
+    <p class="sec__lead">Пять вещей, которые видит посетитель и которые сразу
+      снижают доверие к клинике.</p>
+
+    <div class="item">
+      <span class="tag tag--crit">Критично</span>
+      <h3>Водяной знак «сгенерировано ИИ» на фотографиях</h3>
+      <figure>
+        <img src="__IMG_EVIDENCE__" width="584" height="217"
+             alt="Фрагмент фотографии с сайта: в правом нижнем углу видна надпись AI生成">
+        <figcaption>Фрагмент иллюстрации с сайта. Надпись «AI生成» — по-китайски
+          «сгенерировано ИИ».</figcaption>
+      </figure>
+      <p>На части иллюстраций стоит видимый водяной знак, ещё на нескольких —
+        характерная «звёздочка» нейросети. Заметно невооружённым глазом.</p>
+      <p>Для медицинского центра это дорогая мелочь: человек выбирает, кому доверить
+        сустав, а видит иероглифы на «фотографии из клиники». Заодно это подсказывает,
+        что и остальные снимки могут быть ненастоящими.</p>
+      <p class="do"><b>Что делать.</b> Снять один съёмочный день в клинике: кабинеты,
+        аппарат УЗИ, врачи за работой, ресепшн. Средняя реальная съёмка работает лучше
+        отличного стока, а тут сток ещё и с браком. До съёмки — как минимум убрать
+        кадры с водяными знаками.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--crit">Критично</span>
+      <h3>Чужой город и чужие врачи на живых страницах</h3>
+      <p>Страницы <code>/vrachi</code> и <code>/direction</code> открываются и содержат
+        данные Новокузнецка: адрес «Франкфурта 9», телефон <code>+7 (3843) 20-45-33</code>,
+        врачи Локтионов и Иванов, старая лицензия <code>Л041-01161-42/00629531</code>.
+        В карточках специалистов — люди, которые в Краснодаре не принимают.</p>
+      <p>Обе страницы есть в <code>sitemap.xml</code>, то есть индексируются и могут
+        открыться прямо из поиска.</p>
+      <p class="do"><b>Что делать.</b> Переписать под Краснодар либо удалить и убрать
+        из карты сайта. Оставлять «Copy of Врачи» в проде нельзя.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--crit">Критично</span>
+      <h3>Телефон Новокузнецка на главной странице Краснодара</h3>
+      <p>В коде главной остался номер <code>+7 (3843) 20-45-33</code> — рядом с правильным
+        <code>+7 (861) 299-95-15</code>. Хватит одного неудачного места, чтобы человек
+        позвонил не туда и решил, что клиника закрылась.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Битые фотографии врачей</h3>
+      <p>Фото в карточках врачей на главной ссылаются на
+        <code>figma-alpha-api.s3.amazonaws.com</code> — это временное хранилище Figma,
+        ссылки уже отдают <strong>403</strong>. Сейчас они, возможно, ещё видны из кеша,
+        но это вопрос времени.</p>
+      <p class="do"><b>Что делать.</b> Перезалить портреты в файлы Тильды и поменять
+        ссылки. Исходники я нашёл в других разделах сайта — они лежат в
+        <code>blocks/assets/</code>.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Опечатки, в том числе в поисковой выдаче</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Где</th><th>Сейчас</th><th>Надо</th></tr></thead>
+          <tbody>
+            <tr><td>Описание главной для поиска</td><td>Запишитесь на <strong>беплатный</strong> прием ортопеда</td><td>бесплатный</td></tr>
+            <tr><td>Лечение колена, заголовок</td><td><strong>ПОСНОСТЬЮ</strong> СНИМАЕМ БОЛЬ</td><td>ПОЛНОСТЬЮ</td></tr>
+            <tr><td>Главная и SVF, 3 раза</td><td><strong>Восполение</strong> уходит</td><td>Воспаление</td></tr>
+            <tr><td>Главная и SVF, 3 раза</td><td>к самостоятельной <strong>регенераци</strong>.</td><td>регенерации</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Первая строчка — самая дорогая: это то, что человек видит в Яндексе и Google
+        ещё до перехода на сайт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leads">
+  <div class="wrap">
+    <h2>02 · Что мешает заявкам</h2>
+
+    <div class="item">
+      <span class="tag tag--crit">Критично</span>
+      <h3>Про пациента почти ничего не сказано</h3>
+      <p>Сайт подробно рассказывает, <strong>что</strong> клиника делает — SVF, PRP,
+        коллаген, стадии артроза. И почти не говорит, <strong>что от этого меняется
+        в жизни</strong>. Блок «Почему выбирают нас» на боевом сайте — шесть пунктов
+        вида «вы хотите проверить назначенную методику». Это про процесс, а не про человека.</p>
+      <p>Человек приходит не за уколом. Он приходит, чтобы спать без боли, спокойно
+        спускаться по лестнице и не отказываться от дачи.</p>
+      <p class="done"><b>Сделано в макете.</b> Блок начинается с трёх понятных исходов —
+        боль отступает, движение возвращается, сустав остаётся своим — каждый подкреплён
+        вашей же цифрой: 70–90%, 2–5 лет, без наркоза. Прежний список остался ниже.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Ни одной цены</h3>
+      <p>«Стоимость зависит от заболевания и стадии» — честно, но человек с этим остаётся
+        один на один. Часть людей не запишется просто потому, что боится услышать
+        неподъёмную сумму.</p>
+      <p class="do"><b>Что делать.</b> Дать хотя бы вилку: «курс PRP — от N ₽»,
+        «SVF — от N ₽». Даже широкий диапазон снимает главный страх и отсеивает
+        нерелевантные заявки, экономя время колл-центра.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Видеоотзывы спрятаны</h3>
+      <p>На сайте три видеоотзыва, но кнопки «Смотреть отзыв» ведут на канал Rutube
+        целиком — человек попадает в список роликов и ищет нужный сам. Большинство
+        просто закроет вкладку.</p>
+      <p class="done"><b>Сделано в макете.</b> Каждое видео привязано к своему отзыву
+        и открывается прямо в карточке. Плеер грузится только по клику, так что
+        страница не тормозит.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Акции с прошедшими датами</h3>
+      <p>На страницах висит «БЕСПЛАТНО ДО 17 ИЮНЯ» и «ОСТАЛОСЬ 6 СВОБОДНЫХ МЕСТ».
+        Просроченный дедлайн работает против вас: он не создаёт срочность, он показывает,
+        что за сайтом не следят.</p>
+      <p class="do"><b>Что делать.</b> Либо подставлять дату автоматически, либо убрать
+        даты совсем и оставить «бесплатный первичный приём» как постоянное предложение —
+        оно и так сильное.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--nice">Улучшение</span>
+      <h3>Нет быстрой связи</h3>
+      <p>Аудитория — люди 50+ и их взрослые дети. Дети часто ищут клинику за родителей
+        и предпочитают написать, а не звонить. Кнопки WhatsApp или Telegram на сайте нет.</p>
+      <p>Плюс на телефоне стоит закрепить кнопку «Записаться» внизу экрана — сейчас,
+        чтобы записаться из середины длинной страницы, нужно долго скроллить.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Отзыв о враче, которого нет в команде</h3>
+      <p>На странице лечения колена пациент благодарит <strong>невролога Александра
+        Дмитриевича</strong>. В списке специалистов такого врача нет. Либо человек
+        уволился и отзыв стоит убрать, либо врача забыли добавить на сайт.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="legal">
+  <div class="wrap">
+    <h2>03 · Юридическое</h2>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Согласие на обработку данных — текстом, а не галочкой</h3>
+      <p>Под кнопкой написано «нажимая на кнопку, вы соглашаетесь». Формально согласие
+        по 152-ФЗ должно быть выраженным и подтверждаемым. Отдельный чекбокс, который
+        пользователь ставит сам, защищает лучше, чем строчка под кнопкой.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Противопоказания — только в подвале</h3>
+      <p>Предупреждение «имеются противопоказания» есть внизу страницы. На страницах
+        конкретных методов лечения его стоит продублировать рядом с описанием процедуры,
+        а не только в подвале.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--imp">Важно</span>
+      <h3>Цифры без источника</h3>
+      <p>«Помогли 98% пациентов», «до 85% отмечают улучшение», «до 70% избегают операции»
+        подаются как факт. Стоит указать, откуда данные — «по наблюдениям клиники
+        за 2023–2025» или ссылка на исследование. Иначе это рекламное утверждение
+        об эффективности медуслуги без подтверждения, а к таким формулировкам
+        есть вопросы у ФАС.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tech">
+  <div class="wrap">
+    <h2>04 · SEO и техника</h2>
+    <div class="item">
+      <ul>
+        <li><strong>Технические страницы в карте сайта.</strong> В <code>sitemap.xml</code>
+          лежат <code>page68138821.html</code>, <code>page79079956.html</code> и ещё десяток
+          служебных адресов Тильды. Их стоит закрыть от индексации — они размывают релевантность.</li>
+        <li><strong>Дубли страниц.</strong> <code>lecheniekolena</code> и <code>knee</code>,
+          <code>svf</code> и <code>svf-new</code> — похожий контент по разным адресам.
+          Нужны канонические ссылки, иначе страницы конкурируют друг с другом в выдаче.</li>
+        <li><strong>Нет страниц из меню.</strong> В навигации есть «Новости», но раздела нет.
+          Либо завести, либо убрать пункт.</li>
+        <li><strong>Скорость.</strong> Часть фотографий отдаётся в PNG на 1–1,5 МБ там,
+          где хватило бы WebP на 40 КБ. Для мобильного трафика это заметно.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <div class="wrap">
+    <h2>05 · Что можно добавить дальше</h2>
+
+    <div class="item">
+      <span class="tag tag--nice">Улучшение</span>
+      <h3>Раздел «Вопросы и ответы»</h3>
+      <p>У людей с артрозом одни и те же десять вопросов: больно ли это, сколько держится
+        эффект, можно ли при диабете, что если уже назначили операцию, почему это
+        не входит в ОМС. Хороший FAQ снимает нагрузку с колл-центра и хорошо ищется в поиске.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--nice">Улучшение</span>
+      <h3>Истории пациентов целиком</h3>
+      <p>Сейчас отзывы — короткие цитаты. Формат «было / что делали / стало» с УЗИ
+        до и после и сроками работает сильнее всего в этой нише. У вас уже есть снимки
+        «до и после» — они лежат на страницах, но никак не связаны с конкретными людьми.</p>
+    </div>
+
+    <div class="item">
+      <span class="tag tag--nice">Улучшение</span>
+      <h3>Страница цен и запись с выбором врача</h3>
+      <p>Отдельная страница «Цены», даже с вилками, закрывает популярный поисковый запрос
+        и снимает главное возражение.</p>
+      <p>В форме сейчас имя и телефон — это правильно, лишние поля снижают конверсию.
+        Но один необязательный выбор «к кому» — ортопед, невролог или «не знаю» — помог бы
+        администратору подготовиться к звонку.</p>
+    </div>
+
+    <div class="end">
+      <h2>Что уже сделано в макете</h2>
+      <ul>
+        <li>Блок пользы для пациента вместо перечисления процедур, с честной оговоркой,
+          что результат зависит от стадии.</li>
+        <li>Видеоотзывы привязаны к конкретным пациентам, плеер грузится по клику.</li>
+        <li>Портреты врачей приведены к одному кадру; найдено и добавлено фото Павловой М. В.</li>
+        <li>Полноценные страницы услуг и направлений с внутренней перелинковкой.</li>
+        <li>Реальная карта Яндекса вместо картинки.</li>
+        <li>Контраст цифр в блоке «Результаты» доведён до читаемого — в макете Figma
+          белым по бежевому получалось 1.9 : 1 при минимуме 3 : 1.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Разбор действующего сайта oda.clinic. Каждый пункт проверен на живых страницах:
+    вёрстка, карта сайта, тексты и изображения смотрелись напрямую.
+  </div>
+</footer>

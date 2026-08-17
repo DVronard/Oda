@@ -1,0 +1,217 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 04 — О клинике «ODA»
+     Вставлять в Тильде: «Другое» → T123 «HTML-код» (или Zero Block → Embed).
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+
+     Шрифты: макет ждёт Involve (заголовки) и AA Stetica (текст).
+     Загрузите их в Настройки сайта → Шрифты и цвета → Свои шрифты,
+     и они подхватятся сами. Пока их нет, работает системный запасной.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+:root{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+
+  --r-xl:36px; --r-lg:28px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--font-text); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%; display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+p{margin:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+.wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+.sec{padding-block:clamp(56px,8vw,110px); position:relative}
+.eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+.h2{font-size:clamp(30px,4.4vw,54px)}
+.lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
+.btn{
+  display:inline-flex; align-items:center; gap:12px; border:0; cursor:pointer;
+  font-family:var(--font-text); font-weight:600; font-size:15px; line-height:1;
+  padding:17px 26px; border-radius:var(--r-pill); text-decoration:none;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
+  position:relative; will-change:transform;
+}
+.btn__ico{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  flex:none; transition:transform .45s var(--ease)}
+.btn:hover .btn__ico{transform:translateX(4px)}
+.btn--primary{background:var(--acent); color:var(--white); box-shadow:var(--shadow-md)}
+.btn--primary .btn__ico{background:rgba(255,255,255,.16)}
+.btn--primary:hover{background:var(--acent-700); box-shadow:var(--shadow-lg)}
+.btn--gold .btn__ico{background:rgba(27,63,62,.14)}
+.btn--light .btn__ico{background:var(--small-details)}
+.grid{display:grid; gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  border-radius:var(--r-lg); padding:26px; position:relative; overflow:hidden;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+  will-change:transform;
+}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.card--wash{background:var(--mint-wash); border:1px solid var(--small-details)}
+.card__ico{
+  width:56px; height:56px; border-radius:var(--r-md); background:var(--white);
+  display:grid; place-items:center; margin-bottom:20px; flex:none;
+}
+.card--wash .card__ico{background:var(--white)}
+.card__t{font-family:var(--font-display); font-size:20px; font-weight:500;
+  color:var(--acent); margin-bottom:9px}
+.card__d{font-size:15px; color:var(--ink); opacity:.82; line-height:1.55}
+.ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round}
+.reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+.reveal.is-in .ln{animation:draw 1.5s var(--ease) forwards}
+.about{display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(24px,4vw,60px); align-items:start}
+.about__quote{
+  background:var(--acent); color:var(--white); border-radius:var(--r-lg);
+  padding:clamp(26px,3vw,40px); font-family:var(--font-display);
+  font-size:clamp(19px,2vw,25px); font-weight:300; line-height:1.34;
+}
+.about__quote b{font-weight:500; color:var(--decorative)}
+.svc:hover .svc__go .ln{stroke:var(--white)}
+.form .eyebrow{color:var(--small-details)}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+.reveal.is-in{opacity:1; transform:none}
+@media (max-width:900px){
+  .about,.form,.lic,.cts{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hdr .btn--primary{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+  .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b04" class="oda-block">
+<section class="sec" id="o-nas">
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">О клинике</p>
+        <h2 class="h2">О клинике «ODA»</h2>
+        <p class="lead" style="margin-top:18px">Мы специализируемся на лечении суставов и позвоночника
+          без операции и работаем с пациентами, которые хотят реально решить проблему,
+          а не временно убрать боль.</p>
+        <div class="about__quote" style="margin-top:26px">
+          «ODA» — медицинский центр, оказывающий специализированную помощь
+          <b>в лечении суставов</b>
+        </div>
+        <a class="btn btn--primary" href="#zapis" style="margin-top:22px" data-magnet>Записаться на приём
+          <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="grid g2">
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M4 5.5h16v10.5H9l-5 4V5.5Z"/><path class="ln" d="M8 9.5h8M8 12.5h5"/></svg></div>
+          <h3 class="card__t">Консультации</h3>
+          <p class="card__d">Консультации и сбор анамнеза по симптомам и заболеваниям</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><circle class="ln" cx="10.5" cy="10.5" r="6"/><path class="ln" d="m15 15 4.5 4.5"/></svg></div>
+          <h3 class="card__t">Диагностика</h3>
+          <p class="card__d">Диагностика заболеваний опорно-двигательного аппарата и эндокринной системы</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M7 3.5h10v17H7z"/><path class="ln" d="M10 8h4M10 12h4M10 16h2"/></svg></div>
+          <h3 class="card__t">План лечения</h3>
+          <p class="card__d">Назначение индивидуального безоперационного лечения спины и суставов</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M12 4.5v15M4.5 12h15"/><circle class="ln" cx="12" cy="12" r="8"/></svg></div>
+          <h3 class="card__t">Процедуры</h3>
+          <p class="card__d">Лечебно-медикаментозные манипуляции для лечения, восстановления и реабилитации после травм и операций</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('oda-b04');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* появление секций при скролле */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+
+  /* магнитные кнопки */
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    root.querySelectorAll('[data-magnet]').forEach(function (b) {
+      b.addEventListener('pointermove', function (ev) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) / r.width * 9).toFixed(1)
+          + 'px,' + ((ev.clientY - r.top - r.height / 2) / r.height * 7).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+})();
+</script>

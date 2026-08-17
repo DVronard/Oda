@@ -1,0 +1,266 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 11 — Отзывы пациентов
+     Вставлять в Тильде: «Другое» → T123 «HTML-код» (или Zero Block → Embed).
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+
+     Шрифты: макет ждёт Involve (заголовки) и AA Stetica (текст).
+     Загрузите их в Настройки сайта → Шрифты и цвета → Свои шрифты,
+     и они подхватятся сами. Пока их нет, работает системный запасной.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+:root{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+
+  --r-xl:36px; --r-lg:28px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--font-text); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%; display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+p{margin:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+.wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+.sec{padding-block:clamp(56px,8vw,110px); position:relative}
+.eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+.h2{font-size:clamp(30px,4.4vw,54px)}
+.sec__head{display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end;
+  justify-content:space-between; margin-bottom:clamp(28px,4vw,52px)}
+.btn{
+  display:inline-flex; align-items:center; gap:12px; border:0; cursor:pointer;
+  font-family:var(--font-text); font-weight:600; font-size:15px; line-height:1;
+  padding:17px 26px; border-radius:var(--r-pill); text-decoration:none;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
+  position:relative; will-change:transform;
+}
+.btn__ico{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  flex:none; transition:transform .45s var(--ease)}
+.btn:hover .btn__ico{transform:translateX(4px)}
+.btn--primary .btn__ico{background:rgba(255,255,255,.16)}
+.btn--gold .btn__ico{background:rgba(27,63,62,.14)}
+.btn--ghost{background:transparent; color:var(--acent); border:1px solid var(--soft-acent)}
+.btn--ghost:hover{background:var(--mint-wash); border-color:var(--acent)}
+.btn--light .btn__ico{background:var(--small-details)}
+.grid{display:grid; gap:18px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round}
+.reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+.reveal.is-in .ln{animation:draw 1.5s var(--ease) forwards}
+.svc:hover .svc__go .ln{stroke:var(--white)}
+.rev{background:var(--small-details); border-radius:var(--r-lg); padding:28px;
+  display:flex; flex-direction:column; gap:14px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease)}
+.rev:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.rev__stars{display:flex; gap:4px}
+.rev__q{font-size:15.5px; line-height:1.6; flex:1}
+.rev__who{display:flex; align-items:center; gap:12px; padding-top:6px;
+  border-top:1px solid rgba(49,112,110,.16)}
+.rev__av{width:42px; height:42px; border-radius:50%; background:var(--acent); color:var(--white);
+  display:grid; place-items:center; font-family:var(--font-display); font-size:16px; flex:none}
+.rev__nm{font-family:var(--font-display); font-size:16px; font-weight:500; color:var(--acent)}
+.rev__tag{font-size:13px; color:var(--ink); opacity:.7}
+.rev__video{
+  position:relative; aspect-ratio:16/10; border-radius:var(--r-md); overflow:hidden;
+  background:linear-gradient(135deg,var(--acent) 0%,var(--acent-deep) 100%);
+  border:0; padding:0; cursor:pointer; width:100%; display:block;
+}
+.rev__video::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 25%,rgba(163,213,205,.34),transparent 62%);
+}
+.rev__play{
+  position:absolute; inset:0; margin:auto; width:62px; height:62px; border-radius:50%;
+  background:var(--white); display:grid; place-items:center; z-index:2;
+  box-shadow:0 10px 30px rgba(21,55,54,.4);
+  transition:transform .45s var(--ease), background .3s;
+}
+.rev__video:hover .rev__play{transform:scale(1.08); background:var(--decorative)}
+.rev__play svg{margin-left:3px}
+.rev__vlabel{
+  position:absolute; left:14px; bottom:12px; z-index:2; color:var(--white);
+  font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.86;
+}
+.rev__video iframe{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3}
+.rev__vfall{font-size:13px; opacity:.72}
+.rev__vfall a{color:var(--acent)}
+.form .eyebrow{color:var(--small-details)}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+.reveal.is-in{opacity:1; transform:none}
+@media (max-width:900px){
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+  .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b11" class="oda-block">
+<section class="sec" id="otzyvy" style="background:var(--mint-wash)">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="h2">Отзывы пациентов</h2>
+      </div>
+      <a class="btn btn--ghost" href="#/otzyvy">Смотреть все отзывы
+        <span class="btn__ico" style="background:var(--small-details)"><svg width="14" height="14" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="grid g3">
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="4124b5b5300771593a6ed3fd90841c77" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/4124b5b5300771593a6ed3fd90841c77/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Более 5 лет мучил болевой синдром в тазобедренном суставе. После процедуры
+          SVF-терапии уже через 3 месяца боль ушла — движение стало свободным, качество жизни вернулось.</p>
+        <div class="rev__who">
+          <span class="rev__av">ЗИ</span>
+          <span><span class="rev__nm">Зоя Ивановна</span><br><span class="rev__tag">75 лет · SVF-терапия</span></span>
+        </div>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="e0ec11347eaa16d98b2bd1974e1ca758" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/e0ec11347eaa16d98b2bd1974e1ca758/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Болели колени много лет, спина болела — через неделю уже стало легче.
+          До этого пробовали только таблетками лечиться.</p>
+        <div class="rev__who">
+          <span class="rev__av">НГ</span>
+          <span><span class="rev__nm">Наталья Григорьевна</span><br><span class="rev__tag">73 года · Колени и спина</span></span>
+        </div>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="6663e429a159232a808d3d77f06509ad" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/6663e429a159232a808d3d77f06509ad/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Левое колено не хотело дружить вообще. Другие врачи отправляли друг к другу
+          и не помогали, не хотели браться из-за возраста. В клинике ОДА отличные врачи,
+          которые помогли мне облегчить ситуацию.</p>
+        <div class="rev__who">
+          <span class="rev__av">ГГ</span>
+          <span><span class="rev__nm">Галина Гайфулловна</span><br><span class="rev__tag">84 года · Коленный сустав</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('oda-b11');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* появление секций при скролле */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+
+  /* видеоотзыв: плеер Rutube грузится только по клику */
+  root.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-rutube]');
+    if (!b || b.dataset.loaded) return;
+    b.dataset.loaded = '1';
+    var fr = document.createElement('iframe');
+    fr.src = 'https://rutube.ru/play/embed/' + b.getAttribute('data-rutube') + '/';
+    fr.title = 'Видеоотзыв пациента клиники ОДА';
+    fr.allow = 'clipboard-write; autoplay; fullscreen';
+    fr.setAttribute('allowfullscreen', ''); fr.setAttribute('loading', 'lazy');
+    b.appendChild(fr);
+  });
+})();
+</script>
