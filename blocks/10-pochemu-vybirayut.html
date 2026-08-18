@@ -1,0 +1,226 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 10 — Почему выбирают нас
+
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+#oda-b10.oda-block{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
+}
+#oda-b10.oda-block *,#oda-b10.oda-block *::before,#oda-b10.oda-block *::after{box-sizing:border-box}
+#oda-b10.oda-block img,#oda-b10.oda-block svg{max-width:100%; display:block}
+#oda-b10.oda-block a{color:inherit}
+#oda-b10.oda-block h1,#oda-b10.oda-block h2,#oda-b10.oda-block h3,#oda-b10.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+#oda-b10.oda-block p{margin:0}
+#oda-b10.oda-block button,#oda-b10.oda-block input{font:inherit; color:inherit}
+#oda-b10.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+#oda-b10.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b10.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b10.oda-block .eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+#oda-b10.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b10.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b10.oda-block .lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
+#oda-b10.oda-block .sec__head{display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end;
+  justify-content:space-between; margin-bottom:clamp(28px,4vw,52px)}
+#oda-b10.oda-block .grid{display:grid; gap:18px}
+#oda-b10.oda-block .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#oda-b10.oda-block .ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round}
+#oda-b10.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b10.oda-block .reveal.is-in .ln{animation:oda-b10-draw 1.5s var(--ease) forwards}
+#oda-b10.oda-block .svc:hover .svc__go .ln{stroke:var(--white)}
+#oda-b10.oda-block .gain{
+  border-radius:var(--r-lg); padding:30px 28px; background:var(--decorative);
+  display:flex; flex-direction:column; gap:12px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+#oda-b10.oda-block .gain:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+#oda-b10.oda-block .gain__ico{width:52px; height:52px; border-radius:var(--r-md); background:rgba(255,255,255,.72);
+  display:grid; place-items:center; flex:none; margin-bottom:6px}
+#oda-b10.oda-block .gain__t{font-family:var(--font-display); font-size:21px; font-weight:500; color:var(--acent)}
+#oda-b10.oda-block .gain__d{font-size:15.5px; line-height:1.55; color:var(--ink); opacity:.85}
+#oda-b10.oda-block .gain__fact{
+  margin-top:auto; padding-top:14px; border-top:1px solid rgba(49,112,110,.16);
+  font-size:14px; color:var(--acent); font-weight:600;
+}
+#oda-b10.oda-block .why{border-radius:var(--r-md); padding:20px 22px; background:var(--white);
+  border:1px solid var(--small-details); display:flex; gap:14px; align-items:flex-start;
+  transition:background .45s, border-color .45s, transform .5s var(--ease)}
+#oda-b10.oda-block .why:hover{background:var(--mint-wash); border-color:var(--soft-acent); transform:translateY(-4px)}
+#oda-b10.oda-block .why__ico{width:40px; height:40px; border-radius:var(--r-sm); background:var(--mint-wash);
+  display:grid; place-items:center; flex:none}
+#oda-b10.oda-block .why p{font-size:15px; line-height:1.5}
+#oda-b10.oda-block .sub{font-family:var(--font-display); font-size:clamp(19px,2vw,24px); font-weight:500;
+  color:var(--acent); margin:clamp(34px,4vw,52px) 0 6px}
+#oda-b10.oda-block .disclaimer{
+  display:flex; gap:12px; align-items:flex-start; margin-top:26px; padding:16px 20px;
+  background:var(--mint-wash); border-radius:var(--r-md); font-size:14.5px;
+  line-height:1.55; color:var(--ink); max-width:78ch;
+}
+#oda-b10.oda-block .disclaimer svg{flex:none; margin-top:2px}
+#oda-b10.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b10.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b10.oda-block .reveal.is-in{opacity:1; transform:none}
+@media (max-width:900px){
+  #oda-b10.oda-block .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  #oda-b10.oda-block{font-size:16px}
+  #oda-b10.oda-block .g2,#oda-b10.oda-block .g3,#oda-b10.oda-block .g4{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #oda-b10.oda-block *,#oda-b10.oda-block *::before,#oda-b10.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  #oda-b10.oda-block .reveal{opacity:1; transform:none}
+  #oda-b10.oda-block .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes oda-b10-draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b10" class="oda-block" data-oda-block="10">
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Почему мы</p>
+        <h2 class="h2">Почему выбирают нас</h2>
+        <p class="lead" style="margin-top:16px">К нам приходят не за уколом. Приходят, чтобы снова
+          ходить без боли, спокойно спать, работать на даче и играть с внуками. Вот что это
+          означает на практике.</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M4.5 14.5c2.5 0 3-3 5-3s2.5 3 5 3 2.5-2 4-2"/><path class="ln" d="M12 3.5c-3 3.5-7 4-7 4 0 6.5 3 9.5 7 11 4-1.5 7-4.5 7-11 0 0-4-.5-7-4Z"/></svg></span>
+        <h3 class="gain__t">Боль отступает</h3>
+        <p class="gain__d">Уходит воспаление, и вы перестаёте планировать день вокруг обезболивающих.
+          Ночь снова становится ночью, а не ожиданием утра.</p>
+        <p class="gain__fact">Снижение боли на 70–90% после курса</p>
+      </article>
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><circle class="ln" cx="12.5" cy="4.6" r="2"/><path class="ln" d="M12.5 6.6v5m0 0-3.5 8.4m3.5-8.4 3.5 8.4M8 9.5l4.5-1 4.5 1"/></svg></span>
+        <h3 class="gain__t">Движение возвращается</h3>
+        <p class="gain__d">Лестница, дача, длинная прогулка, внуки на руках — то, от чего вы отказались,
+          постепенно возвращается в обычный день.</p>
+        <p class="gain__fact">Эффект терапии сохраняется 2–5 лет</p>
+      </article>
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M8 3.5v6a4 4 0 0 0 8 0v-6"/><path class="ln" d="M8 20.5v-6a4 4 0 0 1 8 0v6"/><path class="ln" d="M9.5 12h5"/></svg></span>
+        <h3 class="gain__t">Сустав остаётся вашим</h3>
+        <p class="gain__d">Мы не маскируем боль и не спешим к протезу: пока часть хряща сохранилась,
+          его можно восстановить собственными тканями организма.</p>
+        <p class="gain__fact">Без наркоза, разрезов и больничного</p>
+      </article>
+    </div>
+
+    <p class="sub reveal">Приходите на бесплатный приём, если:</p>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M4 6h11v9H8l-4 3.5V6Z"/><path class="ln" d="M17 9h3v8l-3-2.5"/></svg></span><p>Вы хотите получить «второе экспертное мнение» врача</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><circle class="ln" cx="12" cy="12" r="8.5"/><path class="ln" d="M9.6 9.4a2.5 2.5 0 1 1 3.2 3c-.6.3-.8.8-.8 1.4"/><path class="ln" d="M12 17.2h.01"/></svg></span><p>Вы сомневаетесь в правильности поставленного диагноза</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M12 4.5c-3 3.5-7 4-7 4 0 6.5 3 9.5 7 11 4-1.5 7-4.5 7-11 0 0-4-.5-7-4Z"/><path class="ln" d="m9.4 12 1.9 1.9 3.4-3.7"/></svg></span><p>Вы хотите проконсультироваться о вашем состоянии здоровья и получить рекомендации врача</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M7 3.5h10v17H7z"/><path class="ln" d="M10 8.5h4M10 12h4"/><path class="ln" d="m9.8 15.6 1.4 1.4 2.9-3"/></svg></span><p>Вы хотите проверить назначенную вам методику лечения и медицинские препараты</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M12 3.5a5.5 5.5 0 0 0-3 10.1V16h6v-2.4A5.5 5.5 0 0 0 12 3.5Z"/><path class="ln" d="M10 19h4"/></svg></span><p>Вы хотите получить информацию о новейших методиках лечения и новых препаратах</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M5 19V8.5L12 4l7 4.5V19"/><path class="ln" d="M9.5 19v-5h5v5"/></svg></span><p>Вы нуждаетесь в рекомендациях перед совершением какой-либо серьёзной процедуры</p></div>
+    </div>
+
+    <p class="disclaimer reveal">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle class="ln" cx="12" cy="12" r="8.5"/><path class="ln" d="M12 11v5.5M12 7.6h.01"/></svg>
+      Результат зависит от стадии заболевания и состояния хряща. На первом приёме врач сделает УЗИ
+      и честно скажет, можно ли помочь без операции именно вам — если случай не наш, мы за него не беремся.
+    </p>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="10"]'), function (root) {
+
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  }
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+  });
+})();
+</script>

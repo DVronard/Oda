@@ -1,0 +1,214 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 08 — Результаты работы
+
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+#oda-b08.oda-block{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
+}
+#oda-b08.oda-block *,#oda-b08.oda-block *::before,#oda-b08.oda-block *::after{box-sizing:border-box}
+#oda-b08.oda-block img,#oda-b08.oda-block svg{max-width:100%; display:block}
+#oda-b08.oda-block a{color:inherit}
+#oda-b08.oda-block h1,#oda-b08.oda-block h2,#oda-b08.oda-block h3,#oda-b08.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+#oda-b08.oda-block p{margin:0}
+#oda-b08.oda-block button,#oda-b08.oda-block input{font:inherit; color:inherit}
+#oda-b08.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+#oda-b08.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b08.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b08.oda-block .eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+#oda-b08.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b08.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b08.oda-block .grid{display:grid; gap:18px}
+#oda-b08.oda-block .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#oda-b08.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b08.oda-block .reveal.is-in .ln{animation:oda-b08-draw 1.5s var(--ease) forwards}
+#oda-b08.oda-block .stats{background:var(--acent); border-radius:var(--r-xl); padding:clamp(32px,4vw,56px); position:relative; overflow:hidden}
+#oda-b08.oda-block .stats::before{
+  content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+  background:radial-gradient(circle,rgba(163,213,205,.32),transparent 68%);
+  top:-220px; right:-140px;
+}
+#oda-b08.oda-block .stat{position:relative; padding:24px; background:var(--warm-acent); border-radius:var(--r-lg)}
+#oda-b08.oda-block .stat__pre{font-size:14px; color:var(--acent-deep); opacity:.8}
+#oda-b08.oda-block .stat__n{font-family:var(--font-display); font-size:clamp(38px,4.6vw,58px); font-weight:400;
+  color:var(--acent-deep); line-height:1; margin-bottom:6px; font-variant-numeric:tabular-nums}
+#oda-b08.oda-block .stat__u{font-family:var(--font-display); font-size:19px; font-weight:500;
+  color:var(--acent-deep); margin-bottom:10px}
+#oda-b08.oda-block .stat__d{font-size:14px; line-height:1.45; color:var(--acent-deep); opacity:.86}
+#oda-b08.oda-block .stats__note{position:relative; text-align:center; color:var(--small-details);
+  font-family:var(--font-display); font-size:clamp(17px,2vw,23px); font-weight:300;
+  line-height:1.35; margin-top:34px; max-width:46ch; margin-inline:auto}
+#oda-b08.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b08.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b08.oda-block .reveal.is-in{opacity:1; transform:none}
+@media (max-width:1080px){
+  #oda-b08.oda-block .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  #oda-b08.oda-block{font-size:16px}
+  #oda-b08.oda-block .g2,#oda-b08.oda-block .g3,#oda-b08.oda-block .g4{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #oda-b08.oda-block *,#oda-b08.oda-block *::before,#oda-b08.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  #oda-b08.oda-block .reveal{opacity:1; transform:none}
+  #oda-b08.oda-block .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes oda-b08-draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b08" class="oda-block" data-oda-block="08">
+<section class="sec">
+  <div class="wrap">
+    <div class="stats reveal">
+      <p class="eyebrow" style="color:var(--small-details)">Цифры</p>
+      <h2 class="h2" style="color:var(--white); margin-bottom:34px">Результаты работы нашего центра</h2>
+      <div class="grid g4">
+        <div class="stat">
+          <p class="stat__n" data-count="3025">3 025</p>
+          <p class="stat__u">новых пациента</p>
+          <p class="stat__d">получили консультации врача-ортопеда и врача-невролога</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n" data-count="1623">1 623</p>
+          <p class="stat__u">курса</p>
+          <p class="stat__d">по восстановлению опорно-двигательного аппарата пройдено успешно</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n" data-count="757">757</p>
+          <p class="stat__u">пациентов</p>
+          <p class="stat__d">восстановили суставы при помощи инъекций с плазмой, обогащённой тромбоцитами</p>
+        </div>
+        <div class="stat">
+          <p class="stat__pre">более</p>
+          <p class="stat__n" data-count="2750">2 750</p>
+          <p class="stat__u">пациентов</p>
+          <p class="stat__d">прошли курс PRP-терапии в нашем центре</p>
+        </div>
+      </div>
+      <p class="stats__note">В ОДА для вас работают кандидаты медицинских наук, эксперты
+        в области ортопедии и врачи высшей категории</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="08"]'), function (root) {
+
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  }
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+
+  /* счётчики */
+  var fmtN = function (n) { return n.toLocaleString('ru-RU').replace(/,/g, ' '); };
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = fmtN(parseInt(el.getAttribute('data-count'), 10) || 0);
+    });
+  } else {
+  var cio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var fmt = function (n) { return n.toLocaleString('ru-RU').replace(/,/g, ' '); };
+      if (reduce) { el.textContent = fmt(target); return; }
+      var t0 = null;
+      requestAnimationFrame(function tick(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min((ts - t0) / 1700, 1);
+        el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      });
+    });
+  }, { threshold: 0.4 });
+  root.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
+  }
+  });
+})();
+</script>

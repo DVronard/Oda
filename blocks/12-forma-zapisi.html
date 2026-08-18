@@ -1,0 +1,214 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 12 — Форма записи
+
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+     Поля — просто вёрстка. На Тильде замените форму на нативную (блок T-форма) или пропишите action, иначе заявки никуда не уйдут.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+#oda-b12.oda-block{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
+}
+#oda-b12.oda-block *,#oda-b12.oda-block *::before,#oda-b12.oda-block *::after{box-sizing:border-box}
+#oda-b12.oda-block img,#oda-b12.oda-block svg{max-width:100%; display:block}
+#oda-b12.oda-block a{color:inherit}
+#oda-b12.oda-block h1,#oda-b12.oda-block h2,#oda-b12.oda-block h3,#oda-b12.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+#oda-b12.oda-block p{margin:0}
+#oda-b12.oda-block button,#oda-b12.oda-block input{font:inherit; color:inherit}
+#oda-b12.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+#oda-b12.oda-block .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+#oda-b12.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b12.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b12.oda-block .eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+#oda-b12.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b12.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b12.oda-block .btn{
+  display:inline-flex; align-items:center; gap:12px; border:0; cursor:pointer;
+  font-family:var(--font-text); font-weight:600; font-size:15px; line-height:1;
+  padding:17px 26px; border-radius:var(--r-pill); text-decoration:none;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
+  position:relative; will-change:transform;
+}
+#oda-b12.oda-block .btn:hover .btn__ico{transform:translateX(4px)}
+#oda-b12.oda-block .btn--gold{background:var(--warm-acent); color:var(--acent-deep)}
+#oda-b12.oda-block .btn--gold .btn__ico{background:rgba(27,63,62,.14)}
+#oda-b12.oda-block .btn--gold:hover{background:#C99A69}
+#oda-b12.oda-block .hero h1 .accent{color:var(--decorative)}
+#oda-b12.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b12.oda-block .reveal.is-in .ln{animation:oda-b12-draw 1.5s var(--ease) forwards}
+#oda-b12.oda-block .form{
+  background:var(--acent); border-radius:var(--r-xl); padding:clamp(28px,4vw,52px);
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(26px,4vw,56px); align-items:center; position:relative; overflow:hidden;
+}
+#oda-b12.oda-block .form::before{
+  content:""; position:absolute; width:560px; height:560px; border-radius:50%;
+  background:radial-gradient(circle,rgba(163,213,205,.30),transparent 68%);
+  left:-180px; bottom:-260px; pointer-events:none;
+}
+#oda-b12.oda-block .form > *{position:relative}
+#oda-b12.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b12.oda-block .form h2{color:var(--white)}
+#oda-b12.oda-block .form h2 .accent{color:var(--decorative)}
+#oda-b12.oda-block .form__lead{color:rgba(255,255,255,.84); font-size:16px; margin-top:16px; max-width:44ch}
+#oda-b12.oda-block .form__box{display:grid; gap:12px}
+#oda-b12.oda-block .field{
+  width:100%; padding:17px 22px; border-radius:var(--r-pill); border:1px solid transparent;
+  background:var(--white); font-size:15.5px; transition:border-color .3s, box-shadow .3s;
+}
+#oda-b12.oda-block .field::placeholder{color:var(--grey)}
+#oda-b12.oda-block .field:focus{outline:0; border-color:var(--acent); box-shadow:0 0 0 4px rgba(49,112,110,.14)}
+#oda-b12.oda-block .form__btn{width:100%; justify-content:center; padding:18px}
+#oda-b12.oda-block .form__agree{display:grid; grid-template-columns:auto 1fr; gap:10px;
+  align-items:start; font-size:13px; line-height:1.45; color:var(--ink-soft)}
+#oda-b12.oda-block .form__agree input{width:18px; height:18px; margin-top:2px; accent-color:var(--acent)}
+#oda-b12.oda-block .form__policy{text-decoration:underline}
+#oda-b12.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b12.oda-block .reveal.is-in{opacity:1; transform:none}
+@media (max-width:900px){
+  #oda-b12.oda-block .about,#oda-b12.oda-block .form,#oda-b12.oda-block .lic,#oda-b12.oda-block .cts{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #oda-b12.oda-block{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  #oda-b12.oda-block *,#oda-b12.oda-block *::before,#oda-b12.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  #oda-b12.oda-block .reveal{opacity:1; transform:none}
+  #oda-b12.oda-block .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes oda-b12-draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b12" class="oda-block" data-oda-block="12">
+<section class="sec" id="oda-b12-zapis">
+  <div class="wrap">
+    <div class="form reveal">
+      <div>
+        <p class="eyebrow">Запись</p>
+        <h2 class="h2">Получите <span class="accent">бесплатную</span> консультацию специалиста</h2>
+        <p class="form__lead">Запишитесь на бесплатную консультацию к одному из наших врачей —
+          ортопеду или неврологу. Просто заполните поля формы, и мы свяжемся с вами
+          в течение 15 минут в рабочие часы клиники.</p>
+      </div>
+      <form class="form__box" onsubmit="return false">
+        <label class="sr" for="oda-b12-f-name">Ваше имя</label>
+        <input class="field" id="oda-b12-f-name" name="name" placeholder="ФИО" autocomplete="name" required>
+        <label class="sr" for="oda-b12-f-tel">Номер телефона</label>
+        <input class="field" id="oda-b12-f-tel" name="phone" type="tel" placeholder="+7 900 000 00 00" autocomplete="tel" required>
+        <p class="form__agree">
+          <input type="checkbox" id="oda-b12-f-agree" name="agree" required>
+          <label for="oda-b12-f-agree">Согласен на обработку персональных данных и ознакомлен с
+            <a class="form__policy" href="/policy">политикой конфиденциальности</a></label>
+        </p>
+        <button class="btn btn--gold form__btn" type="submit" data-magnet>Записаться на приём</button>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="12"]'), function (root) {
+
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  }
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+
+  /* магнитные кнопки */
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    root.querySelectorAll('[data-magnet]').forEach(function (b) {
+      b.addEventListener('pointermove', function (ev) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) / r.width * 9).toFixed(1)
+          + 'px,' + ((ev.clientY - r.top - r.height / 2) / r.height * 7).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+  });
+})();
+</script>

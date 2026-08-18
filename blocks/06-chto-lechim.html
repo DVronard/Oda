@@ -1,0 +1,176 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 06 — Что лечим / Услуги
+
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+#oda-b06.oda-block{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
+}
+#oda-b06.oda-block *,#oda-b06.oda-block *::before,#oda-b06.oda-block *::after{box-sizing:border-box}
+#oda-b06.oda-block img,#oda-b06.oda-block svg{max-width:100%; display:block}
+#oda-b06.oda-block a{color:inherit}
+#oda-b06.oda-block h1,#oda-b06.oda-block h2,#oda-b06.oda-block h3,#oda-b06.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+#oda-b06.oda-block p{margin:0}
+#oda-b06.oda-block button,#oda-b06.oda-block input{font:inherit; color:inherit}
+#oda-b06.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+#oda-b06.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b06.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b06.oda-block .eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+#oda-b06.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b06.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b06.oda-block .lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
+#oda-b06.oda-block .sec__head{display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end;
+  justify-content:space-between; margin-bottom:clamp(28px,4vw,52px)}
+#oda-b06.oda-block .grid{display:grid; gap:18px}
+#oda-b06.oda-block .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#oda-b06.oda-block .ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round}
+#oda-b06.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b06.oda-block .reveal.is-in .ln{animation:oda-b06-draw 1.5s var(--ease) forwards}
+#oda-b06.oda-block .svc{
+  display:flex; align-items:center; gap:18px; padding:20px 24px; text-decoration:none;
+  border-radius:var(--r-md); border:1px solid var(--small-details); background:var(--white);
+  transition:background .4s, border-color .4s, transform .5s var(--ease);
+}
+#oda-b06.oda-block .svc:hover{background:var(--mint-wash); border-color:var(--acent); transform:translateX(6px)}
+#oda-b06.oda-block .svc__n{font-family:var(--font-display); font-size:14px; font-weight:500;
+  color:var(--warm-acent); width:26px; flex:none; font-variant-numeric:tabular-nums}
+#oda-b06.oda-block .svc__t{font-family:var(--font-display); font-size:clamp(17px,1.7vw,21px);
+  font-weight:500; color:var(--acent); flex:1}
+#oda-b06.oda-block .svc__go{width:36px; height:36px; border-radius:50%; background:var(--mint-wash);
+  display:grid; place-items:center; flex:none; transition:background .4s, transform .5s var(--ease)}
+#oda-b06.oda-block .svc:hover .svc__go{background:var(--acent); transform:rotate(-45deg)}
+#oda-b06.oda-block .svc:hover .svc__go .ln{stroke:var(--white)}
+#oda-b06.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b06.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b06.oda-block .reveal.is-in{opacity:1; transform:none}
+@media (max-width:640px){
+  #oda-b06.oda-block{font-size:16px}
+  #oda-b06.oda-block .g2,#oda-b06.oda-block .g3,#oda-b06.oda-block .g4{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #oda-b06.oda-block *,#oda-b06.oda-block *::before,#oda-b06.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  #oda-b06.oda-block .reveal{opacity:1; transform:none}
+  #oda-b06.oda-block .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes oda-b06-draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b06" class="oda-block" data-oda-block="06">
+<section class="sec" id="oda-b06-uslugi">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Услуги</p>
+        <h2 class="h2">Мы эксперты в направлениях ортопедии</h2>
+        <p class="lead" style="margin-top:16px">Пациенты обращаются в клинику ОДА при боли в коленях,
+          спине, шее, плечевых и тазобедренных суставах. Лечение подбирается индивидуально
+          после консультации врача и диагностики.</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      <a class="svc reveal" href="/uslugi/koleno"><span class="svc__n">01</span><span class="svc__t">Лечение коленных суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="/uslugi/taz"><span class="svc__n">02</span><span class="svc__t">Лечение тазобедренных суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="/uslugi/pozvonochnik"><span class="svc__n">03</span><span class="svc__t">Лечение позвоночника</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="/uslugi/svf"><span class="svc__n">04</span><span class="svc__t">SVF-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="/uslugi/prp"><span class="svc__n">05</span><span class="svc__t">PRP-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="/uslugi/otk"><span class="svc__n">06</span><span class="svc__t">ОТК-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="06"]'), function (root) {
+
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  }
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+  });
+})();
+</script>

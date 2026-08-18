@@ -1,0 +1,1742 @@
+<title>Редизайн ОДА</title>
+<style>
+__FONT_FACES__
+
+/* ─────────────────────────────────────────────────────────────
+   Дизайн-система ODA. Все цвета — из брендбука (стр. 15).
+   Страница намеренно светлая: брендбук фиксирует светлую палитру,
+   поэтому тёмной темы нет — каждый цвет задан явно.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+
+  --r-xl:36px; --r-lg:28px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+/* overflow-x задаём ТОЛЬКО на html: на body любой не-visible overflow делает его
+   контейнером прокрутки, и position:sticky у шапки перестаёт работать.
+   clip (а не hidden) обрезает уехавшую за экран панель меню, не создавая скролл. */
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
+body{
+  margin:0; background:var(--white); color:var(--ink);
+  font-family:var(--font-text); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%; display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+p{margin:0}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+/* Визуально скрытая подпись. Именно так, а не hidden: hidden убирает элемент
+   и из дерева доступности, и поле остаётся без имени для скринридера. */
+.sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
+
+.wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+.sec{padding-block:clamp(56px,8vw,110px); position:relative}
+.sec--tight{padding-block:clamp(40px,5vw,64px)}
+
+.eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+.eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+.h2{font-size:clamp(30px,4.4vw,54px)}
+.h3{font-size:clamp(21px,2.2vw,27px)}
+.lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
+.sec__head{display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end;
+  justify-content:space-between; margin-bottom:clamp(28px,4vw,52px)}
+
+/* ── кнопки ───────────────────────────────────────────────── */
+.btn{
+  display:inline-flex; align-items:center; gap:12px; border:0; cursor:pointer;
+  font-family:var(--font-text); font-weight:600; font-size:15px; line-height:1;
+  padding:17px 26px; border-radius:var(--r-pill); text-decoration:none;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
+  position:relative; will-change:transform;
+}
+.btn__ico{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  flex:none; transition:transform .45s var(--ease)}
+.btn:hover .btn__ico{transform:translateX(4px)}
+.btn--primary{background:var(--acent); color:var(--white); box-shadow:var(--shadow-md)}
+.btn--primary .btn__ico{background:rgba(255,255,255,.16)}
+.btn--primary:hover{background:var(--acent-700); box-shadow:var(--shadow-lg)}
+.btn--gold{background:var(--warm-acent); color:var(--acent-deep)}
+.btn--gold .btn__ico{background:rgba(27,63,62,.14)}
+.btn--gold:hover{background:#C99A69}
+.btn--ghost{background:transparent; color:var(--acent); border:1px solid var(--soft-acent)}
+.btn--ghost:hover{background:var(--mint-wash); border-color:var(--acent)}
+.btn--light{background:var(--white); color:var(--acent)}
+.btn--light .btn__ico{background:var(--small-details)}
+
+/* ── 01 Шапка ─────────────────────────────────────────────── */
+.hdr{position:sticky; top:0; z-index:60; padding:14px 0; transition:padding .4s var(--ease)}
+.hdr.is-stuck{padding:8px 0}
+.hdr__bar{
+  display:flex; align-items:center; gap:18px; padding:10px 10px 10px 24px;
+  background:rgba(255,255,255,.82); backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(196,228,221,.9); border-radius:var(--r-pill);
+  box-shadow:var(--shadow-sm); transition:box-shadow .4s var(--ease), background .4s;
+}
+.hdr.is-stuck .hdr__bar{box-shadow:var(--shadow-md); background:rgba(255,255,255,.94)}
+.oda-logo{display:flex; align-items:center; flex:none; text-decoration:none}
+.oda-logo__svg{width:88px; height:auto}
+.hdr__nav{display:flex; gap:26px; margin-inline:auto; font-size:15px}
+.hdr__nav a{
+  text-decoration:none; color:var(--ink); padding:6px 2px; position:relative;
+  transition:color .3s;
+}
+.hdr__nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1.5px;
+  background:var(--warm-acent); transform:scaleX(0); transform-origin:right;
+  transition:transform .45s var(--ease);
+}
+.hdr__nav a:hover{color:var(--acent)}
+.hdr__nav a:hover::after{transform:scaleX(1); transform-origin:left}
+.hdr__tel{display:flex; align-items:center; gap:10px; text-decoration:none;
+  font-family:var(--font-display); font-size:17px; font-weight:500; color:var(--acent); white-space:nowrap}
+.hdr__tel-ico{width:42px; height:42px; border-radius:50%; background:var(--decorative);
+  display:grid; place-items:center; flex:none; transition:background .3s, transform .5s var(--ease)}
+.hdr__tel:hover .hdr__tel-ico{background:var(--warm-acent); transform:rotate(-12deg)}
+.burger{width:44px; height:44px; border-radius:50%; border:1px solid var(--neutral);
+  background:var(--white); display:none; place-items:center; cursor:pointer; flex:none;
+  transition:background .3s, border-color .3s}
+.burger:hover{background:var(--mint-wash); border-color:var(--soft-acent)}
+
+/* ── Меню (полноэкранный оверлей) ─────────────────────────── */
+.menu{
+  position:fixed; inset:0; z-index:80; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(320px,.46fr);
+  visibility:hidden; pointer-events:none;
+  overflow:hidden; /* панель уезжает за правый край внутри вьюпорта, а не за страницу */
+}
+.menu.is-open{visibility:visible; pointer-events:auto}
+.menu__scrim{
+  background:rgba(27,63,62,.42); backdrop-filter:blur(3px); opacity:0;
+  transition:opacity .5s var(--ease); border:0; cursor:pointer;
+}
+.menu.is-open .menu__scrim{opacity:1}
+.menu__panel{
+  background:var(--white); padding:clamp(24px,4vw,48px); overflow-y:auto;
+  display:flex; flex-direction:column; gap:26px;
+  transform:translateX(100%); transition:transform .55s var(--ease);
+  box-shadow:var(--shadow-lg);
+}
+.menu.is-open .menu__panel{transform:none}
+.menu__close{
+  align-self:flex-end; width:46px; height:46px; border-radius:50%; cursor:pointer;
+  border:1px solid var(--neutral); background:var(--white); display:grid; place-items:center;
+  transition:background .3s, transform .5s var(--ease);
+}
+.menu__close:hover{background:var(--mint-wash); transform:rotate(90deg)}
+.menu__nav{display:grid; gap:2px}
+.menu__nav a{
+  font-family:var(--font-display); font-size:clamp(24px,3.4vw,34px); font-weight:500;
+  color:var(--acent); text-decoration:none; padding:9px 0; display:block;
+  opacity:0; transform:translateY(14px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s;
+}
+.menu.is-open .menu__nav a{opacity:1; transform:none}
+.menu__nav a:hover{color:var(--warm-acent)}
+.menu__foot{margin-top:auto; display:grid; gap:14px; padding-top:24px;
+  border-top:1px solid var(--neutral); font-size:15px; line-height:1.6}
+.menu__foot a{font-family:var(--font-display); font-size:20px; font-weight:500;
+  color:var(--acent); text-decoration:none}
+
+/* ── 02 Герой ─────────────────────────────────────────────── */
+.hero{padding-top:10px}
+.hero__stage{
+  position:relative; border-radius:var(--r-xl); overflow:hidden;
+  background:var(--acent); min-height:min(80vh,660px);
+  display:flex; align-items:center; isolation:isolate;
+}
+.hero__canvas{position:absolute; inset:0; width:100%; height:100%; z-index:0;
+  filter:blur(46px) saturate(1.05); opacity:.95}
+.hero__grain{position:absolute; inset:0; z-index:1; opacity:.16; pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>")}
+.hero__inner{position:relative; z-index:3; padding:clamp(32px,5vw,68px);
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:32px; align-items:center; width:100%}
+.hero__eyebrow{color:var(--small-details); border:0}
+.hero__eyebrow::before{background:var(--warm-acent)}
+.hero h1{
+  color:var(--white); font-size:clamp(38px,6vw,76px); font-weight:400;
+  line-height:1.02; letter-spacing:-.025em; margin-bottom:22px;
+}
+.hero h1 .accent{color:var(--decorative)}
+.hero h1 .w{display:inline-block; opacity:0; transform:translateY(.42em) rotate(1.5deg);
+  animation:wordIn .95s var(--ease) forwards}
+@keyframes wordIn{to{opacity:1; transform:none}}
+.hero__lead{color:rgba(255,255,255,.86); font-size:clamp(15px,1.5vw,18px);
+  max-width:46ch; margin-bottom:30px}
+.hero__cta{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+.hero__note{font-size:13.5px; color:rgba(255,255,255,.7)}
+/* Фото — портрет по грудь с разведёнными локтями (пропорция 1.32:1).
+   В узкой колонке он выглядел бы мелким, поэтому растягиваем на всю высоту
+   первого экрана и кадрируем по бокам через object-fit. */
+.hero__figure{position:relative; align-self:stretch; min-height:clamp(300px,42vw,480px);
+  margin-bottom:-1px; display:flex}
+.hero__figure img{
+  width:100%; height:100%; object-fit:cover; object-position:50% 8%;
+  filter:drop-shadow(0 30px 46px rgba(21,55,54,.38));
+  /* растворяем нижний край выреза и линию бокового кадрирования */
+  -webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent 99%),
+                     linear-gradient(to right,transparent 0,#000 14%);
+  mask-image:linear-gradient(to bottom,#000 76%,transparent 99%),
+             linear-gradient(to right,transparent 0,#000 14%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.hero__badge{
+  position:absolute; background:rgba(255,255,255,.93); backdrop-filter:blur(10px);
+  border-radius:var(--r-md); padding:12px 16px; box-shadow:var(--shadow-md);
+  font-size:13.5px; line-height:1.35; max-width:186px;
+}
+.hero__badge b{display:block; font-family:var(--font-display); font-size:21px;
+  font-weight:500; color:var(--acent)}
+/* Плашку уводим влево от лица: правый край — в 120 px от левой границы
+   фото, там ещё фон и плечо. Смещение считается от фото, поэтому
+   на всех ширинах двухколоночного макета зазор до заголовка сохраняется. */
+.hero__badge--a{left:0; top:18%; max-width:160px;
+  transform:translateX(calc(-100% + 120px))}
+.hero__badge--b{right:-6px; bottom:24%}
+.hero__chips{
+  position:relative; z-index:3; grid-column:1/-1;
+  display:flex; flex-wrap:wrap; gap:10px; padding-top:6px;
+}
+.chip{
+  display:inline-flex; align-items:center; gap:9px; padding:9px 17px 9px 13px;
+  border-radius:var(--r-pill); background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.24); color:var(--white);
+  font-size:14px; backdrop-filter:blur(8px);
+}
+.chip svg{flex:none; opacity:.9}
+
+/* ── 03 Бегущая строка ────────────────────────────────────── */
+.marquee{
+  background:var(--acent-deep); color:var(--small-details); padding:20px 0;
+  overflow:hidden; --dur:44s;
+}
+.marquee__track{display:flex; width:max-content; animation:slide var(--dur) linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee__row{display:flex; align-items:center; gap:44px; padding-right:44px}
+.marquee__row span{font-family:var(--font-display); font-size:clamp(17px,2vw,26px);
+  font-weight:300; letter-spacing:.01em; white-space:nowrap}
+.marquee__dot{width:7px; height:7px; border-radius:50%; background:var(--warm-acent); flex:none}
+
+/* ── карточки ─────────────────────────────────────────────── */
+.grid{display:grid; gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  border-radius:var(--r-lg); padding:26px; position:relative; overflow:hidden;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+  will-change:transform;
+}
+.card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.card--mint{background:var(--small-details)}
+.card--soft{background:var(--soft-acent)}
+.card--cream{background:var(--decorative)}
+.card--wash{background:var(--mint-wash); border:1px solid var(--small-details)}
+.card--white{background:var(--white); border:1px solid var(--neutral)}
+.card__ico{
+  width:56px; height:56px; border-radius:var(--r-md); background:var(--white);
+  display:grid; place-items:center; margin-bottom:20px; flex:none;
+}
+.card--wash .card__ico{background:var(--white)}
+.card__t{font-family:var(--font-display); font-size:20px; font-weight:500;
+  color:var(--acent); margin-bottom:9px}
+.card__d{font-size:15px; color:var(--ink); opacity:.82; line-height:1.55}
+
+/* обводка иконок, «рисуется» при появлении */
+.ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round}
+.reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+.reveal.is-in .ln{animation:draw 1.5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ── 04 О клинике ─────────────────────────────────────────── */
+.about{display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(24px,4vw,60px); align-items:start}
+.about__quote{
+  background:var(--acent); color:var(--white); border-radius:var(--r-lg);
+  padding:clamp(26px,3vw,40px); font-family:var(--font-display);
+  font-size:clamp(19px,2vw,25px); font-weight:300; line-height:1.34;
+}
+.about__quote b{font-weight:500; color:var(--decorative)}
+
+/* ── 05/06 направления и услуги ───────────────────────────── */
+.dir{
+  display:block; text-decoration:none; padding:28px 26px 26px;
+  border-radius:var(--r-lg); background:var(--decorative); position:relative;
+  overflow:hidden; min-height:250px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+.dir::after{
+  content:""; position:absolute; inset:auto -30% -60% auto; width:220px; height:220px;
+  border-radius:50%; background:var(--warm-acent); opacity:0;
+  transition:opacity .6s var(--ease), transform .8s var(--ease); transform:scale(.4);
+}
+.dir:hover{transform:translateY(-8px); box-shadow:var(--shadow-md)}
+.dir:hover::after{opacity:.28; transform:scale(1)}
+.dir__ico{width:54px; height:54px; border-radius:var(--r-md); background:rgba(255,255,255,.7);
+  display:grid; place-items:center; margin-bottom:auto; position:relative; z-index:1}
+.dir__body{position:relative; z-index:1; display:flex; flex-direction:column; height:100%; gap:14px}
+.dir__t{font-family:var(--font-display); font-size:23px; font-weight:500; color:var(--acent)}
+.dir__d{font-size:14.5px; line-height:1.5; color:var(--ink); opacity:.8; flex:1}
+.dir__go{display:inline-flex; align-items:center; gap:9px; font-size:14px;
+  font-weight:600; color:var(--acent)}
+.dir__go svg{transition:transform .45s var(--ease)}
+.dir:hover .dir__go svg{transform:translateX(5px)}
+
+.svc{
+  display:flex; align-items:center; gap:18px; padding:20px 24px; text-decoration:none;
+  border-radius:var(--r-md); border:1px solid var(--small-details); background:var(--white);
+  transition:background .4s, border-color .4s, transform .5s var(--ease);
+}
+.svc:hover{background:var(--mint-wash); border-color:var(--acent); transform:translateX(6px)}
+.svc__n{font-family:var(--font-display); font-size:14px; font-weight:500;
+  color:var(--warm-acent); width:26px; flex:none; font-variant-numeric:tabular-nums}
+.svc__t{font-family:var(--font-display); font-size:clamp(17px,1.7vw,21px);
+  font-weight:500; color:var(--acent); flex:1}
+.svc__go{width:36px; height:36px; border-radius:50%; background:var(--mint-wash);
+  display:grid; place-items:center; flex:none; transition:background .4s, transform .5s var(--ease)}
+.svc:hover .svc__go{background:var(--acent); transform:rotate(-45deg)}
+.svc:hover .svc__go .ln{stroke:var(--white)}
+
+/* ── 07 Этапы ─────────────────────────────────────────────── */
+.steps{position:relative; display:grid; gap:18px}
+.step{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(18px,3vw,40px);
+  padding:clamp(24px,3vw,38px); border-radius:var(--r-lg); background:var(--mint-wash);
+  border:1px solid var(--small-details); align-items:start;
+}
+.step__n{
+  font-family:var(--font-display); font-size:clamp(40px,5vw,68px); font-weight:300;
+  color:var(--acent); opacity:.28; line-height:.9; font-variant-numeric:tabular-nums;
+}
+.step__t{font-family:var(--font-display); font-size:clamp(20px,2.2vw,28px);
+  font-weight:500; color:var(--acent); margin-bottom:14px}
+.step__list{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:9px}
+.step__list li{display:flex; gap:11px; font-size:15.5px; line-height:1.5}
+.step__list li::before{
+  content:""; width:6px; height:6px; border-radius:50%; background:var(--warm-acent);
+  flex:none; margin-top:.55em;
+}
+.step__res{
+  display:inline-block; background:var(--white); border-radius:var(--r-md);
+  padding:14px 22px; font-size:15.5px; line-height:1.5;
+  border-left:3px solid var(--warm-acent);
+}
+.step__res b{color:var(--acent); font-family:var(--font-display); font-weight:500}
+
+/* ── 08 Цифры ─────────────────────────────────────────────── */
+.stats{background:var(--acent); border-radius:var(--r-xl); padding:clamp(32px,4vw,56px); position:relative; overflow:hidden}
+.stats::before{
+  content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+  background:radial-gradient(circle,rgba(163,213,205,.32),transparent 68%);
+  top:-220px; right:-140px;
+}
+.stat{position:relative; padding:24px; background:var(--warm-acent); border-radius:var(--r-lg)}
+.stat__pre{font-size:14px; color:var(--acent-deep); opacity:.8}
+/* цифры — тёмный оттенок Acent: белый на Warm Acent даёт контраст 1.9:1 и не читается */
+.stat__n{font-family:var(--font-display); font-size:clamp(38px,4.6vw,58px); font-weight:400;
+  color:var(--acent-deep); line-height:1; margin-bottom:6px; font-variant-numeric:tabular-nums}
+.stat__u{font-family:var(--font-display); font-size:19px; font-weight:500;
+  color:var(--acent-deep); margin-bottom:10px}
+.stat__d{font-size:14px; line-height:1.45; color:var(--acent-deep); opacity:.86}
+.stats__note{position:relative; text-align:center; color:var(--small-details);
+  font-family:var(--font-display); font-size:clamp(17px,2vw,23px); font-weight:300;
+  line-height:1.35; margin-top:34px; max-width:46ch; margin-inline:auto}
+
+/* ── 09 Врачи ─────────────────────────────────────────────── */
+.doc{
+  border-radius:var(--r-lg); background:var(--decorative); overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+.doc:hover{transform:translateY(-8px); box-shadow:var(--shadow-md)}
+/* Фото врачей заранее приведены к одному кадру: лицо одного размера
+   и на одной высоте у всех четверых, силуэт доходит до низа рамки.
+   Поэтому здесь object-fit:cover — картинка ровно ложится в пропорцию. */
+.doc__ph{
+  position:relative; background:var(--soft-acent); aspect-ratio:620/657;
+  overflow:hidden; display:grid; place-items:end center;
+}
+.doc__ph img{width:100%; height:100%; object-fit:cover; object-position:bottom center;
+  transition:transform .8s var(--ease)}
+.doc:hover .doc__ph img{transform:scale(1.04)}
+.doc__mono{
+  font-family:var(--font-display); font-size:74px; font-weight:300; color:var(--white);
+  align-self:center; opacity:.85; letter-spacing:.02em;
+}
+.doc__exp{
+  position:absolute; top:14px; right:14px; background:var(--decorative);
+  border-radius:var(--r-pill); padding:8px 15px 10px; text-align:center; line-height:1.15;
+  color:var(--acent); box-shadow:var(--shadow-sm);
+}
+.doc__exp i{display:block; font-style:normal; font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; opacity:.7}
+.doc__exp b{display:block; font-family:var(--font-display); font-size:16px;
+  font-weight:500; white-space:nowrap}
+.doc__body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1}
+.doc__name{font-family:var(--font-display); font-size:18.5px; font-weight:500;
+  color:var(--acent); line-height:1.2; text-wrap:balance; hyphens:none}
+.doc__spec{font-size:14px; color:var(--ink); opacity:.72; line-height:1.35}
+.doc__bio{font-size:14px; line-height:1.5; color:var(--ink); opacity:.85; flex:1; margin-top:6px}
+.doc__btn{margin-top:16px; width:100%; justify-content:center; padding:13px 20px; font-size:14px}
+
+/* ── 10 Почему выбирают ───────────────────────────────────── */
+.gain{
+  border-radius:var(--r-lg); padding:30px 28px; background:var(--decorative);
+  display:flex; flex-direction:column; gap:12px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+.gain:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.gain__ico{width:52px; height:52px; border-radius:var(--r-md); background:rgba(255,255,255,.72);
+  display:grid; place-items:center; flex:none; margin-bottom:6px}
+.gain__t{font-family:var(--font-display); font-size:21px; font-weight:500; color:var(--acent)}
+.gain__d{font-size:15.5px; line-height:1.55; color:var(--ink); opacity:.85}
+.gain__fact{
+  margin-top:auto; padding-top:14px; border-top:1px solid rgba(49,112,110,.16);
+  font-size:14px; color:var(--acent); font-weight:600;
+}
+.why{border-radius:var(--r-md); padding:20px 22px; background:var(--white);
+  border:1px solid var(--small-details); display:flex; gap:14px; align-items:flex-start;
+  transition:background .45s, border-color .45s, transform .5s var(--ease)}
+.why:hover{background:var(--mint-wash); border-color:var(--soft-acent); transform:translateY(-4px)}
+.why__ico{width:40px; height:40px; border-radius:var(--r-sm); background:var(--mint-wash);
+  display:grid; place-items:center; flex:none}
+.why p{font-size:15px; line-height:1.5}
+.sub{font-family:var(--font-display); font-size:clamp(19px,2vw,24px); font-weight:500;
+  color:var(--acent); margin:clamp(34px,4vw,52px) 0 6px}
+.disclaimer{
+  display:flex; gap:12px; align-items:flex-start; margin-top:26px; padding:16px 20px;
+  background:var(--mint-wash); border-radius:var(--r-md); font-size:14.5px;
+  line-height:1.55; color:var(--ink); max-width:78ch;
+}
+.disclaimer svg{flex:none; margin-top:2px}
+
+/* ── 11 Отзывы ────────────────────────────────────────────── */
+.rev{background:var(--small-details); border-radius:var(--r-lg); padding:28px;
+  display:flex; flex-direction:column; gap:14px;
+  transition:transform .55s var(--ease), box-shadow .55s var(--ease)}
+.rev:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+.rev__stars{display:flex; gap:4px}
+.rev__q{font-size:15.5px; line-height:1.6; flex:1}
+.rev__who{display:flex; align-items:center; gap:12px; padding-top:6px;
+  border-top:1px solid rgba(49,112,110,.16)}
+.rev__av{width:42px; height:42px; border-radius:50%; background:var(--acent); color:var(--white);
+  display:grid; place-items:center; font-family:var(--font-display); font-size:16px; flex:none}
+.rev__nm{font-family:var(--font-display); font-size:16px; font-weight:500; color:var(--acent)}
+.rev__tag{font-size:13px; color:var(--ink); opacity:.7}
+
+/* видеоотзыв: фасад с кнопкой, плеер грузится только по клику */
+.rev__video{
+  position:relative; aspect-ratio:16/10; border-radius:var(--r-md); overflow:hidden;
+  background:linear-gradient(135deg,var(--acent) 0%,var(--acent-deep) 100%);
+  border:0; padding:0; cursor:pointer; width:100%; display:block;
+}
+.rev__video::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 25%,rgba(163,213,205,.34),transparent 62%);
+}
+.rev__play{
+  position:absolute; inset:0; margin:auto; width:62px; height:62px; border-radius:50%;
+  background:var(--white); display:grid; place-items:center; z-index:2;
+  box-shadow:0 10px 30px rgba(21,55,54,.4);
+  transition:transform .45s var(--ease), background .3s;
+}
+.rev__video:hover .rev__play{transform:scale(1.08); background:var(--decorative)}
+.rev__play svg{margin-left:3px}
+.rev__vlabel{
+  position:absolute; left:14px; bottom:12px; z-index:2; color:var(--white);
+  font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.86;
+}
+.rev__video iframe{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3}
+.rev__vfall{font-size:13px; opacity:.72}
+.rev__vfall a{color:var(--acent)}
+
+/* ── 12 Форма ─────────────────────────────────────────────── */
+.form{
+  background:var(--acent); border-radius:var(--r-xl); padding:clamp(28px,4vw,52px);
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(26px,4vw,56px); align-items:center; position:relative; overflow:hidden;
+}
+.form::before{
+  content:""; position:absolute; width:560px; height:560px; border-radius:50%;
+  background:radial-gradient(circle,rgba(163,213,205,.30),transparent 68%);
+  left:-180px; bottom:-260px; pointer-events:none;
+}
+.form > *{position:relative}
+.form .eyebrow{color:var(--small-details)}
+.form h2{color:var(--white)}
+.form h2 .accent{color:var(--decorative)}
+.form__lead{color:rgba(255,255,255,.84); font-size:16px; margin-top:16px; max-width:44ch}
+.form__box{display:grid; gap:12px}
+.field{
+  width:100%; padding:17px 22px; border-radius:var(--r-pill); border:1px solid transparent;
+  background:var(--white); font-size:15.5px; transition:border-color .3s, box-shadow .3s;
+}
+.field::placeholder{color:var(--grey)}
+.field:focus{outline:0; border-color:var(--acent); box-shadow:0 0 0 4px rgba(49,112,110,.14)}
+.form__btn{width:100%; justify-content:center; padding:18px}
+.form__agree{display:grid; grid-template-columns:auto 1fr; gap:10px;
+  align-items:start; font-size:13px; line-height:1.45; color:var(--ink-soft)}
+.form__agree input{width:18px; height:18px; margin-top:2px; accent-color:var(--acent)}
+.form__policy{text-decoration:underline}
+.form__legal a{color:var(--small-details)}
+
+/* ── 13 Лицензии ──────────────────────────────────────────── */
+.lic{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+  gap:clamp(24px,4vw,56px); align-items:center}
+.lic__card{
+  background:var(--decorative); border-radius:var(--r-lg); padding:28px;
+  display:grid; gap:16px; place-items:center; text-align:center;
+}
+.lic__paper{
+  width:100%; aspect-ratio:1/1.32; background:var(--white); border-radius:var(--r-md);
+  display:grid; place-items:center; gap:14px; padding:24px; box-shadow:var(--shadow-sm);
+}
+.lic__num{font-family:var(--font-display); font-size:15px; color:var(--acent); line-height:1.4}
+.lic__hint{font-size:13px; color:var(--ink); opacity:.7}
+
+/* ── 14 Контакты ──────────────────────────────────────────── */
+.cts{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(24px,4vw,52px); align-items:center}
+.cts__list{display:grid; gap:22px; margin-top:8px}
+.cts__k{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--bg-olive); margin-bottom:5px}
+.cts__v{font-family:var(--font-display); font-size:clamp(18px,2vw,23px); font-weight:500;
+  color:var(--acent); text-decoration:none; line-height:1.35}
+a.cts__v{transition:color .3s}
+a.cts__v:hover{color:var(--warm-acent)}
+.cts__map{
+  border-radius:var(--r-lg); overflow:hidden; background:var(--mint-wash);
+  border:1px solid var(--small-details); aspect-ratio:16/10; position:relative;
+  display:grid; place-items:center;
+}
+.cts__pin{
+  position:absolute; left:50%; top:48%; transform:translate(-50%,-100%);
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+}
+.cts__pin-dot{width:54px; height:54px; border-radius:50%; background:var(--acent);
+  display:grid; place-items:center; box-shadow:var(--shadow-md); position:relative}
+.cts__pin-dot::after{
+  content:""; position:absolute; inset:-10px; border-radius:50%;
+  border:2px solid var(--acent); opacity:.5; animation:pulse 2.6s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+.cts__pin-lbl{background:var(--white); border-radius:var(--r-pill); padding:7px 15px;
+  font-size:13.5px; box-shadow:var(--shadow-sm); white-space:nowrap}
+
+/* ── 15 Подвал ────────────────────────────────────────────── */
+.ftr{background:var(--small-details); padding-block:clamp(40px,5vw,64px) 28px; margin-top:clamp(40px,6vw,90px)}
+.ftr__grid{display:grid; grid-template-columns:1.1fr .8fr 1fr 1.4fr; gap:32px}
+.ftr__nav{display:grid; gap:9px; font-size:15px}
+.ftr__nav a{text-decoration:none; opacity:.85; transition:opacity .3s, color .3s}
+.ftr__nav a:hover{opacity:1; color:var(--acent)}
+.ftr__ln{font-size:14.5px; line-height:1.7; opacity:.85}
+.ftr__warn{font-size:12.5px; letter-spacing:.04em; line-height:1.5; color:var(--acent);
+  font-weight:600; margin-bottom:12px}
+.ftr__legal{font-size:13px; line-height:1.65; opacity:.78}
+.ftr__legal a{color:var(--acent)}
+.ftr__btm{margin-top:32px; padding-top:20px; border-top:1px solid rgba(49,112,110,.18);
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;
+  font-size:13px; opacity:.72}
+
+/* ── Попап врача ──────────────────────────────────────────── */
+.dlg{
+  position:fixed; inset:0; z-index:85; display:grid; place-items:center;
+  padding:clamp(12px,3vw,40px); visibility:hidden; pointer-events:none;
+}
+.dlg.is-open{visibility:visible; pointer-events:auto}
+.dlg__scrim{
+  position:absolute; inset:0; border:0; cursor:pointer; opacity:0;
+  background:rgba(27,63,62,.5); backdrop-filter:blur(4px);
+  transition:opacity .45s var(--ease);
+}
+.dlg.is-open .dlg__scrim{opacity:1}
+.dlg__card{
+  position:relative; width:min(100%,940px); max-height:min(88vh,860px); max-height:min(88dvh,860px); overflow-y:auto;
+  background:var(--white); border-radius:var(--r-xl); box-shadow:var(--shadow-lg);
+  display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1fr);
+  opacity:0; transform:translateY(18px) scale(.985);
+  transition:opacity .45s var(--ease), transform .45s var(--ease);
+}
+.dlg.is-open .dlg__card{opacity:1; transform:none}
+.dlg__ph{background:var(--soft-acent); display:grid; place-items:end center; min-height:280px}
+.dlg__ph img{width:100%; height:100%; object-fit:contain; object-position:bottom center}
+.dlg__mono{font-family:var(--font-display); font-size:86px; font-weight:300;
+  color:var(--white); opacity:.85; align-self:center}
+.dlg__body{padding:clamp(24px,3vw,38px); display:flex; flex-direction:column; gap:14px}
+.dlg__close{
+  position:absolute; top:14px; right:14px; z-index:2; width:44px; height:44px;
+  border-radius:50%; border:1px solid var(--neutral); background:var(--white);
+  display:grid; place-items:center; cursor:pointer;
+  transition:background .3s, transform .5s var(--ease);
+}
+.dlg__close:hover{background:var(--mint-wash); transform:rotate(90deg)}
+.dlg__name{font-family:var(--font-display); font-size:clamp(22px,2.6vw,30px);
+  font-weight:500; color:var(--acent); line-height:1.15}
+.dlg__meta{display:flex; flex-wrap:wrap; gap:8px}
+.dlg__tag{
+  font-size:13.5px; padding:7px 14px; border-radius:var(--r-pill);
+  background:var(--decorative); color:var(--acent);
+}
+.dlg__p{font-size:15.5px; line-height:1.62; color:var(--ink)}
+.dlg__quotes{background:var(--mint-wash); border-radius:var(--r-md); padding:18px 20px;
+  display:grid; gap:9px; border-left:3px solid var(--warm-acent)}
+.dlg__quotes b{font-family:var(--font-display); font-size:15px; font-weight:500; color:var(--acent)}
+.dlg__quotes span{font-size:14.5px; line-height:1.5; font-style:italic; opacity:.88}
+.dlg__cta{margin-top:auto; padding-top:6px}
+@media (max-width:760px){
+  .dlg__card{grid-template-columns:1fr; max-height:92vh; max-height:92dvh}
+  .dlg__ph{min-height:230px; aspect-ratio:1/.72}
+}
+
+/* ── появление при скролле ────────────────────────────────── */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+.reveal.is-in{opacity:1; transform:none}
+
+/* ── оверлей разбивки на блоки ────────────────────────────── */
+/* .blk идёт после компонентов, поэтому возвращаем позиционирование
+   тем блокам, у которых оно не relative — иначе шапка перестаёт липнуть,
+   а меню попадает в поток и растягивает страницу. */
+.blk{position:relative}
+.hdr.blk{position:sticky}
+.menu.blk{position:fixed}
+.blk__tag{
+  position:absolute; left:0; top:0; z-index:40; display:none;
+  background:var(--acent); color:var(--white); font-family:var(--font-text);
+  font-size:12px; font-weight:600; letter-spacing:.03em; padding:6px 13px;
+  border-radius:0 0 var(--r-sm) 0; white-space:nowrap;
+}
+.blk__tag i{font-style:normal; color:var(--warm-acent); margin-right:7px;
+  font-variant-numeric:tabular-nums}
+body.show-blocks .blk{outline:2px dashed var(--warm-acent); outline-offset:-2px}
+body.show-blocks .blk__tag{display:block}
+.blk-toggle{
+  position:fixed; right:18px; bottom:18px; z-index:90; display:inline-flex; gap:10px;
+  align-items:center; padding:13px 20px; border-radius:var(--r-pill); cursor:pointer;
+  background:var(--acent); color:var(--white); border:0; font-size:14px; font-weight:600;
+  box-shadow:var(--shadow-lg); transition:background .3s, transform .4s var(--ease);
+}
+.blk-toggle:hover{background:var(--acent-700); transform:translateY(-2px)}
+.blk-toggle__sw{width:34px; height:19px; border-radius:var(--r-pill);
+  background:rgba(255,255,255,.28); position:relative; flex:none; transition:background .3s}
+.blk-toggle__sw::after{content:""; position:absolute; top:2.5px; left:2.5px; width:14px; height:14px;
+  border-radius:50%; background:var(--white); transition:transform .35s var(--ease)}
+body.show-blocks .blk-toggle__sw{background:var(--warm-acent)}
+body.show-blocks .blk-toggle__sw::after{transform:translateX(15px)}
+
+/* ── шапка-заметка о макете ───────────────────────────────── */
+.note{
+  background:var(--cream-wash); border-bottom:1px solid var(--decorative);
+  padding:11px 0; font-size:13px; color:var(--ink); opacity:.9;
+}
+.note__in{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center}
+.note b{color:var(--acent)}
+
+/* ── адаптив ──────────────────────────────────────────────── */
+@media (max-width:1080px){
+  .hdr__nav{display:none}
+  .burger{display:grid}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftr__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero__inner{grid-template-columns:1fr}
+  .hero__figure{order:-1; max-width:340px; margin-inline:auto}
+  .hero__badge{display:none}
+  .about,.form,.lic,.cts{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{grid-template-columns:1fr; gap:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .ftr__grid{grid-template-columns:1fr}
+  .hdr__bar{padding:8px 8px 8px 16px; gap:10px}
+  .hdr__tel span{display:none}
+  .hdr__tel{margin-left:auto}
+  .hdr .btn--primary{display:none}   /* CTA живёт в меню и на первом экране */
+  .menu{grid-template-columns:0 minmax(0,1fr)}
+  .blk-toggle{right:12px; bottom:12px; padding:11px 15px; font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+  .reveal .ln{stroke-dashoffset:0}
+}
+</style>
+
+<!-- ══ Пояснение к макету ═══════════════════════════════════ -->
+<div class="note">
+  <div class="wrap note__in">
+    <span><b>Макет на согласование</b> — редизайн oda.clinic, 17 страниц</span>
+    <span><b>Меню кликабельно</b> — переходите по разделам</span>
+    <span>Палитра — строго по брендбуку</span>
+    <span>Тексты, врачи и контакты — с действующего сайта</span>
+    <span>В макете шрифты-стендины <b>Jost / Golos&nbsp;Text</b>; на сайте подхватятся ваши <b>Involve / AAStetica</b></span>
+  </div>
+</div>
+
+<!-- ══ 01 Шапка ═════════════════════════════════════════════ -->
+<header class="hdr blk" id="top">
+  <span class="blk__tag"><i>01</i>Шапка</span>
+  <div class="wrap">
+    <div class="hdr__bar">
+      <a class="oda-logo" href="#/" aria-label="ODA — на главную">__LOGO_SVG__</a>
+      <nav class="hdr__nav" aria-label="Основная навигация">
+        <a href="#/uslugi">Услуги</a>
+        <a href="#/napravleniya">Направления</a>
+        <a href="#/vrachi">Врачи</a>
+        <a href="#/otzyvy">Отзывы</a>
+        <a href="#/o-nas">О нас</a>
+        <a href="#/kontakty">Контакты</a>
+      </nav>
+      <a class="hdr__tel" href="tel:+78612999515">
+        <span class="hdr__tel-ico">
+          <svg width="19" height="19" viewBox="0 0 24 24"><path class="ln" style="stroke:var(--acent)" d="M6.5 3.5h3l1.5 4-2 1.5a13 13 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
+        </span>
+        <span>+7 (861) 299-95-15</span>
+      </a>
+      <a class="btn btn--primary" href="#zapis">Записаться на приём
+        <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+        <svg width="18" height="14" viewBox="0 0 18 14"><path class="ln" d="M1 1h16M1 7h16M1 13h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ 16 Меню ══════════════════════════════════════════════ -->
+<div class="menu blk" id="menu" role="dialog" aria-modal="true" aria-label="Меню сайта">
+  <span class="blk__tag"><i>16</i>Меню</span>
+  <button class="menu__scrim" id="menuScrim" tabindex="-1" aria-label="Закрыть меню"></button>
+  <div class="menu__panel">
+    <button class="menu__close" id="menuClose" aria-label="Закрыть меню">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path class="ln" d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <nav class="menu__nav" aria-label="Меню">
+      <a href="#/uslugi">Услуги</a>
+      <a href="#/napravleniya">Направления</a>
+      <a href="#/vrachi">Врачи</a>
+      <a href="#/otzyvy">Отзывы</a>
+      <a href="#/o-nas">О нас</a>
+      <a href="#/kontakty">Контакты</a>
+      <a href="#">Новости</a>
+    </nav>
+    <a class="btn btn--primary" href="#zapis">Записаться на приём
+      <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a>
+    <div class="menu__foot">
+      <span>г. Краснодар, ул. Суздальская 11</span>
+      <a href="tel:+78612999515">+7 (861) 299-95-15</a>
+      <span>ПН–СБ: с 9:00 до 18:00<br>ВС: выходной</span>
+    </div>
+  </div>
+</div>
+
+<main id="app">
+<div class="page" data-page="home">
+
+<!-- ══ 02 Герой ═════════════════════════════════════════════ -->
+<section class="hero blk">
+  <span class="blk__tag"><i>02</i>Первый экран</span>
+  <div class="wrap">
+    <div class="hero__stage">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__grain"></div>
+      <div class="hero__inner">
+        <div>
+          <p class="eyebrow hero__eyebrow">Сеть медицинских центров ортопедии и неврологии</p>
+          <h1 data-split>Ваш <span class="accent">бесплатный</span> первичный осмотр</h1>
+          <p class="hero__lead">Запишитесь на бесплатную консультацию нашего специалиста — выбирайте
+            из широкого спектра квалифицированных врачей. Лечение суставов и позвоночника
+            без операции в Краснодаре.</p>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="#zapis" data-magnet>Записаться
+              <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:var(--acent-deep)" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+            <span class="hero__note">Приём и УЗИ — 0 ₽<br>Ответим за 15 минут</span>
+          </div>
+        </div>
+        <figure class="hero__figure">
+          <img src="__IMG_HERO__" width="820" height="623" alt="Мищенко Максим Михайлович, травматолог-ортопед клиники ОДА">
+          <figcaption class="hero__badge hero__badge--a"><b>9 лет</b>убираем боль в суставах</figcaption>
+          <figcaption class="hero__badge hero__badge--b"><b>70–90%</b>снижение боли после курса</figcaption>
+        </figure>
+        <div class="hero__chips">
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="m5 13 4.5 4.5L19 7"/></svg>Бесплатный приём и УЗИ</span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="m5 13 4.5 4.5L19 7"/></svg>Эффект терапии 2–5 лет</span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="m5 13 4.5 4.5L19 7"/></svg>1 укол вместо протеза</span>
+          <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="m5 13 4.5 4.5L19 7"/></svg>Только проверенные методы</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 Методы (бегущая строка) ═══════════════════════════ -->
+<section class="marquee blk" aria-label="Методы лечения">
+  <span class="blk__tag"><i>03</i>Методы — бегущая строка</span>
+  <div class="marquee__track" id="mq"></div>
+</section>
+
+<!-- ══ 04 О клинике ═════════════════════════════════════════ -->
+<section class="sec blk" id="o-nas">
+  <span class="blk__tag"><i>04</i>О клинике «ODA»</span>
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">О клинике</p>
+        <h2 class="h2">О клинике «ODA»</h2>
+        <p class="lead" style="margin-top:18px">Мы специализируемся на лечении суставов и позвоночника
+          без операции и работаем с пациентами, которые хотят реально решить проблему,
+          а не временно убрать боль.</p>
+        <div class="about__quote" style="margin-top:26px">
+          «ODA» — медицинский центр, оказывающий специализированную помощь
+          <b>в лечении суставов</b>
+        </div>
+        <a class="btn btn--primary" href="#zapis" style="margin-top:22px" data-magnet>Записаться на приём
+          <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="grid g2">
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M4 5.5h16v10.5H9l-5 4V5.5Z"/><path class="ln" d="M8 9.5h8M8 12.5h5"/></svg></div>
+          <h3 class="card__t">Консультации</h3>
+          <p class="card__d">Консультации и сбор анамнеза по симптомам и заболеваниям</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><circle class="ln" cx="10.5" cy="10.5" r="6"/><path class="ln" d="m15 15 4.5 4.5"/></svg></div>
+          <h3 class="card__t">Диагностика</h3>
+          <p class="card__d">Диагностика заболеваний опорно-двигательного аппарата и эндокринной системы</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M7 3.5h10v17H7z"/><path class="ln" d="M10 8h4M10 12h4M10 16h2"/></svg></div>
+          <h3 class="card__t">План лечения</h3>
+          <p class="card__d">Назначение индивидуального безоперационного лечения спины и суставов</p>
+        </article>
+        <article class="card card--wash reveal">
+          <div class="card__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M12 4.5v15M4.5 12h15"/><circle class="ln" cx="12" cy="12" r="8"/></svg></div>
+          <h3 class="card__t">Процедуры</h3>
+          <p class="card__d">Лечебно-медикаментозные манипуляции для лечения, восстановления и реабилитации после травм и операций</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 Основные направления ══════════════════════════════ -->
+<section class="sec blk" id="napravleniya" style="background:var(--mint-wash)">
+  <span class="blk__tag"><i>05</i>Основные направления</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Направления</p>
+        <h2 class="h2">Основные направления</h2>
+      </div>
+      <a class="btn btn--ghost" href="#/napravleniya">Смотреть все направления
+        <span class="btn__ico" style="background:var(--small-details)"><svg width="14" height="14" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="grid g4">
+      <a class="dir reveal" href="#/napravleniya/nevrologiya">
+        <div class="dir__body">
+          <span class="dir__ico"><svg width="26" height="26" viewBox="0 0 24 24"><circle class="ln" cx="12" cy="5" r="2.4"/><path class="ln" d="M12 7.4v6m0 0-3 7m3-7 3 7M8 10.5h8"/></svg></span>
+          <span class="dir__t">Неврология</span>
+          <span class="dir__d">Диагностика и лечение заболеваний нервной системы. Профилактика нарушений</span>
+          <span class="dir__go">Смотреть <svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="dir reveal" href="#/napravleniya/ortopediya">
+        <div class="dir__body">
+          <span class="dir__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M8 3.5v6a4 4 0 0 0 8 0v-6"/><path class="ln" d="M8 20.5v-6a4 4 0 0 1 8 0v6"/><path class="ln" d="M9.5 12h5"/></svg></span>
+          <span class="dir__t">Ортопедия</span>
+          <span class="dir__d">Диагностика и лечение опорно-двигательного аппарата. Реабилитация</span>
+          <span class="dir__go">Смотреть <svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="dir reveal" href="#/napravleniya/terapiya">
+        <div class="dir__body">
+          <span class="dir__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M7 4v6a5 5 0 0 0 10 0V4"/><path class="ln" d="M12 15v2.5a3 3 0 0 0 6 0V15"/><circle class="ln" cx="18" cy="13.5" r="1.6"/></svg></span>
+          <span class="dir__t">Терапия</span>
+          <span class="dir__d">Профилактика, диагностика и лечение заболеваний внутренних органов не хирургическим методом</span>
+          <span class="dir__go">Смотреть <svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="dir reveal" href="#/napravleniya/uzi">
+        <div class="dir__body">
+          <span class="dir__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M4 14a8 8 0 0 1 16 0"/><path class="ln" d="M7.5 14a4.5 4.5 0 0 1 9 0"/><path class="ln" d="M12 14v6"/></svg></span>
+          <span class="dir__t">УЗИ</span>
+          <span class="dir__d">Метод исследования внутренних органов и тканей с помощью ультразвуковых волн</span>
+          <span class="dir__go">Смотреть <svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 Что лечим ═════════════════════════════════════════ -->
+<section class="sec blk" id="uslugi">
+  <span class="blk__tag"><i>06</i>Что лечим / Услуги</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Услуги</p>
+        <h2 class="h2">Мы эксперты в направлениях ортопедии</h2>
+        <p class="lead" style="margin-top:16px">Пациенты обращаются в клинику ОДА при боли в коленях,
+          спине, шее, плечевых и тазобедренных суставах. Лечение подбирается индивидуально
+          после консультации врача и диагностики.</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      <a class="svc reveal" href="#/uslugi/koleno"><span class="svc__n">01</span><span class="svc__t">Лечение коленных суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="#/uslugi/taz"><span class="svc__n">02</span><span class="svc__t">Лечение тазобедренных суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="#/uslugi/pozvonochnik"><span class="svc__n">03</span><span class="svc__t">Лечение позвоночника</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="#/uslugi/svf"><span class="svc__n">04</span><span class="svc__t">SVF-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="#/uslugi/prp"><span class="svc__n">05</span><span class="svc__t">PRP-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="svc reveal" href="#/uslugi/otk"><span class="svc__n">06</span><span class="svc__t">ОТК-терапия суставов</span><span class="svc__go"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 Как проходит лечение ══════════════════════════════ -->
+<section class="sec blk" style="background:var(--cream-wash)">
+  <span class="blk__tag"><i>07</i>Как проходит лечение</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Три шага</p>
+        <h2 class="h2">Как проходит лечение</h2>
+        <p class="lead" style="margin-top:16px">Хорошая новость: если хотя бы часть хряща ещё сохранилась —
+          его можно восстановить. Мы не маскируем боль, а запускаем естественные механизмы заживления.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step__n">01</div>
+        <div>
+          <h3 class="step__t">Первичный осмотр — бесплатно</h3>
+          <ul class="step__list">
+            <li>Врач осматривает сустав, спрашивает о жалобах</li>
+            <li>Проводит УЗИ-диагностику в день обращения</li>
+            <li>Отвечает на все вопросы, объясняет прогноз</li>
+          </ul>
+          <p class="step__res"><b>Результат:</b> вы понимаете, что с вами происходит и можно ли помочь без операции</p>
+        </div>
+      </article>
+      <article class="step reveal">
+        <div class="step__n">02</div>
+        <div>
+          <h3 class="step__t">Процедура</h3>
+          <ul class="step__list">
+            <li>Под местным обезболиванием — чувствуете только тепло</li>
+            <li>Врач вводит SVF, PRP или коллаген под контролем УЗИ</li>
+            <li>Вы лежите, отдыхаете, через час уходите домой</li>
+          </ul>
+          <p class="step__res"><b>Результат:</b> без наркоза, без разрезов, без боли</p>
+        </div>
+      </article>
+      <article class="step reveal">
+        <div class="step__n">03</div>
+        <div>
+          <h3 class="step__t">Восстановление</h3>
+          <ul class="step__list">
+            <li>Боль уменьшается на 70–90%, воспаление уходит, начинается регенерация хряща</li>
+            <li>Сустав сгибается и разгибается легче</li>
+            <li>Вы возвращаетесь к ходьбе, работе, даче, внукам</li>
+            <li>Через 3 месяца делаем контрольное УЗИ — видим восстановление хряща</li>
+          </ul>
+          <p class="step__res"><b>Результат:</b> эффект терапии сохраняется 2–5 лет</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 Результаты работы ═════════════════════════════════ -->
+<section class="sec blk">
+  <span class="blk__tag"><i>08</i>Результаты работы — счётчики</span>
+  <div class="wrap">
+    <div class="stats reveal">
+      <p class="eyebrow" style="color:var(--small-details)">Цифры</p>
+      <h2 class="h2" style="color:var(--white); margin-bottom:34px">Результаты работы нашего центра</h2>
+      <div class="grid g4">
+        <div class="stat">
+          <p class="stat__n" data-count="3025">0</p>
+          <p class="stat__u">новых пациента</p>
+          <p class="stat__d">получили консультации врача-ортопеда и врача-невролога</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n" data-count="1623">0</p>
+          <p class="stat__u">курса</p>
+          <p class="stat__d">по восстановлению опорно-двигательного аппарата пройдено успешно</p>
+        </div>
+        <div class="stat">
+          <p class="stat__n" data-count="757">0</p>
+          <p class="stat__u">пациентов</p>
+          <p class="stat__d">восстановили суставы при помощи инъекций с плазмой, обогащённой тромбоцитами</p>
+        </div>
+        <div class="stat">
+          <p class="stat__pre">более</p>
+          <p class="stat__n" data-count="2750">0</p>
+          <p class="stat__u">пациентов</p>
+          <p class="stat__d">прошли курс PRP-терапии в нашем центре</p>
+        </div>
+      </div>
+      <p class="stats__note">В ОДА для вас работают кандидаты медицинских наук, эксперты
+        в области ортопедии и врачи высшей категории</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 09 Врачи клиники ═════════════════════════════════════ -->
+<section class="sec blk" id="vrachi" style="background:var(--mint-wash)">
+  <span class="blk__tag"><i>09</i>Врачи клиники</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Команда</p>
+        <h2 class="h2">Врачи клиники</h2>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <a class="btn btn--primary" href="#zapis" data-magnet>Записаться на приём
+          <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="btn btn--ghost" href="#/vrachi">Полный список специалистов</a>
+      </div>
+    </div>
+    <div class="grid g4">
+      <article class="doc reveal">
+        <div class="doc__ph">
+          <img src="__IMG_MISHCHENKO__" width="620" height="657" alt="Мищенко Максим Михайлович">
+          <span class="doc__exp"><i>Стаж</i><b>18 лет</b></span>
+        </div>
+        <div class="doc__body">
+          <h3 class="doc__name">Мищенко Максим Михайлович</h3>
+          <p class="doc__spec">Травматолог-ортопед</p>
+          <p class="doc__bio">Эксперт по регенерации: артрозы, последствия спортивных травм,
+            деформации стоп. Сертифицирован по SVF- и PRP-терапии.</p>
+          <button class="btn btn--primary doc__btn" type="button" data-doc="mishchenko">Подробнее</button>
+        </div>
+      </article>
+      <article class="doc reveal">
+        <div class="doc__ph">
+          <img src="__IMG_PAK__" width="620" height="657" alt="Пак Вячеслав Артурович">
+          <span class="doc__exp"><i>Стаж</i><b>8 лет</b></span>
+        </div>
+        <div class="doc__body">
+          <h3 class="doc__name">Пак Вячеслав Артурович</h3>
+          <p class="doc__spec">Хирург, травматолог-ортопед</p>
+          <p class="doc__bio">Сочетает фундаментальные знания хирурга с современным подходом
+            ортопеда. Работает в связке с неврологами клиники.</p>
+          <button class="btn btn--primary doc__btn" type="button" data-doc="pak">Подробнее</button>
+        </div>
+      </article>
+      <article class="doc reveal">
+        <div class="doc__ph">
+          <img src="__IMG_PAUTOVA__" width="620" height="657" alt="Паутова Нелли Алексеевна">
+          <span class="doc__exp"><i>Стаж</i><b>20 лет</b></span>
+        </div>
+        <div class="doc__body">
+          <h3 class="doc__name">Паутова Нелли Алексеевна</h3>
+          <p class="doc__spec">Невролог, высшая категория</p>
+          <p class="doc__bio">Ведёт сложные случаи: хронический болевой синдром у взрослых.
+            Ищет и лечит причину, а не просто снимает симптомы.</p>
+          <button class="btn btn--primary doc__btn" type="button" data-doc="pautova">Подробнее</button>
+        </div>
+      </article>
+      <article class="doc reveal">
+        <div class="doc__ph">
+          <img src="__IMG_PAVLOVA__" width="620" height="657" alt="Павлова Мария Васильевна">
+          <span class="doc__exp"><i>Стаж</i><b>16 лет</b></span>
+        </div>
+        <div class="doc__body">
+          <h3 class="doc__name">Павлова Мария Васильевна</h3>
+          <p class="doc__spec">Терапевт</p>
+          <p class="doc__bio">Первичная диагностика, наблюдение пациентов с хроническими
+            заболеваниями и подготовка к регенеративным процедурам.</p>
+          <button class="btn btn--primary doc__btn" type="button" data-doc="pavlova">Подробнее</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 Почему выбирают нас ═══════════════════════════════ -->
+<section class="sec blk">
+  <span class="blk__tag"><i>10</i>Почему выбирают нас</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Почему мы</p>
+        <h2 class="h2">Почему выбирают нас</h2>
+        <p class="lead" style="margin-top:16px">К нам приходят не за уколом. Приходят, чтобы снова
+          ходить без боли, спокойно спать, работать на даче и играть с внуками. Вот что это
+          означает на практике.</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M4.5 14.5c2.5 0 3-3 5-3s2.5 3 5 3 2.5-2 4-2"/><path class="ln" d="M12 3.5c-3 3.5-7 4-7 4 0 6.5 3 9.5 7 11 4-1.5 7-4.5 7-11 0 0-4-.5-7-4Z"/></svg></span>
+        <h3 class="gain__t">Боль отступает</h3>
+        <p class="gain__d">Уходит воспаление, и вы перестаёте планировать день вокруг обезболивающих.
+          Ночь снова становится ночью, а не ожиданием утра.</p>
+        <p class="gain__fact">Снижение боли на 70–90% после курса</p>
+      </article>
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><circle class="ln" cx="12.5" cy="4.6" r="2"/><path class="ln" d="M12.5 6.6v5m0 0-3.5 8.4m3.5-8.4 3.5 8.4M8 9.5l4.5-1 4.5 1"/></svg></span>
+        <h3 class="gain__t">Движение возвращается</h3>
+        <p class="gain__d">Лестница, дача, длинная прогулка, внуки на руках — то, от чего вы отказались,
+          постепенно возвращается в обычный день.</p>
+        <p class="gain__fact">Эффект терапии сохраняется 2–5 лет</p>
+      </article>
+      <article class="gain reveal">
+        <span class="gain__ico"><svg width="26" height="26" viewBox="0 0 24 24"><path class="ln" d="M8 3.5v6a4 4 0 0 0 8 0v-6"/><path class="ln" d="M8 20.5v-6a4 4 0 0 1 8 0v6"/><path class="ln" d="M9.5 12h5"/></svg></span>
+        <h3 class="gain__t">Сустав остаётся вашим</h3>
+        <p class="gain__d">Мы не маскируем боль и не спешим к протезу: пока часть хряща сохранилась,
+          его можно восстановить собственными тканями организма.</p>
+        <p class="gain__fact">Без наркоза, разрезов и больничного</p>
+      </article>
+    </div>
+
+    <p class="sub reveal">Приходите на бесплатный приём, если:</p>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M4 6h11v9H8l-4 3.5V6Z"/><path class="ln" d="M17 9h3v8l-3-2.5"/></svg></span><p>Вы хотите получить «второе экспертное мнение» врача</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><circle class="ln" cx="12" cy="12" r="8.5"/><path class="ln" d="M9.6 9.4a2.5 2.5 0 1 1 3.2 3c-.6.3-.8.8-.8 1.4"/><path class="ln" d="M12 17.2h.01"/></svg></span><p>Вы сомневаетесь в правильности поставленного диагноза</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M12 4.5c-3 3.5-7 4-7 4 0 6.5 3 9.5 7 11 4-1.5 7-4.5 7-11 0 0-4-.5-7-4Z"/><path class="ln" d="m9.4 12 1.9 1.9 3.4-3.7"/></svg></span><p>Вы хотите проконсультироваться о вашем состоянии здоровья и получить рекомендации врача</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M7 3.5h10v17H7z"/><path class="ln" d="M10 8.5h4M10 12h4"/><path class="ln" d="m9.8 15.6 1.4 1.4 2.9-3"/></svg></span><p>Вы хотите проверить назначенную вам методику лечения и медицинские препараты</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M12 3.5a5.5 5.5 0 0 0-3 10.1V16h6v-2.4A5.5 5.5 0 0 0 12 3.5Z"/><path class="ln" d="M10 19h4"/></svg></span><p>Вы хотите получить информацию о новейших методиках лечения и новых препаратах</p></div>
+      <div class="why reveal"><span class="why__ico"><svg width="22" height="22" viewBox="0 0 24 24"><path class="ln" d="M5 19V8.5L12 4l7 4.5V19"/><path class="ln" d="M9.5 19v-5h5v5"/></svg></span><p>Вы нуждаетесь в рекомендациях перед совершением какой-либо серьёзной процедуры</p></div>
+    </div>
+
+    <p class="disclaimer reveal">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle class="ln" cx="12" cy="12" r="8.5"/><path class="ln" d="M12 11v5.5M12 7.6h.01"/></svg>
+      Результат зависит от стадии заболевания и состояния хряща. На первом приёме врач сделает УЗИ
+      и честно скажет, можно ли помочь без операции именно вам — если случай не наш, мы за него не беремся.
+    </p>
+  </div>
+</section>
+
+<!-- ══ 11 Отзывы ════════════════════════════════════════════ -->
+<section class="sec blk" id="otzyvy" style="background:var(--mint-wash)">
+  <span class="blk__tag"><i>11</i>Отзывы пациентов</span>
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <div>
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="h2">Отзывы пациентов</h2>
+      </div>
+      <a class="btn btn--ghost" href="#/otzyvy">Смотреть все отзывы
+        <span class="btn__ico" style="background:var(--small-details)"><svg width="14" height="14" viewBox="0 0 24 24"><path class="ln" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="grid g3">
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="4124b5b5300771593a6ed3fd90841c77" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/4124b5b5300771593a6ed3fd90841c77/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Более 5 лет мучил болевой синдром в тазобедренном суставе. После процедуры
+          SVF-терапии уже через 3 месяца боль ушла — движение стало свободным, качество жизни вернулось.</p>
+        <div class="rev__who">
+          <span class="rev__av">ЗИ</span>
+          <span><span class="rev__nm">Зоя Ивановна</span><br><span class="rev__tag">75 лет · SVF-терапия</span></span>
+        </div>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="e0ec11347eaa16d98b2bd1974e1ca758" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/e0ec11347eaa16d98b2bd1974e1ca758/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Болели колени много лет, спина болела — через неделю уже стало легче.
+          До этого пробовали только таблетками лечиться.</p>
+        <div class="rev__who">
+          <span class="rev__av">НГ</span>
+          <span><span class="rev__nm">Наталья Григорьевна</span><br><span class="rev__tag">73 года · Колени и спина</span></span>
+        </div>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__stars">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24"><path class="ln" style="fill:var(--warm-acent);stroke:var(--warm-acent)" d="m12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z"/></svg>
+        </div>
+        <button class="rev__video" type="button" data-rutube="6663e429a159232a808d3d77f06509ad" aria-label="Смотреть видеоотзыв">
+          <span class="rev__play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 0 22V0Z" fill="#31706E"/></svg></span>
+          <span class="rev__vlabel">Видеоотзыв</span>
+        </button>
+        <p class="rev__vfall"><a href="https://rutube.ru/video/6663e429a159232a808d3d77f06509ad/" target="_blank" rel="noopener">Открыть на Rutube</a></p>
+        <p class="rev__q">Левое колено не хотело дружить вообще. Другие врачи отправляли друг к другу
+          и не помогали, не хотели браться из-за возраста. В клинике ОДА отличные врачи,
+          которые помогли мне облегчить ситуацию.</p>
+        <div class="rev__who">
+          <span class="rev__av">ГГ</span>
+          <span><span class="rev__nm">Галина Гайфулловна</span><br><span class="rev__tag">84 года · Коленный сустав</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12 Форма записи ══════════════════════════════════════ -->
+<section class="sec blk" id="zapis">
+  <span class="blk__tag"><i>12</i>Форма записи</span>
+  <div class="wrap">
+    <div class="form reveal">
+      <div>
+        <p class="eyebrow">Запись</p>
+        <h2 class="h2">Получите <span class="accent">бесплатную</span> консультацию специалиста</h2>
+        <p class="form__lead">Запишитесь на бесплатную консультацию к одному из наших врачей —
+          ортопеду или неврологу. Просто заполните поля формы, и мы свяжемся с вами
+          в течение 15 минут в рабочие часы клиники.</p>
+      </div>
+      <form class="form__box" onsubmit="return false">
+        <label class="sr" for="f-name">Ваше имя</label>
+        <input class="field" id="f-name" name="name" placeholder="ФИО" autocomplete="name" required>
+        <label class="sr" for="f-tel">Номер телефона</label>
+        <input class="field" id="f-tel" name="phone" type="tel" placeholder="+7 900 000 00 00" autocomplete="tel" required>
+        <p class="form__agree">
+          <input type="checkbox" id="f-agree" name="agree" required>
+          <label for="f-agree">Согласен на обработку персональных данных и ознакомлен с
+            <a class="form__policy" href="/policy">политикой конфиденциальности</a></label>
+        </p>
+        <button class="btn btn--gold form__btn" type="submit" data-magnet>Записаться на приём</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 13 Лицензии и сертификаты ════════════════════════════ -->
+<section class="sec blk">
+  <span class="blk__tag"><i>13</i>Лицензии и сертификаты</span>
+  <div class="wrap">
+    <div class="lic">
+      <div class="reveal">
+        <p class="eyebrow">Документы</p>
+        <h2 class="h2">Лицензии и сертификаты</h2>
+        <p class="lead" style="margin-top:18px">«ODA» — команда профессионалов, объединённых целью
+          восстановления здоровья и жизни без боли. Наши лицензии и сертификаты подтверждают
+          высокий уровень квалификации и ответственности. Мы обеспечиваем комплексный подход
+          и индивидуальное внимание на каждом этапе выздоровления.</p>
+        <a class="btn btn--primary" href="#" style="margin-top:24px" data-magnet>Перейти к лицензии
+          <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="lic__card reveal">
+        <div class="lic__paper">
+          <svg width="84" height="84" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="ln" style="stroke:var(--acent);stroke-width:1.2" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/>
+            <path class="ln" style="stroke:var(--acent);stroke-width:1.2" d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h2.5M20 14v2.5"/>
+          </svg>
+          <p class="lic__num">Лицензия Л041-01126-23/03746512<br>от 14.11.2025 г.</p>
+        </div>
+        <p class="lic__hint">Отсканируйте QR-код для просмотра лицензии</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 14 Контакты ══════════════════════════════════════════ -->
+<section class="sec blk" id="kontakty" style="background:var(--mint-wash)">
+  <span class="blk__tag"><i>14</i>Контакты</span>
+  <div class="wrap">
+    <div class="cts">
+      <div class="reveal">
+        <p class="eyebrow">Контакты</p>
+        <h2 class="h2">Связаться с нами</h2>
+        <div class="cts__list">
+          <div>
+            <p class="cts__k">Адрес</p>
+            <p class="cts__v">г. Краснодар, ул. Суздальская 11</p>
+          </div>
+          <div>
+            <p class="cts__k">Телефон</p>
+            <a class="cts__v" href="tel:+78612999515">+7 (861) 299-95-15</a>
+          </div>
+          <div>
+            <p class="cts__k">Режим работы</p>
+            <p class="cts__v">ПН–СБ: с 9:00 до 18:00<br>ВС: выходной</p>
+          </div>
+        </div>
+      </div>
+      <div class="cts__map reveal">
+        <iframe src="https://yandex.ru/map-widget/v1/?z=16&amp;ol=biz&amp;oid=3037503522"
+          title="Клиника ОДА на карте: Краснодар, ул. Суздальская 11" loading="lazy"
+          style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page home -->
+</main>
+
+<!-- ══ 15 Подвал ════════════════════════════════════════════ -->
+<footer class="ftr blk">
+  <span class="blk__tag"><i>15</i>Подвал</span>
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <a class="oda-logo" href="#/" aria-label="ODA">__LOGO_SVG__</a>
+        <p class="ftr__ln" style="margin-top:16px">Сеть медицинских центров<br>ортопедии и неврологии</p>
+      </div>
+      <nav class="ftr__nav" aria-label="Навигация в подвале">
+        <a href="#/uslugi">Услуги</a>
+        <a href="#/napravleniya">Направления</a>
+        <a href="#/vrachi">Врачи</a>
+        <a href="#/otzyvy">Отзывы</a>
+        <a href="#/o-nas">О нас</a>
+        <a href="#/kontakty">Контакты</a>
+        <a href="#">Новости</a>
+      </nav>
+      <div class="ftr__ln">
+        г. Краснодар,<br>ул. Суздальская 11<br><br>
+        <a href="tel:+78612999515" style="text-decoration:none">+7 (861) 299-95-15</a><br><br>
+        ПН–СБ: с 9:00 до 18:00<br>ВС: выходной
+      </div>
+      <div>
+        <p class="ftr__warn">Имеются противопоказания. Необходима консультация специалиста</p>
+        <p class="ftr__legal">
+          ООО «ODA» · ИНН 2311375768<br>
+          Лицензия Л041-01126-23/03746512 от 14.11.2025 г.<br>
+          <a href="#">Лицензия на осуществление медицинской деятельности</a><br>
+          <a href="#">Политика конфиденциальности</a>
+        </p>
+      </div>
+    </div>
+    <div class="ftr__btm">
+      <span>© 2026 Медицинский центр ODA, Краснодар</span>
+      <span>Макет редизайна · дизайн-система по брендбуку ODA</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Попап врача — содержимое подставляется из данных ниже -->
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
+  <button class="dlg__scrim" id="dlgScrim" tabindex="-1" aria-label="Закрыть"></button>
+  <div class="dlg__card">
+    <button class="dlg__close" id="dlgClose" aria-label="Закрыть">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path class="ln" d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="dlg__ph" id="dlgPh"></div>
+    <div class="dlg__body">
+      <h2 class="dlg__name" id="dlgName"></h2>
+      <div class="dlg__meta" id="dlgMeta"></div>
+      <div id="dlgText"></div>
+      <div id="dlgQuotes"></div>
+      <div class="dlg__cta">
+        <a class="btn btn--primary" href="#zapis" id="dlgBook">Записаться на приём врача
+          <span class="btn__ico"><svg width="15" height="15" viewBox="0 0 24 24"><path class="ln" style="stroke:#fff" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="blk-toggle" id="blkToggle" aria-pressed="false">
+  <span class="blk-toggle__sw" aria-hidden="true"></span>
+  Разбивка на блоки
+</button>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Бегущая строка: дублируем ряд, чтобы петля была бесшовной ── */
+  var methods = ['SVF-терапия', 'PRP-терапия', 'Коллаген-терапия', 'ОТК-терапия',
+    'Физиотерапия и ЛФК', 'УЗИ-диагностика', 'Неврология', 'Терапия'];
+  var mq = document.getElementById('mq');
+  if (mq) {
+    for (var pass = 0; pass < 2; pass++) {
+      var row = document.createElement('div');
+      row.className = 'marquee__row';
+      methods.forEach(function (m) {
+        var s = document.createElement('span'); s.textContent = m;
+        var d = document.createElement('i'); d.className = 'marquee__dot';
+        row.appendChild(s); row.appendChild(d);
+      });
+      mq.appendChild(row);
+    }
+  }
+
+  /* ── Заголовок героя: по слову, с задержкой ── */
+  document.querySelectorAll('[data-split]').forEach(function (el) {
+    var i = 0;
+    el.childNodes.forEach(function () {});
+    var html = '';
+    Array.prototype.forEach.call(el.childNodes, function (node) {
+      if (node.nodeType === 3) {
+        node.textContent.split(/(\s+)/).forEach(function (t) {
+          html += /\S/.test(t)
+            ? '<span class="w" style="animation-delay:' + (i++ * 90 + 120) + 'ms">' + t + '</span>'
+            : t;
+        });
+      } else {
+        var cls = node.className ? ' ' + node.className : '';
+        html += '<span class="w' + cls + '" style="animation-delay:' +
+          (i++ * 90 + 120) + 'ms">' + node.textContent + '</span>';
+      }
+    });
+    el.innerHTML = html;
+  });
+
+  /* ── Появление секций при скролле ── */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  var observeReveals = function (root) {
+    var scope = root || document;
+    Array.prototype.forEach.call(scope.querySelectorAll('.reveal'), function (el) {
+      if (el.dataset.revealBound) return;
+      el.dataset.revealBound = '1';
+      var parent = el.parentElement;
+      var sibs = parent ? parent.querySelectorAll(':scope > .reveal') : [];
+      var idx = Array.prototype.indexOf.call(sibs, el);
+      el.style.transitionDelay = (idx > 0 ? Math.min(idx, 6) * 80 : 0) + 'ms';
+      io.observe(el);
+    });
+    /* длина линий для эффекта «рисования» */
+    Array.prototype.forEach.call(scope.querySelectorAll('.reveal .ln'), function (p) {
+      if (typeof p.getTotalLength !== 'function') return;
+      try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (err) { /* noop */ }
+    });
+  };
+  observeReveals(document);
+
+  /* ── Счётчики ── */
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      cio.unobserve(el);
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var fmt = function (n) { return n.toLocaleString('ru-RU').replace(/,/g, ' '); };
+      if (reduce) { el.textContent = fmt(target); return; }
+      var dur = 1700, t0 = null;
+      var tick = function (ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(Math.round(target * eased));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  var observeCounters = function (root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('[data-count]'),
+      function (el) { cio.observe(el); });
+  };
+  observeCounters(document);
+
+  /* Хук для страниц, которые собираются скриптом ниже */
+  window.ODA = {
+    reduce: reduce,
+    bind: function (root) { observeReveals(root); observeCounters(root); },
+    doctors: null   /* заполняется ниже, когда объявлены данные врачей */
+  };
+
+  /* ── Липкая шапка ── */
+  var hdr = document.querySelector('.hdr');
+  var onScroll = function () {
+    if (hdr) hdr.classList.toggle('is-stuck', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── Магнитные кнопки ── */
+  if (!reduce && window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('[data-magnet]').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (ev) {
+        var r = btn.getBoundingClientRect();
+        var dx = (ev.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (ev.clientY - (r.top + r.height / 2)) / r.height;
+        btn.style.transform = 'translate(' + (dx * 9).toFixed(1) + 'px,' +
+          (dy * 7).toFixed(1) + 'px)';
+      });
+      btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+    });
+  }
+
+  /* ── Живой градиент первого экрана ── */
+  var cv = document.querySelector('.hero__canvas');
+  if (cv && !reduce) {
+    var ctx = cv.getContext('2d');
+    /* низкое разрешение: холст всё равно размывается через CSS-фильтр */
+    var W = cv.width = 190, H = cv.height = 130;
+    var blobs = [
+      { c: '#A3D5CD', x: 0.22, y: 0.30, r: 0.46, sx: 0.00021, sy: 0.00013, px: 0, py: 1.9 },
+      { c: '#C4E4DD', x: 0.72, y: 0.24, r: 0.40, sx: 0.00016, sy: 0.00019, px: 2.4, py: 0.6 },
+      { c: '#F0E6D2', x: 0.62, y: 0.78, r: 0.34, sx: 0.00024, sy: 0.00011, px: 4.1, py: 3.3 },
+      { c: '#1B3F3E', x: 0.10, y: 0.86, r: 0.44, sx: 0.00013, sy: 0.00017, px: 1.2, py: 5.0 }
+    ];
+    var draw = function (t) {
+      ctx.fillStyle = '#31706E';
+      ctx.fillRect(0, 0, W, H);
+      blobs.forEach(function (b) {
+        var x = (b.x + Math.sin(t * b.sx + b.px) * 0.14) * W;
+        var y = (b.y + Math.cos(t * b.sy + b.py) * 0.13) * H;
+        var r = b.r * W * (0.9 + Math.sin(t * 0.00019 + b.px) * 0.1);
+        var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, b.c);
+        g.addColorStop(1, 'rgba(49,112,110,0)');
+        ctx.globalAlpha = 0.75;
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  } else if (cv) {
+    var c2 = cv.getContext('2d');
+    cv.width = 8; cv.height = 6;
+    c2.fillStyle = '#31706E'; c2.fillRect(0, 0, 8, 6);
+  }
+
+  /* ── Меню ── */
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+  if (menu && burger) {
+    var links = menu.querySelectorAll('.menu__nav a');
+    var setMenu = function (open) {
+      menu.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      Array.prototype.forEach.call(links, function (a, i) {
+        a.style.transitionDelay = open ? (120 + i * 55) + 'ms' : '0ms';
+      });
+      if (open) { var f = menu.querySelector('.menu__close'); if (f) f.focus(); }
+      else burger.focus();
+    };
+    burger.addEventListener('click', function () { setMenu(true); });
+    ['menuClose', 'menuScrim'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', function () { setMenu(false); });
+    });
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
+    });
+  }
+
+  /* ── Видеоотзывы: плеер Rutube грузится только по клику ── */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest && ev.target.closest('[data-rutube]');
+    if (!btn || btn.dataset.loaded) return;
+    btn.dataset.loaded = '1';
+    var fr = document.createElement('iframe');
+    fr.src = 'https://rutube.ru/play/embed/' + btn.getAttribute('data-rutube') + '/';
+    fr.title = 'Видеоотзыв пациента клиники ОДА';
+    fr.allow = 'clipboard-write; autoplay; fullscreen';
+    fr.setAttribute('allowfullscreen', '');
+    fr.setAttribute('loading', 'lazy');
+    btn.appendChild(fr);
+  });
+
+  /* ── Попап врача. Тексты — из попапов действующего сайта ── */
+  var DOCTORS = {
+    mishchenko: {
+      name: 'Мищенко Максим Михайлович',
+      photo: '__IMG_MISHCHENKO__',
+      tags: ['Травматолог-ортопед', 'Стаж 18 лет', 'Эксперт по регенерации'],
+      text: [
+        '18 лет практики. Специализируется на лечении артрозов, последствий спортивных травм и деформаций стоп.',
+        'Единственный ортопед в Кузбассе — регионе, откуда он переехал, — с подтверждённым сертификатом по применению методов SVF- и PRP-терапии. Постоянный участник всероссийских конференций по клеточным технологиям.',
+        'Применяет весь спектр: от лечебных блокад до терапии стволовыми клетками.'
+      ],
+      quotes: ['«Специалист своего дела!»',
+        '«Прекрасные специалисты, врачи-волшебники с огромным опытом»',
+        '«Поставили на ноги»']
+    },
+    pautova: {
+      name: 'Паутова Нелли Алексеевна',
+      photo: '__IMG_PAUTOVA__',
+      tags: ['Невролог', 'Стаж 20 лет', 'Высшая категория'],
+      text: [
+        '20 лет опыта, высшая категория. Ведёт сложные случаи: хронический болевой синдром у взрослых, проблемы, требующие паллиативной помощи.',
+        'Известна своим целостным подходом — ищет и лечит причину, а не просто снимает симптомы.'
+      ],
+      quotes: ['«Внимательная и грамотная, хорошо вникла в проблему и всё подробно объяснила»',
+        '«Хороший специалист в своём деле, общение супер»']
+    },
+    pak: {
+      name: 'Пак Вячеслав Артурович',
+      photo: '__IMG_PAK__',
+      tags: ['Хирург, травматолог-ортопед', 'Стаж 8 лет'],
+      text: [
+        'Практикующий специалист, сочетающий фундаментальные знания хирурга с современным подходом ортопеда в лечении суставов.',
+        'Работает в тесной связке с неврологами клиники, обеспечивая мультидисциплинарный подход: сложные случаи диагностируют и разбирают совместно, что повышает точность лечения.'
+      ],
+      quotes: ['«Врач-ортопед Вячеслав Артурович провёл полноценный осмотр, подобрал лечение, рассказал всё очень грамотно и понятно» — Ирина Волкова',
+        '«Подробно проконсультировал, сделал УЗИ бесплатно. И только от Вячеслава я услышал причину болей» — Владислав Оплачко']
+    },
+    pavlova: {
+      name: 'Павлова Мария Васильевна',
+      photo: '__IMG_PAVLOVA__',
+      tags: ['Терапевт', 'Стаж 16 лет'],
+      text: [
+        'За плечами 16 лет врачебной практики и фундаментальное образование Кубанского государственного медицинского университета.',
+        'Обеспечивает первичную диагностику, наблюдение за пациентами с сопутствующими хроническими заболеваниями и подготавливает их к регенеративным процедурам, чтобы лечение было максимально безопасным.'
+      ],
+      quotes: []
+    }
+  };
+
+  if (window.ODA) window.ODA.doctors = DOCTORS;
+
+  var dlg = document.getElementById('dlg');
+  if (dlg) {
+    var lastTrigger = null;
+    var fill = function (key) {
+      var d = DOCTORS[key];
+      if (!d) return;
+      document.getElementById('dlgName').textContent = d.name;
+
+      var ph = document.getElementById('dlgPh');
+      ph.innerHTML = '';
+      if (d.photo) {
+        var im = document.createElement('img');
+        im.src = d.photo; im.alt = d.name;
+        ph.appendChild(im);
+      } else {
+        var mo = document.createElement('span');
+        mo.className = 'dlg__mono'; mo.textContent = d.mono || '';
+        ph.appendChild(mo);
+      }
+
+      var meta = document.getElementById('dlgMeta');
+      meta.innerHTML = '';
+      d.tags.forEach(function (t) {
+        var s = document.createElement('span');
+        s.className = 'dlg__tag'; s.textContent = t;
+        meta.appendChild(s);
+      });
+
+      var txt = document.getElementById('dlgText');
+      txt.innerHTML = '';
+      d.text.forEach(function (t) {
+        var pEl = document.createElement('p');
+        pEl.className = 'dlg__p'; pEl.textContent = t;
+        pEl.style.marginBottom = '10px';
+        txt.appendChild(pEl);
+      });
+
+      var qw = document.getElementById('dlgQuotes');
+      qw.innerHTML = '';
+      if (d.quotes.length) {
+        var box = document.createElement('div');
+        box.className = 'dlg__quotes';
+        var b = document.createElement('b');
+        b.textContent = 'Пациенты говорят';
+        box.appendChild(b);
+        d.quotes.forEach(function (q) {
+          var s = document.createElement('span');
+          s.textContent = q;
+          box.appendChild(s);
+        });
+        qw.appendChild(box);
+      }
+    };
+    var setDlg = function (open, key, trigger) {
+      if (open) { fill(key); lastTrigger = trigger || null; }
+      dlg.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) document.getElementById('dlgClose').focus();
+      else if (lastTrigger) lastTrigger.focus();
+    };
+    /* делегирование: карточки врачей есть и на страницах, собранных скриптом */
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('[data-doc]');
+      if (btn) setDlg(true, btn.getAttribute('data-doc'), btn);
+    });
+    ['dlgClose', 'dlgScrim'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', function () { setDlg(false); });
+    });
+    var bookBtn = document.getElementById('dlgBook');
+    if (bookBtn) bookBtn.addEventListener('click', function () { setDlg(false); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && dlg.classList.contains('is-open')) setDlg(false);
+    });
+  }
+
+  /* ── Переключатель разбивки на блоки ── */
+  var tg = document.getElementById('blkToggle');
+  if (tg) {
+    tg.addEventListener('click', function () {
+      var on = document.body.classList.toggle('show-blocks');
+      tg.setAttribute('aria-pressed', String(on));
+    });
+  }
+})();
+</script>

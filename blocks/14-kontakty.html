@@ -1,0 +1,179 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     ODA · Блок 14 — Контакты
+
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+     Карта — виджет Яндекса с реальным oid клиники.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
+     ═══════════════════════════════════════════════════════════════ -->
+<style>
+#oda-b14.oda-block{
+  /* палитра брендбука — точные значения */
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --bg-olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  /* производные оттенки — только тинты цветов выше */
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --acent-deep:#1B3F3E;
+  --acent-900:#1E4A48;
+  --acent-700:#2A6260;
+  --ink:var(--dark-grey);
+  --ink-soft:#6E6E6E;
+  --line:var(--neutral);
+  --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
+  --shadow-sm:0 2px 10px rgba(49,112,110,.06);
+  --shadow-md:0 14px 40px rgba(49,112,110,.10);
+  --shadow-lg:0 30px 80px rgba(49,112,110,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad:clamp(16px,4vw,40px);
+  --maxw:1240px;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
+}
+#oda-b14.oda-block *,#oda-b14.oda-block *::before,#oda-b14.oda-block *::after{box-sizing:border-box}
+#oda-b14.oda-block img,#oda-b14.oda-block svg{max-width:100%; display:block}
+#oda-b14.oda-block a{color:inherit}
+#oda-b14.oda-block h1,#oda-b14.oda-block h2,#oda-b14.oda-block h3,#oda-b14.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+  margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+#oda-b14.oda-block p{margin:0}
+#oda-b14.oda-block button,#oda-b14.oda-block input{font:inherit; color:inherit}
+#oda-b14.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+
+#oda-b14.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b14.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b14.oda-block .eyebrow{
+  font-family:var(--font-text); font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+#oda-b14.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b14.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b14.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b14.oda-block .reveal.is-in .ln{animation:oda-b14-draw 1.5s var(--ease) forwards}
+#oda-b14.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b14.oda-block .cts{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(24px,4vw,52px); align-items:center}
+#oda-b14.oda-block .cts__list{display:grid; gap:22px; margin-top:8px}
+#oda-b14.oda-block .cts__k{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--bg-olive); margin-bottom:5px}
+#oda-b14.oda-block .cts__v{font-family:var(--font-display); font-size:clamp(18px,2vw,23px); font-weight:500;
+  color:var(--acent); text-decoration:none; line-height:1.35}
+#oda-b14.oda-block a.cts__v{transition:color .3s}
+#oda-b14.oda-block a.cts__v:hover{color:var(--warm-acent)}
+#oda-b14.oda-block .cts__map{
+  border-radius:var(--r-lg); overflow:hidden; background:var(--mint-wash);
+  border:1px solid var(--small-details); aspect-ratio:16/10; position:relative;
+  display:grid; place-items:center;
+}
+#oda-b14.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b14.oda-block .reveal.is-in{opacity:1; transform:none}
+@media (max-width:900px){
+  #oda-b14.oda-block .about,#oda-b14.oda-block .form,#oda-b14.oda-block .lic,#oda-b14.oda-block .cts{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #oda-b14.oda-block{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  #oda-b14.oda-block *,#oda-b14.oda-block *::before,#oda-b14.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
+  #oda-b14.oda-block .reveal{opacity:1; transform:none}
+  #oda-b14.oda-block .reveal .ln{stroke-dashoffset:0}
+}
+@keyframes oda-b14-draw{to{stroke-dashoffset:0}}
+</style>
+
+<div id="oda-b14" class="oda-block" data-oda-block="14">
+<section class="sec" id="oda-b14-kontakty" style="background:var(--mint-wash)">
+  <div class="wrap">
+    <div class="cts">
+      <div class="reveal">
+        <p class="eyebrow">Контакты</p>
+        <h2 class="h2">Связаться с нами</h2>
+        <div class="cts__list">
+          <div>
+            <p class="cts__k">Адрес</p>
+            <p class="cts__v">г. Краснодар, ул. Суздальская 11</p>
+          </div>
+          <div>
+            <p class="cts__k">Телефон</p>
+            <a class="cts__v" href="tel:+78612999515">+7 (861) 299-95-15</a>
+          </div>
+          <div>
+            <p class="cts__k">Режим работы</p>
+            <p class="cts__v">ПН–СБ: с 9:00 до 18:00<br>ВС: выходной</p>
+          </div>
+        </div>
+      </div>
+      <div class="cts__map reveal">
+        <iframe src="https://yandex.ru/map-widget/v1/?z=16&amp;ol=biz&amp;oid=3037503522"
+          title="Клиника ОДА на карте: Краснодар, ул. Суздальская 11" loading="lazy"
+          style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="14"]'), function (root) {
+
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('.reveal').forEach(function (el) {
+    var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > .reveal') : [];
+    var i = Array.prototype.indexOf.call(sibs, el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
+    io.observe(el);
+  });
+  }
+  root.querySelectorAll('.reveal .ln').forEach(function (p) {
+    if (typeof p.getTotalLength !== 'function') return;
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
+  });
+  });
+})();
+</script>
