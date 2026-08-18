@@ -1,14 +1,21 @@
 <!-- ═══════════════════════════════════════════════════════════════
      ODA · Блок 13 — Лицензии и сертификаты
-     Вставлять в Тильде: «Другое» → T123 «HTML-код» (или Zero Block → Embed).
-     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
 
-     Шрифты: макет ждёт Involve (заголовки) и AA Stetica (текст).
-     Загрузите их в Настройки сайта → Шрифты и цвета → Свои шрифты,
-     и они подхватятся сами. Пока их нет, работает системный запасной.
+     Вставлять в Тильде: «Другое» → T123 «HTML-код». Только T123.
+     В Zero Block → Embed блок не работает: артборд режет содержимое
+     по своей высоте, а его transform ломает position:fixed у шапки и меню.
+
+     В настройках записи поставьте отступы сверху и снизу = 0:
+     блок несёт свои, иначе интервалы между секциями удвоятся.
+
+     Блок самодостаточный: свои стили, свой скрипт, картинки вшиты.
+     Стили ограничены самим блоком и не задевают остальную страницу.
+
+     Шрифты Involve и AAStetica уже загружены в ваш проект Тильды —
+     блок обращается к ним по имени, подключать ничего не нужно.
      ═══════════════════════════════════════════════════════════════ -->
 <style>
-:root{
+#oda-b13.oda-block{
   /* палитра брендбука — точные значения */
   --white:#FFFFFF;
   --small-details:#C4E4DD;
@@ -20,106 +27,109 @@
   --neutral:#E0E0E0;
   --grey:#999999;
   --dark-grey:#3C3C3C;
-
   /* производные оттенки — только тинты цветов выше */
   --mint-wash:#F4FAF8;
   --cream-wash:#FBF7EF;
   --acent-deep:#1B3F3E;
   --acent-900:#1E4A48;
   --acent-700:#2A6260;
-
   --ink:var(--dark-grey);
   --ink-soft:#6E6E6E;
   --line:var(--neutral);
-
   --font-display:'Involve','ODA Display','Jost',system-ui,sans-serif;
-  --font-text:'AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
-
-  --r-xl:36px; --r-lg:28px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --font-text:'AAStetica','AA Stetica','ODA Text','Golos Text',system-ui,-apple-system,sans-serif;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --r-pill:999px;
   --shadow-sm:0 2px 10px rgba(49,112,110,.06);
   --shadow-md:0 14px 40px rgba(49,112,110,.10);
   --shadow-lg:0 30px 80px rgba(49,112,110,.16);
   --ease:cubic-bezier(.22,.61,.36,1);
   --pad:clamp(16px,4vw,40px);
   --maxw:1240px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; overflow-x:clip}
-body{
-  margin:0; background:var(--white); color:var(--ink);
-  font-family:var(--font-text); font-size:17px; line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  overflow-x:clip;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  box-sizing:border-box;
 }
-img,svg{max-width:100%; display:block}
-a{color:inherit}
-h1,h2,h3,h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
+#oda-b13.oda-block *,#oda-b13.oda-block *::before,#oda-b13.oda-block *::after{box-sizing:border-box}
+#oda-b13.oda-block img,#oda-b13.oda-block svg{max-width:100%; display:block}
+#oda-b13.oda-block a{color:inherit}
+#oda-b13.oda-block h1,#oda-b13.oda-block h2,#oda-b13.oda-block h3,#oda-b13.oda-block h4{font-family:var(--font-display); font-weight:500; color:var(--acent);
   margin:0; line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
-p{margin:0}
-button,input{font:inherit; color:inherit}
-:focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
+#oda-b13.oda-block p{margin:0}
+#oda-b13.oda-block button,#oda-b13.oda-block input{font:inherit; color:inherit}
+#oda-b13.oda-block :focus-visible{outline:3px solid var(--warm-acent); outline-offset:3px; border-radius:6px}
 
-.wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
-.sec{padding-block:clamp(56px,8vw,110px); position:relative}
-.eyebrow{
+#oda-b13.oda-block .wrap{width:min(100% - var(--pad)*2, var(--maxw)); margin-inline:auto}
+#oda-b13.oda-block .sec{padding-block:clamp(56px,8vw,110px); position:relative}
+#oda-b13.oda-block .eyebrow{
   font-family:var(--font-text); font-size:12px; font-weight:600;
   letter-spacing:.16em; text-transform:uppercase; color:var(--bg-olive);
   display:flex; align-items:center; gap:12px; margin-bottom:18px;
 }
-.eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
-.h2{font-size:clamp(30px,4.4vw,54px)}
-.lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
-.btn{
+#oda-b13.oda-block .eyebrow::before{content:""; width:28px; height:1px; background:var(--warm-acent); flex:none}
+#oda-b13.oda-block .h2{font-size:clamp(30px,4.4vw,54px)}
+#oda-b13.oda-block .lead{font-size:clamp(16px,1.5vw,19px); color:var(--ink-soft); max-width:62ch; line-height:1.65}
+#oda-b13.oda-block .btn{
   display:inline-flex; align-items:center; gap:12px; border:0; cursor:pointer;
   font-family:var(--font-text); font-weight:600; font-size:15px; line-height:1;
   padding:17px 26px; border-radius:var(--r-pill); text-decoration:none;
   transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
   position:relative; will-change:transform;
 }
-.btn__ico{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+#oda-b13.oda-block .btn__ico{width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
   flex:none; transition:transform .45s var(--ease)}
-.btn:hover .btn__ico{transform:translateX(4px)}
-.btn--primary{background:var(--acent); color:var(--white); box-shadow:var(--shadow-md)}
-.btn--primary .btn__ico{background:rgba(255,255,255,.16)}
-.btn--primary:hover{background:var(--acent-700); box-shadow:var(--shadow-lg)}
-.btn--gold .btn__ico{background:rgba(27,63,62,.14)}
-.btn--light .btn__ico{background:var(--small-details)}
-.ln{fill:none; stroke:var(--acent); stroke-width:1.5;
+#oda-b13.oda-block .btn:hover .btn__ico{transform:translateX(4px)}
+#oda-b13.oda-block .btn--primary{background:var(--acent); color:var(--white); box-shadow:var(--shadow-md)}
+#oda-b13.oda-block .btn--primary .btn__ico{background:rgba(255,255,255,.16)}
+#oda-b13.oda-block .btn--primary:hover{background:var(--acent-700); box-shadow:var(--shadow-lg)}
+#oda-b13.oda-block .btn--gold .btn__ico{background:rgba(27,63,62,.14)}
+#oda-b13.oda-block .btn--light .btn__ico{background:var(--small-details)}
+#oda-b13.oda-block .ln{fill:none; stroke:var(--acent); stroke-width:1.5;
   stroke-linecap:round; stroke-linejoin:round}
-.reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
-.reveal.is-in .ln{animation:draw 1.5s var(--ease) forwards}
-.svc:hover .svc__go .ln{stroke:var(--white)}
-.form .eyebrow{color:var(--small-details)}
-.lic{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+#oda-b13.oda-block .reveal .ln{stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300)}
+#oda-b13.oda-block .reveal.is-in .ln{animation:oda-b13-draw 1.5s var(--ease) forwards}
+#oda-b13.oda-block .svc:hover .svc__go .ln{stroke:var(--white)}
+#oda-b13.oda-block .form .eyebrow{color:var(--small-details)}
+#oda-b13.oda-block .lic{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
   gap:clamp(24px,4vw,56px); align-items:center}
-.lic__card{
+#oda-b13.oda-block .lic__card{
   background:var(--decorative); border-radius:var(--r-lg); padding:28px;
   display:grid; gap:16px; place-items:center; text-align:center;
 }
-.lic__paper{
+#oda-b13.oda-block .lic__paper{
   width:100%; aspect-ratio:1/1.32; background:var(--white); border-radius:var(--r-md);
   display:grid; place-items:center; gap:14px; padding:24px; box-shadow:var(--shadow-sm);
 }
-.lic__num{font-family:var(--font-display); font-size:15px; color:var(--acent); line-height:1.4}
-.lic__hint{font-size:13px; color:var(--ink); opacity:.7}
-.reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
-.reveal.is-in{opacity:1; transform:none}
+#oda-b13.oda-block .lic__num{font-family:var(--font-display); font-size:15px; color:var(--acent); line-height:1.4}
+#oda-b13.oda-block .lic__hint{font-size:13px; color:var(--ink); opacity:.7}
+#oda-b13.oda-block .reveal{opacity:0; transform:translateY(26px); transition:opacity .85s var(--ease), transform .85s var(--ease)}
+#oda-b13.oda-block .reveal.is-in{opacity:1; transform:none}
 @media (max-width:900px){
-  .about,.form,.lic,.cts{grid-template-columns:1fr}
+  #oda-b13.oda-block .about,#oda-b13.oda-block .form,#oda-b13.oda-block .lic,#oda-b13.oda-block .cts{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  body{font-size:16px}
-  .hdr .btn--primary{display:none}
+  #oda-b13.oda-block{font-size:16px}
+  #oda-b13.oda-block .hdr .btn--primary{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+  #oda-b13.oda-block *,#oda-b13.oda-block *::before,#oda-b13.oda-block *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
     transition-duration:.001ms !important; scroll-behavior:auto !important}
-  .reveal{opacity:1; transform:none}
-  .reveal .ln{stroke-dashoffset:0}
+  #oda-b13.oda-block .reveal{opacity:1; transform:none}
+  #oda-b13.oda-block .reveal .ln{stroke-dashoffset:0}
 }
-@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes oda-b13-draw{to{stroke-dashoffset:0}}
 </style>
 
-<div id="oda-b13" class="oda-block">
+<div id="oda-b13" class="oda-block" data-oda-block="13">
 <section class="sec">
   <div class="wrap">
     <div class="lic">
@@ -152,10 +162,16 @@ button,input{font:inherit; color:inherit}
 <script>
 (function () {
   'use strict';
-  var root = document.getElementById('oda-b13');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-oda-block="13"]'), function (root) {
 
-  /* появление секций при скролле */
+  /* Появление секций при скролле. Контент спрятан стилем .reveal{opacity:0}
+     и показывается только скриптом, поэтому падение здесь означало бы
+     не «без анимации», а пустую секцию — и заодно убивало бы весь код ниже:
+     попап врача и ленивую загрузку видео. */
+  if (!('IntersectionObserver' in window)) {
+    root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  } else {
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -169,6 +185,7 @@ button,input{font:inherit; color:inherit}
     if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms';
     io.observe(el);
   });
+  }
   root.querySelectorAll('.reveal .ln').forEach(function (p) {
     if (typeof p.getTotalLength !== 'function') return;
     try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {}
@@ -185,5 +202,6 @@ button,input{font:inherit; color:inherit}
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
   }
+  });
 })();
 </script>

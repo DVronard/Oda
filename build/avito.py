@@ -33,6 +33,7 @@ RANGES = {
               "U+2212, U+2215, U+FEFF, U+FFFD"),
 }
 
+import brandfonts
 from avito_icons import ICONS
 
 SCHEMES = {
@@ -136,6 +137,20 @@ def b64(p: pathlib.Path) -> str:
 
 
 def fonts_css() -> str:
+    """Шрифты для рендера креативов.
+
+    Сначала фирменные Involve и AAStetica: они лежат в проекте Tilda клиента
+    и качаются в кэш сборки. Их всего четыре начертания — Involve 500/600
+    и AAStetica 400/500, — поэтому синтетический жир отключён: без этого
+    браузер дорисовал бы недостающий вес сам и буквы поплыли бы.
+
+    Если сети нет — работают прежние стендины Jost и Golos Text.
+    """
+    brand = brandfonts.fetch(FONTS)
+    if brand:
+        return ("*{font-synthesis-weight:none}\n"
+                + brandfonts.faces_css(brand, as_roles=True))
+    print("  ! фирменные шрифты не скачались, рендерю стендинами")
     out = []
     for fam, stem, w in FACES:
         for subset, urange in RANGES.items():
