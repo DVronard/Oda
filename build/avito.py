@@ -33,6 +33,7 @@ RANGES = {
               "U+2212, U+2215, U+FEFF, U+FFFD"),
 }
 
+import avito_photos
 import brandfonts
 from avito_icons import ICONS
 
@@ -66,7 +67,7 @@ SCHEMES = {
 ADS = [
     dict(n=1,  cat="Ортопедия", t="Лечение<br>коленного сустава", accent="без операции",
          pain="Ноет ночью, больно ходить по лестнице",
-         chip="Приём и УЗИ — 0 ₽", icon="knee", scheme="teal"),
+         chip="Приём и УЗИ — 0 ₽", icon="knee", scheme="teal", photo="knee-uzi"),
     dict(n=2,  cat="Ортопедия", t="Лечение<br>тазобедренного сустава", accent="без операции",
          pain="Боль в паху, трудно надеть носок",
          chip="Приём и УЗИ — 0 ₽", icon="hip", scheme="mint"),
@@ -176,6 +177,33 @@ def logo_svg(color: str) -> str:
 def build_html(ad: dict, fonts: str) -> str:
     s = SCHEMES[ad["scheme"]]
     icon = ICONS[ad["icon"]]
+
+    # Целевой снимок в правой колонке. Иконка при этом не исчезает,
+    # а уходит наверх фоновым знаком: без неё правая половина
+    # разваливается на «картинку и пустоту».
+    shot, shot_css = "", ""
+    photo = avito_photos.data_uri(SCRATCH, ad["photo"]) if ad.get("photo") else None
+    if photo:
+        shot = (f'<figure class="shot"><img src="{photo}" '
+                f'alt="{avito_photos.PHOTOS[ad["photo"]]["alt"]}"></figure>')
+        shot_css = f"""
+.mid{{max-width:820px}}
+h1{{font-size:104px; max-width:11ch}}
+.acc{{font-size:72px}}
+.pain{{font-size:54px; max-width:17ch; margin-top:40px}}
+.chip{{margin-top:44px; font-size:42px; padding:26px 46px}}
+.shot{{
+  position:absolute; right:96px; top:50%; transform:translateY(-50%);
+  width:880px; height:520px; border-radius:44px; overflow:hidden;
+  border:3px solid {s['ico']}59; box-shadow:0 44px 96px rgba(0,0,0,.30);
+}}
+/* Кадр смещён к колену и датчику: по центру исходника стоит аппарат,
+   а «проблему» показывает именно сустав. */
+.shot img{{width:100%; height:100%; object-fit:cover; object-position:54% 64%; display:block}}
+/* Иконка снята: справа теперь снимок, и тонкий контур рядом с ним
+   читался случайной линией, а не знаком. */
+.ico{{display:none}}
+"""
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
 {fonts}
 :root{{
@@ -241,9 +269,11 @@ h1{{
 .ico svg{{width:100%; height:100%; overflow:visible}}
 .ico svg *{{fill:none; stroke:{s['ico']}; stroke-width:2.2;
   stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}}
+{shot_css}
 </style></head><body>
 <div class="glow"></div>
 <div class="ico"><svg viewBox="0 0 100 100">{icon}</svg></div>
+{shot}
 <div class="pad">
   {logo_svg(s['logo'])}
   <div class="mid">
