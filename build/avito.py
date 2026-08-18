@@ -71,19 +71,22 @@ ADS = [
          t_short="Лечение колена"),
     dict(n=2,  cat="Ортопедия", t="Лечение<br>тазобедренного сустава", accent="без операции",
          pain="Боль в паху, трудно надеть носок",
-         chip="Приём и УЗИ — 0 ₽", icon="hip", scheme="mint"),
+         chip="Приём и УЗИ — 0 ₽", icon="hip", scheme="mint", photo="hip-consult",
+         t_short="Лечение бедра"),
     dict(n=3,  cat="Регенеративная медицина", t="SVF-терапия", accent="стволовые клетки",
          pain="Хондропротекторы уже не помогают",
          chip="Одна процедура · эффект 2–5 лет", icon="cell", scheme="deep"),
     dict(n=4,  cat="Регенеративная медицина", t="PRP-терапия", accent="плазмотерапия",
          pain="Ноет к вечеру, спорт пришлось бросить",
-         chip="Более 2 750 пациентов прошли курс", icon="drop", scheme="light"),
+         chip="Более 2 750 пациентов прошли курс", icon="drop", scheme="light",
+         photo="prp-blood"),
     dict(n=5,  cat="Регенеративная медицина", t="Коллагеновая<br>ОТК-терапия", accent="суставы и связки",
          pain="Сустав разболтан и подворачивается",
          chip="Приём и УЗИ — 0 ₽", icon="collagen", scheme="cream"),
     dict(n=6,  cat="Второе мнение", t="Альтернатива<br>замене сустава", accent="укол вместо протеза",
          pain="Вам назвали дату операции",
-         chip="Второе мнение и УЗИ — 0 ₽", icon="implant", scheme="teal"),
+         chip="Второе мнение и УЗИ — 0 ₽", icon="implant", scheme="teal", photo="joint-model",
+         t_short="Второе мнение"),
     dict(n=7,  cat="Позвоночник", t="Лечение грыжи<br>позвоночника", accent="без операции",
          pain="Прострелило так, что не разогнуться",
          chip="Приём и УЗИ — 0 ₽", icon="spine", scheme="mint"),
@@ -92,16 +95,17 @@ ADS = [
          chip="Приём и УЗИ — 0 ₽", icon="disc", scheme="light"),
     dict(n=9,  cat="Неврология", t="Защемление нерва", accent="корешковый синдром",
          pain="Простреливает в ногу, немеют пальцы",
-         chip="Снимаем острую боль", icon="nerve", scheme="deep"),
+         chip="Снимаем острую боль", icon="nerve", scheme="deep", photo="nerve-consult"),
     dict(n=10, cat="Неврология", t="Боль в шее<br>и головная боль", accent="приём невролога",
          pain="Голова болит несколько раз в неделю",
          chip="Приём невролога — 0 ₽", icon="head", scheme="cream"),
     dict(n=11, cat="Ортопедия", t="Лечение<br>плечевого сустава", accent="периартрит, тендинит",
          pain="Не поднять руку выше плеча",
-         chip="Приём и УЗИ — 0 ₽", icon="shoulder", scheme="teal"),
+         chip="Приём и УЗИ — 0 ₽", icon="shoulder", scheme="teal", photo="shoulder-injection",
+         t_short="Лечение плеча"),
     dict(n=12, cat="Ортопедия", t="Лечение мениска", accent="без операции",
          pain="Колено заклинивает и подворачивается",
-         chip="Приём и УЗИ — 0 ₽", icon="meniscus", scheme="light"),
+         chip="Приём и УЗИ — 0 ₽", icon="meniscus", scheme="light", photo="meniscus-uzi"),
     dict(n=13, cat="Ортопедия", t="Киста Бейкера", accent="без операции и пункции",
          pain="Под коленом распирает, мешает согнуть",
          chip="УЗИ в день обращения", icon="knee_cyst", scheme="mint"),
@@ -110,16 +114,17 @@ ADS = [
          chip="Приём и УЗИ — 0 ₽", icon="elbow", scheme="cream"),
     dict(n=15, cat="Ортопедия", t="Пяточная шпора", accent="плантарный фасциит",
          pain="Первый шаг утром — как на гвоздь",
-         chip="Приём и УЗИ — 0 ₽", icon="heel", scheme="deep"),
+         chip="Приём и УЗИ — 0 ₽", icon="heel", scheme="deep", photo="heel-pain"),
     dict(n=16, cat="Ортопедия", t="Лечение бурсита", accent="без операции",
          pain="Сустав распух и стал горячим",
-         chip="УЗИ в день обращения", icon="bursa", scheme="teal"),
+         chip="УЗИ в день обращения", icon="bursa", scheme="teal", photo="physio"),
     dict(n=17, cat="Купирование боли", t="Блокада сустава<br>и позвоночника", accent="снять острую боль",
          pain="Боль такая, что не разогнуться",
-         chip="Под контролем УЗИ", icon="syringe", scheme="light"),
+         chip="Под контролем УЗИ", icon="syringe", scheme="light", photo="blockade-kit",
+         t_short="Блокада боли"),
     dict(n=18, cat="Диагностика", t="УЗИ суставов", accent="расшифровка в день приёма",
          pain="Болит, а что с ним — непонятно",
-         chip="Заключение сразу на приёме", icon="ultrasound", scheme="mint"),
+         chip="Заключение сразу на приёме", icon="ultrasound", scheme="mint", photo="diagnostics"),
     dict(n=19, cat="Приём", t="Травматолог-ортопед", accent="приём и УЗИ — 0 ₽",
          pain="Болит месяцами, а ответа нет",
          chip="Стаж врачей 8–20 лет", icon="stethoscope", scheme="cream"),
@@ -193,8 +198,10 @@ def build_html(ad: dict, fonts: str) -> str:
     head = ad["t"]
     photo = avito_photos.data_uri(SCRATCH, ad["photo"], width=1920) if ad.get("photo") else None
     if photo:
+        pspec = avito_photos.PHOTOS[ad["photo"]]
+        pos = pspec.get("pos", "50% 50%")
         shot = (f'<figure class="shot"><img src="{photo}" '
-                f'alt="{avito_photos.PHOTOS[ad["photo"]]["alt"]}"></figure>')
+                f'alt="{pspec["alt"]}"></figure>')
         # Снимок во всю ширину и на две трети высоты. Карточка сбоку была
         # 880×520; в ленте Авито картинка ужимается примерно в пять раз,
         # и от неё оставалось 176×104 — разглядеть колено уже нельзя.
@@ -218,7 +225,8 @@ h1{{font-size:132px; max-width:none; margin-top:22px; line-height:.98}}
 .chip{{margin-top:0; font-size:50px; padding:28px 54px}}
 .top{{display:flex; align-items:center; justify-content:space-between; gap:48px}}
 .shot{{position:absolute; left:0; right:0; bottom:0; height:860px; overflow:hidden}}
-.shot img{{width:100%; height:100%; object-fit:cover; object-position:50% 62%; display:block}}
+.shot img{{width:100%; height:100%; object-fit:cover;
+  object-position:{pos}; display:block}}
 /* Затемнение снизу: под ним лежит обязательное предупреждение, а там
    светлая простыня и нога — без подложки белый текст на них пропадает. */
 .shot::after{{content:""; position:absolute; left:0; right:0; bottom:0; height:360px;
