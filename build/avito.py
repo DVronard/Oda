@@ -67,7 +67,8 @@ SCHEMES = {
 ADS = [
     dict(n=1,  cat="Ортопедия", t="Лечение<br>коленного сустава", accent="без операции",
          pain="Ноет ночью, больно ходить по лестнице",
-         chip="Приём и УЗИ — 0 ₽", icon="knee", scheme="teal", photo="knee-uzi"),
+         chip="Приём и УЗИ — 0 ₽", icon="knee", scheme="teal", photo="knee-uzi",
+         t_short="Лечение колена"),
     dict(n=2,  cat="Ортопедия", t="Лечение<br>тазобедренного сустава", accent="без операции",
          pain="Боль в паху, трудно надеть носок",
          chip="Приём и УЗИ — 0 ₽", icon="hip", scheme="mint"),
@@ -181,27 +182,52 @@ def build_html(ad: dict, fonts: str) -> str:
     # Целевой снимок в правой колонке. Иконка при этом не исчезает,
     # а уходит наверх фоновым знаком: без неё правая половина
     # разваливается на «картинку и пустоту».
-    shot, shot_css = "", ""
-    photo = avito_photos.data_uri(SCRATCH, ad["photo"]) if ad.get("photo") else None
+    chip_html = (
+        '<span class="chip">'
+        '<svg width="32" height="32" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"'
+        f' fill="none" stroke="{s["chipInk"]}" stroke-width="2.4"'
+        ' stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        f'{ad["chip"]}</span>')
+
+    shot, shot_css, chip_top = "", "", ""
+    head = ad["t"]
+    photo = avito_photos.data_uri(SCRATCH, ad["photo"], width=1920) if ad.get("photo") else None
     if photo:
         shot = (f'<figure class="shot"><img src="{photo}" '
                 f'alt="{avito_photos.PHOTOS[ad["photo"]]["alt"]}"></figure>')
+        # Снимок во всю ширину и на две трети высоты. Карточка сбоку была
+        # 880×520; в ленте Авито картинка ужимается примерно в пять раз,
+        # и от неё оставалось 176×104 — разглядеть колено уже нельзя.
+        # Полоса 1920×860 больше по площади в три с половиной раза.
+        #
+        # Текст ужат до сути: без строки про боль, заголовок в одну строку.
+        # Иначе для снимка не осталось бы места, а мелкий текст поверх
+        # фотографии для аудитории 50+ хуже, чем его отсутствие.
+        # Плашка переезжает в верхний ряд к логотипу: в колонке под
+        # заголовком она съедала высоту, которая нужна снимку.
+        chip_top = chip_html
+        head = ad.get("t_short") or ad["t"]
         shot_css = f"""
-.mid{{max-width:820px}}
-h1{{font-size:104px; max-width:11ch}}
-.acc{{font-size:72px}}
-.pain{{font-size:54px; max-width:17ch; margin-top:40px}}
-.chip{{margin-top:44px; font-size:42px; padding:26px 46px}}
-.shot{{
-  position:absolute; right:96px; top:50%; transform:translateY(-50%);
-  width:880px; height:520px; border-radius:44px; overflow:hidden;
-  border:3px solid {s['ico']}59; box-shadow:0 44px 96px rgba(0,0,0,.30);
-}}
-/* Кадр смещён к колену и датчику: по центру исходника стоит аппарат,
-   а «проблему» показывает именно сустав. */
-.shot img{{width:100%; height:100%; object-fit:cover; object-position:54% 64%; display:block}}
-/* Иконка снята: справа теперь снимок, и тонкий контур рядом с ним
-   читался случайной линией, а не знаком. */
+.pad{{padding:78px 104px 0}}
+.mid .chip{{display:none}}
+.mid{{margin:0 0 auto; max-width:1600px; padding-top:30px}}
+.cat{{font-size:30px}}
+h1{{font-size:132px; max-width:none; margin-top:22px; line-height:.98}}
+.acc{{font-size:92px; margin-top:4px}}
+.pain{{display:none}}
+.chip{{margin-top:0; font-size:50px; padding:28px 54px}}
+.top{{display:flex; align-items:center; justify-content:space-between; gap:48px}}
+.shot{{position:absolute; left:0; right:0; bottom:0; height:860px; overflow:hidden}}
+.shot img{{width:100%; height:100%; object-fit:cover; object-position:50% 62%; display:block}}
+/* Затемнение снизу: под ним лежит обязательное предупреждение, а там
+   светлая простыня и нога — без подложки белый текст на них пропадает. */
+.shot::after{{content:""; position:absolute; left:0; right:0; bottom:0; height:360px;
+  background:linear-gradient(to bottom,transparent 0%,rgba(10,28,27,.45) 40%,
+    rgba(10,28,27,.90) 78%,rgba(10,28,27,.97) 100%)}}
+.foot{{position:relative; padding-bottom:56px}}
+.fine{{color:#FFFFFF; max-width:38ch}}
+/* Город уже стоит в надзаголовке — второй раз он только загромождает кадр. */
+.city{{display:none}}
 .ico{{display:none}}
 """
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
@@ -275,17 +301,15 @@ h1{{
 <div class="ico"><svg viewBox="0 0 100 100">{icon}</svg></div>
 {shot}
 <div class="pad">
+  <div class="top">
   {logo_svg(s['logo'])}
+  {chip_top}
+  </div>
   <div class="mid">
     <p class="cat">{ad['cat']} · Краснодар</p>
-    <h1>{ad['t']}<span class="acc">{ad['accent']}</span></h1>
+    <h1>{head}<span class="acc">{ad['accent']}</span></h1>
     <p class="pain">{ad['pain']}</p>
-    <span class="chip">
-      <svg width="32" height="32" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"
-        fill="none" stroke="{s['chipInk']}" stroke-width="2.4"
-        stroke-linecap="round" stroke-linejoin="round"/></svg>
-      {ad['chip']}
-    </span>
+    {chip_html}
   </div>
   <div class="foot">
     <p class="fine">{DISCLAIMER}</p>
