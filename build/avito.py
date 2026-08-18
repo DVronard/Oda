@@ -127,10 +127,10 @@ ADS = [
          chip="Заключение сразу на приёме", icon="ultrasound", scheme="mint", photo="diagnostics"),
     dict(n=19, cat="Приём", t="Травматолог-ортопед", accent="приём и УЗИ — 0 ₽",
          pain="Болит месяцами, а ответа нет",
-         chip="Стаж врачей 8–20 лет", icon="stethoscope", scheme="cream"),
+         chip="Стаж врачей 8–20 лет", icon="stethoscope", scheme="cream", photo="ortho-uzi"),
     dict(n=20, cat="Приём", t="Приём невролога", accent="лечение боли в спине",
          pain="Болит регулярно, а вы привыкли",
-         chip="Приём невролога — 0 ₽", icon="neuro", scheme="deep"),
+         chip="Приём невролога — 0 ₽", icon="neuro", scheme="deep", photo="consult-clipboard"),
 ]
 
 DISCLAIMER = "Имеются противопоказания. Необходима консультация специалиста"
