@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ODA · Инструкция по переносу блоков в Tilda</title>
+<style>
+__FONTS__
+
+:root{
+  --white:#FFFFFF;
+  --small-details:#C4E4DD;
+  --soft-acent:#A3D5CD;
+  --acent:#31706E;
+  --decorative:#F0E6D2;
+  --warm-acent:#D2A679;
+  --olive:#8B8B79;
+  --neutral:#E0E0E0;
+  --grey:#999999;
+  --dark-grey:#3C3C3C;
+  --acent-deep:#1B3F3E;
+  --mint-wash:#F4FAF8;
+  --cream-wash:#FBF7EF;
+  --fd:'Involve','Jost',system-ui,sans-serif;
+  --ft:'AAStetica','Golos Text',system-ui,sans-serif;
+}
+
+@page{ size:A4; margin:18mm 16mm 20mm; }
+@page:first{ margin:0; }
+
+*{box-sizing:border-box; margin:0; padding:0}
+
+body{
+  font-family:var(--ft);
+  font-size:10.5pt;
+  line-height:1.55;
+  color:var(--dark-grey);
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{font-family:var(--fd); font-weight:500; color:var(--acent); line-height:1.15}
+
+p{margin:0 0 8pt}
+strong,b{font-weight:500; color:var(--acent-deep)}
+a{color:var(--acent); text-decoration:none}
+code{
+  font-family:'SF Mono','Consolas',monospace;
+  font-size:9pt;
+  background:var(--mint-wash);
+  border:1px solid var(--small-details);
+  border-radius:3pt;
+  padding:0.5pt 3pt;
+  color:var(--acent-deep);
+  white-space:nowrap;
+}
+
+/* ─────────── ТИТУЛ ─────────── */
+.cover{
+  height:297mm;
+  background:var(--acent);
+  color:#fff;
+  padding:34mm 22mm 20mm;
+  display:flex;
+  flex-direction:column;
+  page-break-after:always;
+  position:relative;
+  overflow:hidden;
+}
+.cover::after{
+  content:"";
+  position:absolute;
+  width:180mm; height:180mm;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(163,213,205,.20), transparent 68%);
+  right:-70mm; top:-60mm;
+}
+.cover__logo{font-family:var(--fd); font-size:34pt; letter-spacing:.04em; line-height:1}
+.cover__descr{font-size:9.5pt; opacity:.8; margin-top:4pt; line-height:1.35}
+.cover__mid{margin-top:auto; position:relative; z-index:2}
+.cover__eyebrow{
+  font-size:9pt; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--decorative); font-weight:500; margin-bottom:10mm;
+  display:flex; align-items:center; gap:5mm;
+}
+.cover__eyebrow::before{content:""; width:16mm; height:1pt; background:var(--decorative)}
+.cover h1{font-family:var(--fd); font-size:36pt; color:#fff; line-height:1.05; letter-spacing:-.01em}
+.cover h1 em{font-style:normal; color:var(--decorative); display:block; font-weight:400}
+.cover__lead{font-size:12pt; line-height:1.5; margin-top:8mm; max-width:120mm; color:rgba(255,255,255,.9)}
+.cover__foot{
+  margin-top:auto; padding-top:12mm; display:flex; justify-content:space-between;
+  align-items:flex-end; font-size:9pt; color:rgba(255,255,255,.75);
+  border-top:1px solid rgba(255,255,255,.22); position:relative; z-index:2;
+}
+
+/* ─────────── СЕКЦИИ ─────────── */
+.sec{page-break-before:always}
+.sec--cont{page-break-before:auto}
+
+.sec__num{
+  font-family:var(--fd); font-size:9pt; letter-spacing:.14em;
+  color:var(--warm-acent); font-weight:500; text-transform:uppercase;
+}
+h2{
+  font-size:20pt; margin:2pt 0 4mm;
+  padding-bottom:3mm; border-bottom:2px solid var(--small-details);
+}
+h3{font-size:13pt; margin:7mm 0 2.5mm; color:var(--acent-deep)}
+h4{font-size:11pt; margin:5mm 0 2mm; color:var(--acent-deep); font-weight:600}
+
+/* ─────────── СОДЕРЖАНИЕ ─────────── */
+.toc{margin-top:4mm}
+.toc__item{
+  display:flex; align-items:baseline; gap:3mm;
+  padding:2.6mm 0; border-bottom:1px dotted var(--neutral);
+  page-break-inside:avoid;
+}
+.toc__n{
+  font-family:var(--fd); color:var(--warm-acent); font-weight:500;
+  min-width:9mm; font-size:10pt;
+}
+.toc__t{flex:1; font-size:10.5pt}
+.toc__t small{display:block; color:var(--grey); font-size:8.5pt; line-height:1.35; margin-top:.6mm}
+
+/* ─────────── СПИСКИ ─────────── */
+ul,ol{margin:0 0 8pt 0; padding-left:5.5mm}
+li{margin-bottom:3pt; padding-left:1mm}
+ul li::marker{color:var(--warm-acent)}
+ol li::marker{color:var(--acent); font-family:var(--fd); font-weight:500}
+
+/* ─────────── ШАГИ ─────────── */
+.steps{counter-reset:step; margin:4mm 0}
+/* Маркер — обычный элемент потока, а не absolute: при разрыве страницы
+   абсолютный кружок оставлял обрезанный след на нижнем поле. */
+.step{display:flex; gap:4.5mm; margin-bottom:5mm; page-break-inside:avoid}
+.step::before{
+  counter-increment:step; content:counter(step);
+  width:8.5mm; height:8.5mm; border-radius:50%; flex:none;
+  background:var(--acent); color:#fff;
+  font-family:var(--fd); font-size:10pt; font-weight:500;
+  display:flex; align-items:center; justify-content:center;
+}
+.step__b{flex:1; min-width:0}
+.step__t{font-family:var(--fd); font-size:11.5pt; color:var(--acent-deep); font-weight:500; margin-bottom:1.5mm}
+
+/* ─────────── ТАБЛИЦЫ ─────────── */
+table{
+  width:100%; border-collapse:collapse; margin:3mm 0 6mm;
+  font-size:9.5pt; page-break-inside:auto;
+}
+thead{display:table-header-group}
+tr{page-break-inside:avoid}
+th{
+  background:var(--acent); color:#fff; font-family:var(--fd); font-weight:500;
+  text-align:left; padding:2.4mm 2.6mm; font-size:9pt;
+  letter-spacing:.01em;
+}
+th:first-child{border-radius:3pt 0 0 0}
+th:last-child{border-radius:0 3pt 0 0}
+td{padding:2.2mm 2.6mm; border-bottom:1px solid var(--neutral); vertical-align:top; line-height:1.4}
+tbody tr:nth-child(even){background:var(--mint-wash)}
+td code{font-size:8.5pt}
+.t-num{font-family:var(--fd); color:var(--acent); font-weight:500; white-space:nowrap}
+.t-file{font-family:'SF Mono','Consolas',monospace; font-size:8.5pt; color:var(--acent-deep); white-space:nowrap}
+.t-req{color:var(--acent); font-weight:500; white-space:nowrap}
+.t-opt{color:var(--grey); white-space:nowrap}
+
+/* ─────────── ПЛАШКИ ─────────── */
+.box{
+  border-radius:4pt; padding:4mm 5mm; margin:4mm 0;
+  page-break-inside:avoid; font-size:10pt;
+}
+.box__t{
+  font-family:var(--fd); font-weight:500; font-size:11pt;
+  margin-bottom:2mm; display:flex; align-items:center; gap:2.5mm;
+}
+.box p:last-child, .box ul:last-child, .box ol:last-child{margin-bottom:0}
+
+.box--warn{background:#FDF3E7; border-left:3.5pt solid var(--warm-acent)}
+.box--warn .box__t{color:#8A5A22}
+.box--stop{background:#FBEDEC; border-left:3.5pt solid #C4534A}
+.box--stop .box__t{color:#A33B33}
+.box--info{background:var(--mint-wash); border-left:3.5pt solid var(--acent)}
+.box--info .box__t{color:var(--acent)}
+.box--ok{background:#EDF7F0; border-left:3.5pt solid #4E9A6A}
+.box--ok .box__t{color:#2F6B45}
+
+.ico{
+  width:5mm; height:5mm; border-radius:50%; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:8pt; font-weight:700; color:#fff; font-family:var(--ft);
+}
+.box--warn .ico{background:var(--warm-acent)}
+.box--stop .ico{background:#C4534A}
+.box--info .ico{background:var(--acent)}
+.box--ok .ico{background:#4E9A6A}
+
+/* ─────────── ПУТЬ В ИНТЕРФЕЙСЕ ─────────── */
+.path{
+  display:inline-block;
+  background:var(--decorative); border-radius:3pt;
+  padding:1pt 4pt; font-size:9.5pt; color:var(--acent-deep);
+  font-weight:500; line-height:1.5;
+}
+
+/* ─────────── ДЕРЕВО ФАЙЛОВ ─────────── */
+.tree{
+  background:var(--acent-deep); color:#DCEDEA;
+  border-radius:4pt; padding:5mm 6mm; margin:4mm 0;
+  font-family:'SF Mono','Consolas',monospace; font-size:8.6pt; line-height:1.62;
+  page-break-inside:avoid;
+  white-space:pre;          /* иначе переносы строк в дереве схлопываются */
+  overflow:hidden;
+}
+.tree b{color:var(--decorative); font-weight:400}
+.tree i{color:#8FB5B0; font-style:normal}
+.tree .c{color:#7FA39E}
+
+/* ─────────── ЧЕК-ЛИСТ ─────────── */
+.check{margin:4mm 0}
+.check__row{
+  display:flex; gap:3mm; align-items:flex-start;
+  padding:2.4mm 0; border-bottom:1px solid var(--neutral);
+  page-break-inside:avoid;
+}
+.check__box{
+  width:4mm; height:4mm; border:1.4pt solid var(--acent);
+  border-radius:1.5pt; flex:none; margin-top:.8mm;
+}
+.check__t{flex:1; font-size:10pt}
+.check__t small{display:block; color:var(--grey); font-size:8.5pt; margin-top:.4mm; line-height:1.4}
+
+/* ─────────── ПРОБЛЕМА/РЕШЕНИЕ ─────────── */
+.trb{
+  border:1px solid var(--neutral); border-radius:4pt;
+  margin:3.5mm 0; page-break-inside:avoid; overflow:hidden;
+}
+.trb__q{
+  background:var(--cream-wash); padding:3mm 4mm;
+  font-family:var(--fd); font-weight:500; font-size:11pt; color:var(--acent-deep);
+  border-bottom:1px solid var(--neutral);
+}
+.trb__a{padding:3.5mm 4mm; font-size:10pt}
+.trb__a p:last-child{margin-bottom:0}
+.trb__a .why{
+  color:var(--olive); font-size:9pt; margin-top:2mm;
+  padding-top:2mm; border-top:1px dotted var(--neutral);
+}
+
+.lead{font-size:11.5pt; line-height:1.5; color:var(--acent-deep); margin-bottom:5mm}
+.muted{color:var(--grey); font-size:9pt}
+.nb{page-break-inside:avoid}
+.mt0{margin-top:0}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ ТИТУЛ ══════════════ -->
+<div class="cover">
+  <div>
+    <div class="cover__logo">ODA</div>
+    <div class="cover__descr">Сеть медицинских центров<br>ортопедии и неврологии</div>
+  </div>
+
+  <div class="cover__mid">
+    <div class="cover__eyebrow">Инструкция для внедрения</div>
+    <h1>Перенос блоков<em>на Tilda</em></h1>
+    <p class="cover__lead">
+      Пошаговое руководство: что взять, куда вставить, что настроить
+      и как проверить, чтобы сайт заработал целиком.
+      Знания программирования не требуются.
+    </p>
+  </div>
+
+  <div class="cover__foot">
+    <div>
+      15 готовых блоков главной страницы<br>
+      Ориентировочное время переноса — 2–3 часа
+    </div>
+    <div style="text-align:right">Краснодар<br>2026</div>
+  </div>
+</div>
+
+<!-- ══════════════ СОДЕРЖАНИЕ ══════════════ -->
+<div class="sec sec--cont" style="page-break-before:auto">
+  <div class="sec__num">Навигация</div>
+  <h2>Содержание</h2>
+
+  <div class="toc">
+    <div class="toc__item"><span class="toc__n">1</span><span class="toc__t">Где что лежит<small>Папки, названия файлов, что из этого нужно для переноса</small></span></div>
+    <div class="toc__item"><span class="toc__n">2</span><span class="toc__t">Что нужно подготовить до начала<small>Доступы, решения и материалы, без которых перенос застрянет</small></span></div>
+    <div class="toc__item"><span class="toc__n">3</span><span class="toc__t">Как устроены блоки<small>Что такое блок кода, что можно менять, а что нельзя</small></span></div>
+    <div class="toc__item"><span class="toc__n">4</span><span class="toc__t">Подготовка страницы в Tilda<small>Создание страницы и главное решение — про шапку</small></span></div>
+    <div class="toc__item"><span class="toc__n">5</span><span class="toc__t">Вставка блоков: пошагово<small>Универсальная процедура и таблица всех 15 блоков</small></span></div>
+    <div class="toc__item"><span class="toc__n">6</span><span class="toc__t">Форма записи: обязательная доработка<small>Самый важный раздел — без него теряются заявки</small></span></div>
+    <div class="toc__item"><span class="toc__n">7</span><span class="toc__t">Страницы и ссылки<small>Какие страницы создать и какие ссылки заполнить</small></span></div>
+    <div class="toc__item"><span class="toc__n">8</span><span class="toc__t">Шрифты<small>Что уже настроено и что проверить</small></span></div>
+    <div class="toc__item"><span class="toc__n">9</span><span class="toc__t">Фотографии<small>Где лежат, когда и как менять</small></span></div>
+    <div class="toc__item"><span class="toc__n">10</span><span class="toc__t">Данные, которые нужно проверить<small>Телефон, адрес, цифры, реквизиты, видео, карта</small></span></div>
+    <div class="toc__item"><span class="toc__n">11</span><span class="toc__t">Проверка перед публикацией<small>Чек-лист на 20 пунктов</small></span></div>
+    <div class="toc__item"><span class="toc__n">12</span><span class="toc__t">Если что-то пошло не так<small>Частые проблемы и как их чинить</small></span></div>
+    <div class="toc__item"><span class="toc__n">13</span><span class="toc__t">Чего делать нельзя<small>Короткий список запретов</small></span></div>
+  </div>
+
+  <div class="box box--info" style="margin-top:8mm">
+    <div class="box__t"><span class="ico">i</span>Как пользоваться инструкцией</div>
+    <p>Разделы 1–5 — сам перенос, их проходят подряд. Разделы 6–10 — доработки,
+    без которых сайт будет выглядеть готовым, но работать неполноценно.
+    Раздел 11 — финальная проверка перед тем, как показать сайт клиентам.</p>
+    <p style="margin-bottom:0">Плашки с восклицательным знаком — места, где чаще всего ошибаются.
+    Красные плашки — то, что нельзя выпускать на живой сайт.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 1. ГДЕ ЧТО ЛЕЖИТ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 1</div>
+  <h2>Где что лежит</h2>
+
+  <p class="lead">Всё, что нужно для переноса, лежит в папке <strong>blocks</strong>.
+  Остальные папки — справочные, открывать их для переноса не обязательно.</p>
+
+  <h3>Структура папок</h3>
+
+  <div class="tree">
+<b>blocks/</b>                          <i>← вся работа здесь</i>
+  01-shapka-menu.html            <i>Шапка и меню</i>
+  02-pervyy-ekran.html           <i>Первый экран</i>
+  03-metody-stroka.html          <i>Бегущая строка методов</i>
+  04-o-klinike.html              <i>О клинике</i>
+  05-napravleniya.html           <i>Основные направления</i>
+  06-chto-lechim.html            <i>Что лечим / Услуги</i>
+  07-kak-prohodit-lechenie.html  <i>Как проходит лечение</i>
+  08-rezultaty.html              <i>Результаты работы</i>
+  09-vrachi.html                 <i>Врачи клиники</i>
+  10-pochemu-vybirayut.html      <i>Почему выбирают нас</i>
+  11-otzyvy.html                 <i>Отзывы пациентов</i>
+  12-forma-zapisi.html           <i>Форма записи</i>
+  13-licenzii.html               <i>Лицензии и сертификаты</i>
+  14-kontakty.html               <i>Контакты</i>
+  15-podval.html                 <i>Подвал</i>
+  <b>assets/</b>                       <i>← фото отдельными файлами</i>
+    mishchenko_hero.webp         <i>врач на первом экране</i>
+    mishchenko_card.webp         <i>портрет для карточки</i>
+    pak_card.webp                <i>портрет для карточки</i>
+    pautova_card.webp            <i>портрет для карточки</i>
+    pavlova_card.webp            <i>портрет для карточки</i>
+    oda-logo.svg                 <i>логотип</i>
+
+<b>design/</b>                          <i>← посмотреть, как должно выглядеть</i>
+  oda-redesign.html              <i>весь сайт одним файлом</i>
+  </div>
+
+  <h3>Что из этого брать</h3>
+
+  <table>
+    <thead><tr><th style="width:34%">Файл или папка</th><th style="width:20%">Нужен для переноса</th><th>Что с ним делать</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="t-file">blocks/01…15-*.html</span></td>
+        <td><span class="t-req">Да, обязательно</span></td>
+        <td>Открыть, скопировать содержимое целиком, вставить в Tilda. По одному файлу на блок.</td>
+      </tr>
+      <tr>
+        <td><span class="t-file">blocks/assets/</span></td>
+        <td><span class="t-opt">Только при замене фото</span></td>
+        <td>Пригодится, если решите не держать фотографии внутри кода — см. раздел 9.</td>
+      </tr>
+      <tr>
+        <td><span class="t-file">design/oda-redesign.html</span></td>
+        <td><span class="t-opt">Нет, справочно</span></td>
+        <td>Открыть в браузере двойным кликом. Показывает, как сайт должен выглядеть после переноса — удобно сверять.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box--info">
+    <div class="box__t"><span class="ico">i</span>Как открыть файл блока</div>
+    <p style="margin-bottom:0">Файлы <code>.html</code> двойным кликом открываются в браузере — это покажет
+    блок, но не даст скопировать код. Чтобы <strong>увидеть и скопировать код</strong>,
+    откройте файл текстовым редактором: правая кнопка мыши по файлу →
+    <span class="path">Открыть с помощью</span> → «Блокнот» (Windows) или
+    «TextEdit» (Mac). Затем <strong>Ctrl+A</strong> (выделить всё) и
+    <strong>Ctrl+C</strong> (копировать). На Mac — <strong>Cmd+A</strong> и <strong>Cmd+C</strong>.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 2. ПОДГОТОВКА ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 2</div>
+  <h2>Что нужно подготовить до начала</h2>
+
+  <p class="lead">Пять минут подготовки избавят от остановок в середине переноса.</p>
+
+  <h3>Доступы</h3>
+  <ul>
+    <li><strong>Доступ в Tilda</strong> с правом редактировать сайт (не «только просмотр»).</li>
+    <li><strong>Права на публикацию</strong> — иначе изменения останутся в черновике.</li>
+  </ul>
+
+  <h3>Решения, которые нужно принять заранее</h3>
+
+  <table>
+    <thead><tr><th style="width:32%">Вопрос</th><th>Почему это важно решить до начала</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Новая страница или замена существующей?</strong></td>
+        <td>Рекомендуем сначала собрать всё на <strong>новой странице</strong> (например, с адресом
+        <code>/new</code>), проверить, и только потом заменить главную. Так действующий сайт
+        не пострадает, пока идёт работа.</td>
+      </tr>
+      <tr>
+        <td><strong>Чья шапка остаётся?</strong></td>
+        <td>Наш блок 01 или штатная шапка Tilda — вместе они лягут друг на друга.
+        Подробно в разделе 4.</td>
+      </tr>
+      <tr>
+        <td><strong>Кто подключит форму?</strong></td>
+        <td>Форма записи требует настройки приёма заявок. Это единственное место, где
+        может понадобиться помощь. Подробно в разделе 6.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Материалы, которые понадобятся</h3>
+  <ul>
+    <li><strong>Текст политики конфиденциальности</strong> — для отдельной страницы. Обязателен по закону,
+    на него ссылается чекбокс согласия в форме.</li>
+    <li><strong>Файл или ссылка на лицензию</strong> — в блоке 13 стоит кнопка «Перейти к лицензии», сейчас она пустая.</li>
+    <li><strong>QR-код на лицензию</strong> — если хотите, чтобы он был рабочим (сейчас это декоративная картинка).</li>
+    <li><strong>Почта для заявок</strong> — куда будут приходить обращения с формы.</li>
+  </ul>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Сделайте копию страницы перед началом</div>
+    <p style="margin-bottom:0">Если работаете с существующей страницей, сначала скопируйте её:
+    в списке страниц наведите на страницу → значок с тремя точками →
+    <span class="path">Дублировать</span>. Копия — это страховка: если что-то пойдёт не так,
+    вы вернётесь к рабочему варианту за секунду.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 3. КАК УСТРОЕНЫ БЛОКИ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 3</div>
+  <h2>Как устроены блоки</h2>
+
+  <p class="lead">Короткое объяснение, чтобы дальше всё было понятно.
+  Читать не обязательно, но это снимет большинство вопросов.</p>
+
+  <h3>Что такое «блок кода»</h3>
+  <p>В Tilda есть готовые блоки — заголовок, галерея, форма. А есть один особенный:
+  <strong>«HTML-код»</strong>. В него можно вставить готовый код, и Tilda покажет его как обычный блок.
+  Именно так устроен весь этот сайт: 15 файлов — 15 таких блоков.</p>
+
+  <h3>Почему 15 файлов, а не один</h3>
+  <p>Чтобы вы могли <strong>менять порядок секций, убирать ненужные и вставлять между ними
+  обычные блоки Tilda</strong>. Один общий файл лишил бы этой гибкости.</p>
+
+  <h3>Что значит «блок самодостаточен»</h3>
+  <p>В каждом файле уже лежит всё, что нужно этой секции: оформление, поведение и картинки.
+  Ничего дополнительно подключать не надо, порядок вставки роли не играет
+  (кроме блока 01 — он должен быть первым).</p>
+
+  <p>Из этого следует важное практическое свойство: <strong>блоки не влияют на остальную страницу</strong>.
+  Если рядом останутся ваши обычные блоки Tilda, их шрифты, цвета и кнопки
+  не изменятся. Это специально проверялось.</p>
+
+  <h3>Что можно менять, а что нельзя</h3>
+
+  <table>
+    <thead><tr><th style="width:44%">Можно менять смело</th><th>Лучше не трогать</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          <ul style="margin-bottom:0">
+            <li>Тексты между <code>&gt;</code> и <code>&lt;</code></li>
+            <li>Телефон, адрес, режим работы</li>
+            <li>Цифры в блоке результатов</li>
+            <li>Адреса ссылок в <code>href="…"</code></li>
+            <li>Порядок блоков на странице</li>
+          </ul>
+        </td>
+        <td>
+          <ul style="margin-bottom:0">
+            <li>Всё, что внутри <code>&lt;style&gt;</code> — это оформление</li>
+            <li>Всё, что внутри <code>&lt;script&gt;</code> — это поведение</li>
+            <li>Названия в <code>class="…"</code> и <code>id="…"</code></li>
+            <li>Длинные строки вида <code>data:image/webp;base64,…</code> — это фотографии</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Правило безопасной правки текста</div>
+    <p style="margin-bottom:0">Меняйте только слова, не трогая символы <code>&lt;</code> и <code>&gt;</code> вокруг них.
+    Например, в строке <code>&lt;p&gt;Ваш бесплатный осмотр&lt;/p&gt;</code> менять можно
+    «Ваш бесплатный осмотр», а <code>&lt;p&gt;</code> и <code>&lt;/p&gt;</code> должны остаться на местах.
+    Если случайно удалили — нажмите отмену (Ctrl+Z) и попробуйте снова.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 4. ПОДГОТОВКА СТРАНИЦЫ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 4</div>
+  <h2>Подготовка страницы в Tilda</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Создайте страницу</div>
+      <p>В проекте Tilda нажмите <span class="path">Создать новую страницу</span>.
+      Назовите её понятно, например «Главная — новая версия».</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Задайте адрес страницы</div>
+      <p>Откройте <span class="path">Настройки страницы</span> → поле с адресом.
+      На время сборки поставьте временный адрес, например <code>new</code>.
+      Заменить главную страницу можно будет в самом конце, когда всё проверено.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Решите вопрос с шапкой</div>
+      <p>Это главное решение перед вставкой. Подробности ниже.</p></div>
+    </div>
+  </div>
+
+  <h3>Шапка: выберите одну из двух</h3>
+
+  <p>Блок 01 — это <strong>фиксированная шапка</strong>: она остаётся наверху экрана,
+  когда посетитель прокручивает страницу. Если на странице останется ещё и штатная
+  шапка Tilda, две шапки перекроют друг друга.</p>
+
+  <table>
+    <thead><tr><th style="width:50%">Вариант А — берём нашу шапку</th><th>Вариант Б — оставляем шапку Tilda</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          <p><strong>Вставляете блок 01.</strong></p>
+          <p>Штатную шапку Tilda со страницы нужно <strong>удалить</strong>
+          (блоки вида T228, T280 — всё, что рисует верхнее меню).</p>
+          <p style="margin-bottom:0">Получите меню, телефон, кнопку записи и мобильное меню-бургер
+          в фирменном оформлении.</p>
+        </td>
+        <td>
+          <p><strong>Блок 01 не вставляете вовсе.</strong></p>
+          <p>Остальные 14 блоков от него никак не зависят и будут работать
+          точно так же.</p>
+          <p style="margin-bottom:0">Подойдёт, если у вас уже настроено меню Tilda
+          и менять его не хочется.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box--info">
+    <div class="box__t"><span class="ico">i</span>Почему первый экран не уезжает под шапку</div>
+    <p style="margin-bottom:0">Фиксированная шапка «висит» над страницей и не занимает места в потоке.
+    Чтобы содержимое не пряталось под ней, внутри блока 01 стоит невидимая
+    распорка ровно по высоте шапки. Она подстраивается сама — на компьютере
+    и на телефоне высота разная. Делать ничего не нужно.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 5. ВСТАВКА ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 5</div>
+  <h2>Вставка блоков: пошагово</h2>
+
+  <p class="lead">Процедура одинаковая для всех 15 блоков. Разберём её один раз подробно,
+  дальше просто повторяете.</p>
+
+  <h3>Универсальная процедура</h3>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Добавьте пустой блок кода</div>
+      <p>На странице нажмите <span class="path">+</span> (добавить блок) → в списке слева
+      выберите категорию <span class="path">Другое</span> → возьмите блок
+      <span class="path">T123 — HTML-код</span>.</p>
+      <p class="muted" style="margin-bottom:0">Именно T123. Не «Zero Block» и не «Embed» —
+      почему, объясняем ниже.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Откройте содержимое блока</div>
+      <p>Наведите на добавленный блок → нажмите <span class="path">Контент</span>.
+      Откроется окно с большим пустым полем для кода.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Скопируйте код из файла</div>
+      <p>Откройте нужный файл из папки <strong>blocks</strong> текстовым редактором,
+      выделите всё (<strong>Ctrl+A</strong>) и скопируйте (<strong>Ctrl+C</strong>).</p>
+      <p style="margin-bottom:0"><strong>Важно:</strong> копировать нужно <strong>весь файл целиком</strong>,
+      от первого символа до последнего, включая непонятные длинные строки.
+      Если скопировать частично — блок не заработает.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Вставьте код и сохраните</div>
+      <p>Щёлкните в поле кода, вставьте (<strong>Ctrl+V</strong>) и нажмите
+      <span class="path">Сохранить и закрыть</span>.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Уберите отступы блока</div>
+      <p>Наведите на блок → <span class="path">Настройки блока</span> (значок шестерёнки) →
+      вкладка с отступами. Поставьте <strong>отступ сверху = 0</strong> и
+      <strong>отступ снизу = 0</strong>.</p>
+      <p style="margin-bottom:0">Каждый блок уже несёт свои внутренние отступы. Если добавить
+      сверху ещё и тильдовские, между секциями появятся двойные промежутки
+      и ритм страницы разъедется.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Проверьте, что анимация появления выключена</div>
+      <p style="margin-bottom:0">В настройках блока не включайте «анимацию появления при прокрутке».
+      Для блоков <strong>01</strong> и <strong>09</strong> это критично — см. предупреждение ниже.</p></div>
+    </div>
+  </div>
+
+  <div class="box box--stop">
+    <div class="box__t"><span class="ico">×</span>Не используйте Zero&nbsp;Block → Embed</div>
+    <p style="margin-bottom:0">У Zero Block фиксированная высота полотна: всё, что не поместилось,
+    просто обрежется. Кроме того, Zero Block ломает фиксированную шапку — она
+    перестаёт держаться наверху. Только <strong>T123 «HTML-код»</strong>.</p>
+  </div>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Не включайте анимацию появления на блоках 01 и 09</div>
+    <p style="margin-bottom:0">Tilda делает такую анимацию сдвигом самого блока, и из-за этого
+    фиксированная шапка перестаёт держаться наверху, а карточка врача
+    открывается не по центру экрана, а внутри своей секции — до неё
+    невозможно добраться при заблокированной прокрутке.</p>
+  </div>
+
+  <h3>Все 15 блоков: что вставлять и в каком порядке</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%">№</th>
+        <th style="width:30%">Файл</th>
+        <th style="width:24%">Что это на странице</th>
+        <th>Особенности</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="t-num">01</td><td class="t-file">01-shapka-menu.html</td><td>Шапка и меню</td>
+        <td>Только первым. Убрать штатную шапку Tilda. Без анимации появления.</td></tr>
+      <tr><td class="t-num">02</td><td class="t-file">02-pervyy-ekran.html</td><td>Первый экран</td>
+        <td>Фото врача, заголовок, кнопка записи.</td></tr>
+      <tr><td class="t-num">03</td><td class="t-file">03-metody-stroka.html</td><td>Бегущая строка методов</td>
+        <td>Тёмная полоса во всю ширину. Хороший индикатор, что блок вставлен верно.</td></tr>
+      <tr><td class="t-num">04</td><td class="t-file">04-o-klinike.html</td><td>О клинике</td>
+        <td>Текст, цитата, четыре карточки компетенций.</td></tr>
+      <tr><td class="t-num">05</td><td class="t-file">05-napravleniya.html</td><td>Основные направления</td>
+        <td>Ведёт на четыре страницы направлений — их нужно создать.</td></tr>
+      <tr><td class="t-num">06</td><td class="t-file">06-chto-lechim.html</td><td>Что лечим / Услуги</td>
+        <td>Ведёт на шесть страниц услуг — их нужно создать.</td></tr>
+      <tr><td class="t-num">07</td><td class="t-file">07-kak-prohodit-lechenie.html</td><td>Как проходит лечение</td>
+        <td>Три шага приёма.</td></tr>
+      <tr><td class="t-num">08</td><td class="t-file">08-rezultaty.html</td><td>Результаты работы</td>
+        <td>Цифры со счётчиком. Проверьте актуальность цифр — раздел 10.</td></tr>
+      <tr><td class="t-num">09</td><td class="t-file">09-vrachi.html</td><td>Врачи клиники</td>
+        <td>Самый тяжёлый файл. Карточки открывают всплывающее окно. Без анимации появления.</td></tr>
+      <tr><td class="t-num">10</td><td class="t-file">10-pochemu-vybirayut.html</td><td>Почему выбирают нас</td>
+        <td>Польза для пациента и поводы прийти.</td></tr>
+      <tr><td class="t-num">11</td><td class="t-file">11-otzyvy.html</td><td>Отзывы пациентов</td>
+        <td>Три видеоотзыва с Rutube. Проверьте ролики — раздел 10.</td></tr>
+      <tr><td class="t-num">12</td><td class="t-file">12-forma-zapisi.html</td><td>Форма записи</td>
+        <td><strong>Требует доработки перед публикацией — раздел 6.</strong></td></tr>
+      <tr><td class="t-num">13</td><td class="t-file">13-licenzii.html</td><td>Лицензии и сертификаты</td>
+        <td>Кнопка «Перейти к лицензии» пока никуда не ведёт — заполните.</td></tr>
+      <tr><td class="t-num">14</td><td class="t-file">14-kontakty.html</td><td>Контакты</td>
+        <td>Адрес, телефон, режим и карта Яндекса.</td></tr>
+      <tr><td class="t-num">15</td><td class="t-file">15-podval.html</td><td>Подвал</td>
+        <td>Нужно убрать служебную подпись и заполнить две ссылки — раздел 7.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Один блок вставляется один раз</div>
+    <p style="margin-bottom:0">Не копируйте один и тот же блок дважды на одну страницу.
+    Внутренние ссылки и логотип начнут указывать на первую копию,
+    а вторая будет работать неправильно. Если нужна такая же секция ещё раз —
+    напишите, соберём отдельный вариант.</p>
+  </div>
+
+  <h3>Можно ли менять порядок и убирать блоки</h3>
+  <p>Да, с двумя условиями:</p>
+  <ul>
+    <li><strong>Блок 01 — всегда первый.</strong> Иначе распорка под шапку окажется в середине страницы.</li>
+    <li><strong>Блок 12 нельзя просто удалить</strong> — на него ссылаются пять кнопок «Записаться на приём».
+    Как быть, если он не нужен, — в разделе 6.</li>
+  </ul>
+  <p>Между нашими блоками можно свободно вставлять обычные блоки Tilda — акции, баннеры, что угодно.</p>
+</div>
+
+<!-- ══════════════ 6. ФОРМА ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 6</div>
+  <h2>Форма записи: обязательная доработка</h2>
+
+  <div class="box box--stop">
+    <div class="box__t"><span class="ico">×</span>Блок 12 в исходном виде публиковать нельзя</div>
+    <p style="margin-bottom:0">Поля формы нарисованы и выглядят рабочими, но <strong>заявки никуда не отправляются</strong>.
+    Пациент заполнит имя и телефон, нажмёт кнопку — и не произойдёт ничего:
+    ни заявки вам, ни сообщения об ошибке ему. Человек будет уверен, что записался.
+    Это самая дорогая ошибка из возможных, поэтому раздел вынесен отдельно.</p>
+  </div>
+
+  <p class="lead">Ниже два варианта. Первый — простой и рекомендуемый, справится любой.
+  Второй — для тех, у кого есть разработчик.</p>
+
+  <h3>Вариант 1 — штатная форма Tilda <span class="muted">(рекомендуем)</span></h3>
+
+  <p>Суть: вместо нашего блока 12 ставим обычный блок формы Tilda и красим его
+  в фирменные цвета. Заявки при этом гарантированно приходят, потому что
+  сбором занимается сама Tilda.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Не вставляйте блок 12 (или удалите, если уже вставили)</div>
+      <p style="margin-bottom:0">Вместо него на этом же месте добавим форму Tilda.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Добавьте блок формы</div>
+      <p>Нажмите <span class="path">+</span> → категория <span class="path">Форма и кнопка</span> →
+      выберите любой блок с полями «Имя» и «Телефон».</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Настройте поля</div>
+      <p style="margin-bottom:0">Оставьте два поля: <strong>ФИО</strong> и <strong>Номер телефона</strong>.
+      Телефон сделайте обязательным. Добавьте <strong>обязательный чекбокс согласия</strong>
+      на обработку персональных данных со ссылкой на вашу страницу политики.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Подключите приём заявок</div>
+      <p>Откройте <span class="path">Настройки сайта</span> → раздел приёма данных из форм
+      (в разных версиях он называется «Формы и платежи» или «Сервисы приёма данных»).
+      Подключите <strong>Email</strong> — самый простой вариант — и укажите почту клиники.</p>
+      <p style="margin-bottom:0">Затем вернитесь в настройки блока формы и выберите этот сервис
+      в списке получателей. Без этого шага форма снова никуда не будет отправлять.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Задайте блоку якорь для кнопок</div>
+      <p>Пять кнопок «Записаться на приём» в других блоках ведут на форму.
+      Чтобы они заработали, нужно связать их с новым блоком.</p>
+      <p>В настройках блока формы найдите его <strong>идентификатор</strong> — он выглядит как
+      <code>rec1234567</code>. Скопируйте его.</p>
+      <p style="margin-bottom:0">Затем в блоках <strong>01, 02, 04 и 09</strong> замените в коде
+      <code>#oda-b12-zapis</code> на <code>#rec1234567</code> (ваш номер).
+      Как это сделать — ниже.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Обязательно проверьте</div>
+      <p style="margin-bottom:0">Опубликуйте страницу, заполните форму сами и убедитесь,
+      что письмо пришло на почту. Пока письмо не пришло — форма не работает.</p></div>
+    </div>
+  </div>
+
+  <h4>Как заменить ссылку в коде блока</h4>
+  <p>Открываете <span class="path">Контент</span> нужного блока, нажимаете
+  <strong>Ctrl+F</strong> (поиск по полю), вводите <code>oda-b12-zapis</code> и меняете
+  найденное на свой идентификатор. Сколько раз встречается в каждом блоке:</p>
+
+  <table>
+    <thead><tr><th style="width:20%">Блок</th><th style="width:22%">Сколько кнопок</th><th>Где именно</th></tr></thead>
+    <tbody>
+      <tr><td class="t-num">01</td><td>2</td><td>Кнопка в шапке и кнопка в мобильном меню</td></tr>
+      <tr><td class="t-num">02</td><td>1</td><td>Кнопка «Записаться» на первом экране</td></tr>
+      <tr><td class="t-num">04</td><td>1</td><td>Кнопка «Записаться на приём» в блоке о клинике</td></tr>
+      <tr><td class="t-num">09</td><td>2</td><td>Кнопка над карточками и кнопка внутри карточки врача</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Вариант 2 — оставить наш дизайн формы</h3>
+
+  <p>Если хочется сохранить именно наше оформление формы, её нужно «оживить» —
+  это работа для разработчика. Передайте ему следующее:</p>
+
+  <ul>
+    <li>В блоке 12 у тега <code>&lt;form&gt;</code> стоит <code>onsubmit="return false"</code> —
+    это заглушка, её нужно убрать.</li>
+    <li>Форму нужно связать с приёмом данных Tilda либо отправлять заявки
+    на ваш обработчик.</li>
+    <li>Нужно добавить сообщение об успешной отправке и об ошибке — сейчас их нет.</li>
+    <li>Поля называются <code>name</code> (ФИО), <code>phone</code> (телефон),
+    <code>agree</code> (согласие).</li>
+  </ul>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Страница политики конфиденциальности обязательна</div>
+    <p>Чекбокс согласия в форме ссылается на адрес <code>/policy</code>.
+    Эту страницу нужно создать и опубликовать — по закону о персональных данных
+    политика должна быть доступна всем без ограничений.</p>
+    <p style="margin-bottom:0">Если у вас уже есть такая страница по другому адресу —
+    замените <code>/policy</code> в блоке 12 на ваш адрес.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 7. СТРАНИЦЫ И ССЫЛКИ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 7</div>
+  <h2>Страницы и ссылки</h2>
+
+  <p class="lead">Меню и кнопки внутри блоков ведут на отдельные страницы сайта.
+  Пока этих страниц нет, ссылки будут открывать «страница не найдена».</p>
+
+  <h3>Страницы, которые нужно создать</h3>
+
+  <p>Адрес страницы задаётся в <span class="path">Настройки страницы</span> → поле адреса.
+  Укажите ровно такой адрес, как в таблице, — тогда ссылки в блоках заработают сами.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Адрес</th><th style="width:26%">Что за страница</th><th>Откуда на неё ведут</th></tr></thead>
+    <tbody>
+      <tr><td><code>/uslugi</code></td><td>Услуги — общая</td><td>Меню в шапке, подвал, блок «Что лечим»</td></tr>
+      <tr><td><code>/napravleniya</code></td><td>Направления — общая</td><td>Меню, подвал, блок «Направления»</td></tr>
+      <tr><td><code>/vrachi</code></td><td>Врачи</td><td>Меню, подвал, кнопка «Полный список специалистов»</td></tr>
+      <tr><td><code>/otzyvy</code></td><td>Отзывы</td><td>Меню, подвал, кнопка «Смотреть все отзывы»</td></tr>
+      <tr><td><code>/o-nas</code></td><td>О нас</td><td>Меню, подвал</td></tr>
+      <tr><td><code>/kontakty</code></td><td>Контакты</td><td>Меню, подвал</td></tr>
+      <tr><td><code>/policy</code></td><td>Политика конфиденциальности</td><td>Чекбокс согласия в форме, подвал</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Страницы направлений <span class="muted">— ссылки из блока 05</span></h4>
+  <table>
+    <thead><tr><th style="width:44%">Адрес</th><th>Страница</th></tr></thead>
+    <tbody>
+      <tr><td><code>/napravleniya/nevrologiya</code></td><td>Неврология</td></tr>
+      <tr><td><code>/napravleniya/ortopediya</code></td><td>Ортопедия</td></tr>
+      <tr><td><code>/napravleniya/terapiya</code></td><td>Терапия</td></tr>
+      <tr><td><code>/napravleniya/uzi</code></td><td>УЗИ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Страницы услуг <span class="muted">— ссылки из блока 06</span></h4>
+  <table>
+    <thead><tr><th style="width:44%">Адрес</th><th>Страница</th></tr></thead>
+    <tbody>
+      <tr><td><code>/uslugi/koleno</code></td><td>Лечение коленных суставов</td></tr>
+      <tr><td><code>/uslugi/taz</code></td><td>Лечение тазобедренных суставов</td></tr>
+      <tr><td><code>/uslugi/pozvonochnik</code></td><td>Лечение позвоночника</td></tr>
+      <tr><td><code>/uslugi/svf</code></td><td>SVF-терапия</td></tr>
+      <tr><td><code>/uslugi/prp</code></td><td>PRP-терапия</td></tr>
+      <tr><td><code>/uslugi/otk</code></td><td>ОТК-терапия</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box--info">
+    <div class="box__t"><span class="ico">i</span>Если создавать все страницы сразу не планируете</div>
+    <p style="margin-bottom:0">Замените адрес прямо в коде блока на тот, что у вас есть.
+    Например, если страницы услуг пока нет, поставьте в блоке 06 ссылку
+    на форму записи: найдите <code>href="/uslugi/koleno"</code> и замените
+    на <code>href="#oda-b12-zapis"</code>. Так посетитель попадёт на запись,
+    а не в пустоту.</p>
+  </div>
+
+  <h3>Пустые ссылки, которые нужно заполнить</h3>
+
+  <p>В трёх местах ссылки стоят заглушками — их нужно либо заполнить, либо удалить пункт.</p>
+
+  <table>
+    <thead><tr><th style="width:12%">Блок</th><th style="width:34%">Что за ссылка</th><th>Что сделать</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="t-num">01</td>
+        <td>Пункт меню «Новости»</td>
+        <td>Поставить адрес страницы новостей или удалить пункт из меню, если новостей нет</td>
+      </tr>
+      <tr>
+        <td class="t-num">13</td>
+        <td>Кнопка «Перейти к лицензии»</td>
+        <td>Указать ссылку на файл лицензии или на страницу с ней</td>
+      </tr>
+      <tr>
+        <td class="t-num">15</td>
+        <td>«Новости», «Лицензия на осуществление медицинской деятельности», «Политика конфиденциальности»</td>
+        <td>Заполнить адресами. Политика — обязательно</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box--stop">
+    <div class="box__t"><span class="ico">×</span>Уберите служебную подпись из подвала</div>
+    <p style="margin-bottom:0">В самом низу блока 15 стоит строка
+    <strong>«Макет редизайна · дизайн-система по брендбуку ODA»</strong> —
+    это техническая пометка для согласования, на живом сайте её быть не должно.
+    Откройте блок 15, найдите эту фразу и удалите вместе с окружающими её
+    тегами <code>&lt;span&gt;…&lt;/span&gt;</code>.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 8. ШРИФТЫ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 8</div>
+  <h2>Шрифты</h2>
+
+  <div class="box box--ok">
+    <div class="box__t"><span class="ico">✓</span>Ничего загружать не нужно</div>
+    <p style="margin-bottom:0">Фирменные шрифты <strong>Involve</strong> и <strong>AAStetica</strong>
+    уже загружены в ваш проект Tilda. Блоки обращаются к ним по имени, поэтому
+    после вставки текст сразу встанет фирменным. Этот раздел — на случай,
+    если что-то пойдёт не так.</p>
+  </div>
+
+  <h3>Как выглядит правильный результат</h3>
+  <p>Заголовки — <strong>Involve</strong>: геометричный шрифт с круглыми буквами.
+  Основной текст — <strong>AAStetica</strong>. Сравнить можно с файлом
+  <code>design/oda-redesign.html</code>: откройте его в браузере рядом с сайтом.</p>
+
+  <h3>Если шрифт не встал</h3>
+
+  <p>Признак: текст выглядит как обычный системный шрифт, буквы шире и «казённее».</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Проверьте, что шрифты на месте</div>
+      <p style="margin-bottom:0">Откройте <span class="path">Настройки сайта</span> →
+      <span class="path">Шрифты и цвета</span> → раздел своих шрифтов.
+      Там должны быть <strong>Involve</strong> и <strong>AAStetica</strong>.</p></div>
+    </div>
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Сверьте написание названия</div>
+      <p style="margin-bottom:0">Название должно совпадать <strong>буква в букву</strong>.
+      В частности, <strong>AAStetica пишется без пробела</strong>. Если в проекте
+      шрифт назван иначе — например «AA Stetica», — то либо переименуйте его
+      в настройках, либо замените название в коде блоков.</p></div>
+    </div>
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Опубликуйте и посмотрите на реальном сайте</div>
+      <p style="margin-bottom:0">В режиме предпросмотра шрифты иногда не подгружаются.
+      Проверять нужно на опубликованной странице.</p></div>
+    </div>
+  </div>
+
+  <div class="box box--info">
+    <div class="box__t"><span class="ico">i</span>Если шрифт всё же не заработает</div>
+    <p style="margin-bottom:0">Ничего не сломается: блоки автоматически подставят
+    близкий по характеру запасной шрифт. Вёрстка не поедет, изменится только
+    начертание букв.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 9. ФОТОГРАФИИ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 9</div>
+  <h2>Фотографии</h2>
+
+  <p class="lead">Все фотографии уже внутри кода блоков. Отдельно загружать ничего не нужно —
+  блок заработает сразу после вставки.</p>
+
+  <h3>Какие фото где</h3>
+
+  <table>
+    <thead><tr><th style="width:14%">Блок</th><th style="width:34%">Фотография</th><th>Файл в папке assets</th></tr></thead>
+    <tbody>
+      <tr><td class="t-num">02</td><td>Врач на первом экране</td><td class="t-file">mishchenko_hero.webp</td></tr>
+      <tr><td class="t-num">09</td><td>Мищенко Максим Михайлович</td><td class="t-file">mishchenko_card.webp</td></tr>
+      <tr><td class="t-num">09</td><td>Пак Вячеслав Артурович</td><td class="t-file">pak_card.webp</td></tr>
+      <tr><td class="t-num">09</td><td>Паутова Нелли Алексеевна</td><td class="t-file">pautova_card.webp</td></tr>
+      <tr><td class="t-num">09</td><td>Павлова Мария Васильевна</td><td class="t-file">pavlova_card.webp</td></tr>
+      <tr><td class="t-num">01, 15</td><td>Логотип ODA</td><td class="t-file">oda-logo.svg</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Когда фото нужно менять</h3>
+  <ul>
+    <li><strong>Сменился врач</strong> — нужно заменить портрет и текст карточки.</li>
+    <li><strong>Хотите облегчить страницу.</strong> Фотографии внутри кода делают блок
+    «Врачи» тяжелее обычного. На скорость это влияет умеренно, но если хочется
+    оптимизировать — можно вынести фото в файлы Tilda.</li>
+  </ul>
+
+  <h3>Как заменить фотографию</h3>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Загрузите фото в Tilda</div>
+      <p>Проще всего так: на любой странице временно добавьте блок с картинкой,
+      загрузите в него нужное фото, затем скопируйте адрес загруженного изображения.
+      Он выглядит примерно так: <code>https://static.tildacdn.com/…</code></p>
+      <p style="margin-bottom:0">После этого временный блок можно удалить —
+      файл останется загруженным.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Найдите фото в коде блока</div>
+      <p>Откройте <span class="path">Контент</span> блока, нажмите <strong>Ctrl+F</strong>
+      и найдите <code>alt="</code> — рядом будет имя врача, по нему поймёте,
+      какая это фотография.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Замените адрес картинки</div>
+      <p>Рядом будет очень длинная строка, начинающаяся с
+      <code>src="data:image/webp;base64,</code> и заканчивающаяся <code>"</code>.
+      Выделите её <strong>целиком вместе с кавычками</strong> и замените на
+      <code>src="https://static.tildacdn.com/…"</code> — ваш адрес.</p>
+      <p style="margin-bottom:0">Строка очень длинная — это нормально, так выглядит
+      картинка, зашитая в код.</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step__b">
+      <div class="step__t">Не забудьте про подпись для поиска</div>
+      <p style="margin-bottom:0">В <code>alt="…"</code> впишите имя нового врача —
+      эту подпись читают поисковики и программы для незрячих.</p></div>
+    </div>
+  </div>
+
+  <div class="box box--warn">
+    <div class="box__t"><span class="ico">!</span>Требование к новым портретам врачей</div>
+    <p style="margin-bottom:0">Четыре текущих портрета специально приведены к единому кадру:
+    одинаковый размер лица и общая линия глаз, поэтому ряд карточек выглядит ровным.
+    Если добавляете нового врача, кадрируйте фото по тому же принципу —
+    иначе одна карточка будет выбиваться из ряда. Ориентируйтесь на файлы
+    из папки <strong>assets</strong>: откройте их рядом и сравните положение лица.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 10. ДАННЫЕ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 10</div>
+  <h2>Данные, которые нужно проверить</h2>
+
+  <p class="lead">Всё содержимое взято с действующего сайта. Перед публикацией стоит
+  пробежаться по списку и убедиться, что информация актуальна.</p>
+
+  <table>
+    <thead><tr><th style="width:12%">Блок</th><th style="width:30%">Что проверить</th><th>Текущее значение</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="t-num">01, 14, 15</td>
+        <td>Телефон</td>
+        <td><code>+7 (861) 299-95-15</code> — встречается в трёх блоках, менять нужно везде</td>
+      </tr>
+      <tr>
+        <td class="t-num">14, 15</td>
+        <td>Адрес</td>
+        <td>г. Краснодар, ул. Суздальская 11</td>
+      </tr>
+      <tr>
+        <td class="t-num">14, 15</td>
+        <td>Режим работы</td>
+        <td>ПН–СБ: с 9:00 до 18:00, ВС: выходной</td>
+      </tr>
+      <tr>
+        <td class="t-num">08</td>
+        <td>Цифры результатов</td>
+        <td>3 025 пациентов · 1 623 курса · 757 пациентов · 2 750 курсов PRP.
+        Цифры «дорисовываются» при прокрутке — это нормально</td>
+      </tr>
+      <tr>
+        <td class="t-num">13, 15</td>
+        <td>Номер лицензии</td>
+        <td>Л041-01126-23/03746512 от 14.11.2025</td>
+      </tr>
+      <tr>
+        <td class="t-num">15</td>
+        <td>Реквизиты</td>
+        <td>ООО «ODA» · ИНН 2311375768</td>
+      </tr>
+      <tr>
+        <td class="t-num">15</td>
+        <td>Год в копирайте</td>
+        <td>© 2026 — обновляйте в начале каждого года</td>
+      </tr>
+      <tr>
+        <td class="t-num">09</td>
+        <td>Врачи и стаж</td>
+        <td>Мищенко (18 лет), Пак (8 лет), Паутова (20 лет), Павлова (16 лет).
+        Стаж стоит обновлять ежегодно</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Видеоотзывы <span class="muted">— блок 11</span></h3>
+  <p>В блоке три видеоотзыва с вашего канала Rutube. Плеер загружается только после
+  нажатия на кнопку — до этого Rutube не подключается и не замедляет страницу.</p>
+
+  <table>
+    <thead><tr><th style="width:46%">Отзыв</th><th>Проверить</th></tr></thead>
+    <tbody>
+      <tr><td>Зоя Ивановна, 75 лет — SVF-терапия</td><td rowspan="3" style="vertical-align:middle">
+        Откройте каждое видео на сайте и убедитесь, что ролик открывается
+        и соответствует подписи. Если ролик удалён или заменён — сообщите,
+        поправим привязку</td></tr>
+      <tr><td>Наталья Григорьевна, 73 года — колени и спина</td></tr>
+      <tr><td>Галина Гайфулловна, 84 года — коленный сустав</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Карта <span class="muted">— блок 14</span></h3>
+  <p style="margin-bottom:0">Встроен виджет Яндекс-карт с карточкой вашей организации.
+  Проверьте, что на карте отмечен правильный адрес. Если карточка организации
+  в Яндексе переедет или изменится — сообщите, обновим привязку.</p>
+</div>
+
+<!-- ══════════════ 11. ЧЕК-ЛИСТ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 11</div>
+  <h2>Проверка перед публикацией</h2>
+
+  <p class="lead">Пройдите список сверху вниз. Проверять нужно
+  <strong>на опубликованной странице</strong>, а не в режиме предпросмотра —
+  часть вещей в предпросмотре ведёт себя иначе.</p>
+
+  <h3>Внешний вид</h3>
+  <div class="check">
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Тёмная полоса с методами (блок 03) и подвал доходят до краёв экрана
+      <small>Если по бокам белые поля — блок вставлен не через T123, а внутрь другого блока</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Между секциями нет двойных промежутков
+      <small>Если есть — не убраны отступы в настройках блока</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Шапка одна, не две
+      <small>Штатная шапка Tilda должна быть удалена, если используете блок 01</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Заголовки — фирменным шрифтом, а не системным</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Служебная подпись из подвала удалена</span></div>
+  </div>
+
+  <h3>Поведение</h3>
+  <div class="check">
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Шапка остаётся наверху при прокрутке</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Цифры в блоке результатов досчитывают при прокрутке до них</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Карточка врача открывается по кнопке «Подробнее» и закрывается крестиком</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Видеоотзыв запускается по нажатию</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Карта в контактах загружается и показывает верный адрес</span></div>
+  </div>
+
+  <h3>Ссылки и кнопки</h3>
+  <div class="check">
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Все пять кнопок «Записаться» прокручивают к форме
+      <small>Проверьте каждую: в шапке, в мобильном меню, на первом экране, в блоке о клинике, у врачей</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Кнопка «Записаться» внутри карточки врача закрывает карточку и ведёт к форме</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Пункты меню открывают нужные страницы, а не «страница не найдена»</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Телефон при нажатии на телефоне открывает набор номера</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Ссылка на политику конфиденциальности открывает опубликованную страницу</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Кнопка «Перейти к лицензии» ведёт на документ</span></div>
+  </div>
+
+  <h3>Форма — критично</h3>
+  <div class="check">
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Заполнили форму сами и получили заявку на почту
+      <small>Пока письмо не пришло — форма не работает, публиковать нельзя</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Без галочки согласия форма не отправляется</span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">После отправки посетитель видит подтверждение</span></div>
+  </div>
+
+  <h3>Телефон</h3>
+  <div class="check">
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Открыли сайт на телефоне: страница не «ездит» вбок
+      <small>Пальцем влево-вправо — страница не должна сдвигаться</small></span></div>
+    <div class="check__row"><span class="check__box"></span><span class="check__t">Меню-бургер открывается, закрывается и не прячется под шапкой</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ 12. ПРОБЛЕМЫ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 12</div>
+  <h2>Если что-то пошло не так</h2>
+
+  <p class="lead">Частые ситуации и что с ними делать. В большинстве случаев причина
+  в одной из настроек блока.</p>
+
+  <div class="trb">
+    <div class="trb__q">По бокам блока белые поля, фон не во всю ширину</div>
+    <div class="trb__a">
+      <p>Блок вставлен не тем способом. Удалите его и вставьте заново через
+      <span class="path">+</span> → <span class="path">Другое</span> →
+      <span class="path">T123 HTML-код</span>.</p>
+      <p class="why">Почему: Zero Block и некоторые другие блоки помещают содержимое
+      в контейнер ограниченной ширины. T123 отдаёт всю ширину экрана.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Между секциями слишком большие промежутки</div>
+    <div class="trb__a">
+      <p>Не убраны отступы. Откройте <span class="path">Настройки блока</span> и поставьте
+      отступ сверху и снизу в <strong>0</strong>. Проверьте все блоки — отступ мог остаться на любом.</p>
+      <p class="why">Почему: каждый блок уже несёт свои внутренние отступы, тильдовские
+      добавляются сверху и удваивают промежуток.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Две шапки друг на друге</div>
+    <div class="trb__a">
+      <p>На странице остался штатный блок меню Tilda. Удалите его — либо, наоборот,
+      удалите наш блок 01, если хотите оставить тильдовское меню.</p>
+      <p class="why">Почему: обе шапки закреплены наверху экрана и рисуются одна поверх другой.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Шапка не держится наверху, уезжает вместе со страницей</div>
+    <div class="trb__a">
+      <p>Скорее всего, на блоке 01 включена анимация появления. Откройте настройки
+      блока и выключите её.</p>
+      <p class="why">Почему: анимация сдвигает сам блок, а сдвинутый блок перестаёт быть
+      точкой отсчёта для закреплённой шапки.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Карточка врача открывается не по центру или до неё не докрутить</div>
+    <div class="trb__a">
+      <p>Та же причина: выключите анимацию появления на блоке 09.</p>
+      <p class="why">Почему: всплывающее окно рассчитано на центр экрана, а сдвинутый
+      блок «притягивает» его внутрь своей секции.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Кнопка «Записаться» никуда не ведёт</div>
+    <div class="trb__a">
+      <p>Проверьте два варианта. Первый: блок 12 не вставлен на страницу —
+      вставьте его. Второй: вы заменили нашу форму на форму Tilda, но не поменяли
+      адрес в кнопках — сделайте замену из раздела 6.</p>
+      <p class="why">Почему: кнопки ведут к форме по внутренней метке. Нет формы —
+      нет и цели для перехода.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Мобильное меню открывается под шапкой Tilda</div>
+    <div class="trb__a">
+      <p>На странице одновременно наше меню и штатное меню Tilda. Оставьте что-то одно.</p>
+      <p class="why">Почему: у штатной шапки Tilda своя фиксация наверху, и она конкурирует
+      с нашим меню за верхний слой.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Текст выглядит не фирменным шрифтом</div>
+    <div class="trb__a">
+      <p>Проверьте раздел 8. Чаще всего дело в написании названия шрифта:
+      <strong>AAStetica пишется без пробела</strong>.</p>
+      <p class="why">Почему: браузер сравнивает названия шрифтов буква в букву —
+      «AA Stetica» и «AAStetica» для него разные шрифты.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Страница «ездит» вбок на телефоне</div>
+    <div class="trb__a">
+      <p>Проверьте, не добавлено ли между нашими блоками что-то своё, что шире экрана —
+      таблица, широкая картинка, чужой виджет. Уберите или ограничьте его по ширине.</p>
+      <p class="why">Почему: сами блоки проверены на отсутствие горизонтальной прокрутки,
+      поэтому причина почти всегда в соседнем содержимом.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">Блок вставился, но выглядит как обычный текст без оформления</div>
+    <div class="trb__a">
+      <p>Код скопирован не полностью. Удалите содержимое блока, откройте файл заново,
+      выделите всё через <strong>Ctrl+A</strong> и скопируйте целиком.</p>
+      <p class="why">Почему: оформление лежит в начале файла. Если скопировать
+      только середину, останется голая разметка.</p>
+    </div>
+  </div>
+
+  <div class="trb">
+    <div class="trb__q">После правки текста блок перестал работать</div>
+    <div class="trb__a">
+      <p>Нажмите отмену (<strong>Ctrl+Z</strong>) до состояния, когда всё работало.
+      Если не помогло — удалите блок и вставьте заново из файла: исходные файлы
+      остаются нетронутыми.</p>
+      <p class="why">Почему: скорее всего, случайно удалён служебный символ
+      <code>&lt;</code>, <code>&gt;</code> или кавычка.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 13. ЗАПРЕТЫ ══════════════ -->
+<div class="sec">
+  <div class="sec__num">Раздел 13</div>
+  <h2>Чего делать нельзя</h2>
+
+  <p class="lead">Короткий список. Всё остальное — можно.</p>
+
+  <table>
+    <thead><tr><th style="width:42%">Нельзя</th><th>Что будет</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Публиковать блок 12 без настройки приёма заявок</strong></td>
+        <td>Заявки пациентов будут теряться без следа, и никто об этом не узнает</td>
+      </tr>
+      <tr>
+        <td><strong>Вставлять блоки через Zero Block → Embed</strong></td>
+        <td>Содержимое обрежется по высоте, фиксированная шапка перестанет работать</td>
+      </tr>
+      <tr>
+        <td><strong>Включать анимацию появления на блоках 01 и 09</strong></td>
+        <td>Шапка перестанет держаться наверху, карточка врача откроется не по центру</td>
+      </tr>
+      <tr>
+        <td><strong>Вставлять один блок дважды на одну страницу</strong></td>
+        <td>Ссылки и логотип начнут указывать на первую копию, вторая заработает неправильно</td>
+      </tr>
+      <tr>
+        <td><strong>Удалять блок 12, не поправив кнопки</strong></td>
+        <td>Пять кнопок «Записаться на приём» перестанут работать</td>
+      </tr>
+      <tr>
+        <td><strong>Ставить блок 01 не первым</strong></td>
+        <td>Пустая полоса под шапку окажется в середине страницы</td>
+      </tr>
+      <tr>
+        <td><strong>Менять содержимое <code>&lt;style&gt;</code> и <code>&lt;script&gt;</code></strong></td>
+        <td>Сломается оформление или поведение блока</td>
+      </tr>
+      <tr>
+        <td><strong>Публиковать без страницы политики конфиденциальности</strong></td>
+        <td>Нарушение закона о персональных данных при сборе имени и телефона</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box--ok" style="margin-top:8mm">
+    <div class="box__t"><span class="ico">✓</span>Порядок действий, если сомневаетесь</div>
+    <p style="margin-bottom:0">Соберите страницу на временном адресе, пройдите чек-лист из раздела 11,
+    покажите нескольким коллегам с телефона и компьютера — и только потом
+    делайте её главной. Исходные файлы блоков остаются неизменными:
+    к ним всегда можно вернуться и начать заново.</p>
+  </div>
+</div>
+
+</body>
+</html>
